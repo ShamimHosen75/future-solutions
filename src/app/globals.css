@@ -221,9 +221,6 @@ html.lenis body {
 .js [data-clip] {
   clip-path: inset(100% 0% 0% 0% round 1.25rem);
 }
-.js [data-hero-logo] {
-  opacity: 0;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] {
@@ -234,9 +231,6 @@ html.lenis body {
   }
   .js [data-clip] {
     clip-path: none;
-  }
-  .js [data-hero-logo] {
-    opacity: 1;
   }
   .animate-marquee,
   .animate-marquee-reverse {

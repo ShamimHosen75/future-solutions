@@ -15,20 +15,9 @@ export const hero = {
   titleEnd: "that move businesses forward",
   secondaryCta: { label: "See our work", href: "/work" },
   proof: { rating: "4.9", text: "from 150+ happy clients", names: ["Ayesha Rahman", "Daniel Moore", "Sara Khan", "Leo Park"] },
-  /** Small floating cards around the logo (desktop only). */
-  floatingCards: [
-    { label: "Conversion rate", value: "+38%", note: "after redesign" },
-    { label: "Launched", value: "6 weeks", note: "from kick-off" },
-  ],
   subtitle:
     "Strategy, design and engineering under one roof. From first idea to launched product, with a senior team that ships on time.",
   cta: { label: "Book a free call", href: "#contact" },
-  stats: [
-    { value: 150, suffix: "+", label: "Projects delivered" },
-    { value: 8, suffix: "+", label: "Years of experience" },
-    { value: 20, suffix: "+", label: "Countries served" },
-    { value: 4.9, suffix: "", label: "Average client rating", decimals: 1 },
-  ],
 };
 
 export const showreel = {
@@ -161,29 +150,6 @@ export const howWeWork = {
     { icon: "rocket", title: "Launch and grow", time: "Ongoing", text: "Deployed, documented and handed over. Then support, analytics and improvements." },
   ],
   banner: { title: "Grow faster with better digital products", cta: { label: "See pricing", href: "/pricing" } },
-} as const;
-
-export const dailyModel = {
-  eyebrow: "Daily working model",
-  title: "Not a brief and a wait. A team inside your project.",
-  intro:
-    "We do not disappear for weeks. Your team hears from us every day, in the tools you already use.",
-  features: [
-    { icon: "chat", title: "Same-day responses", text: "A shared WhatsApp or Slack channel. Ask a question, get an answer the same day." },
-    { icon: "unlock", title: "You own everything", text: "Designs, code and accounts live in your workspace. Nothing is locked to us." },
-    { icon: "video", title: "Every delivery explained", text: "Short video walkthroughs with each release, so feedback is quick and clear." },
-    { icon: "calendar", title: "Weekly check-ins", text: "A standing call to review progress and plan the next sprint. Optional, never forced." },
-  ],
-  cta: { label: "Start a project", href: "#contact" },
-  chat: {
-    channel: "#project-launch",
-    messages: [
-      { name: "Client", time: "9:04 AM", text: "Morning! Can we see the checkout flow before the investor demo?" },
-      { name: "FS Designer", time: "9:20 AM", text: "Already in the prototype: all 5 states, including errors and empty cart. Link is in the thread." },
-      { name: "FS Developer", time: "10:12 AM", text: "Staging is updated as well, payments in test mode. Ready for your review." },
-      { name: "Client", time: "10:30 AM", text: "Exactly what we needed for today. Thank you! 🙌" },
-    ],
-  },
 } as const;
 
 export const whyUs = {

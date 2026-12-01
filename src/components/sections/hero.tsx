@@ -1,17 +1,6 @@
 import { hero } from "@/content/home";
 import { Avatar, Button, Container, Stars } from "@/components/ui/primitives";
-import { Counter } from "@/components/motion/counter";
 import { WordRotator } from "@/components/motion/word-rotator";
-import { HeroVisual } from "./hero-visual";
-
-const Stat = ({ value, suffix, label, decimals }: (typeof hero.stats)[number]) => (
-  <div data-reveal>
-    <p className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-      <Counter value={value} suffix={suffix} decimals={decimals ?? 0} />
-    </p>
-    <p className="mt-1 text-sm text-muted-dark">{label}</p>
-  </div>
-);
 
 /** Words wrapped in masks, so the motion provider can slide them up like SplitText. */
 const MaskedWords = ({ text }: { text: string }) =>
@@ -22,9 +11,8 @@ const MaskedWords = ({ text }: { text: string }) =>
   ));
 
 export const Hero = () => {
-  const [a, b, c, d] = hero.stats;
   return (
-    <section data-tone="dark" className="relative overflow-hidden bg-ink pt-32 text-white sm:pt-40">
+    <section data-tone="dark" className="relative overflow-hidden bg-ink pt-32 pb-24 text-white sm:pt-40 sm:pb-32">
       {/* Brand glows, grid and a slow sweeping beam */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div data-parallax="0.35" className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-orange-600/20 blur-[120px]" />
@@ -83,19 +71,6 @@ export const Hero = () => {
           </span>
         </div>
 
-        <div className="relative mt-14 grid grid-cols-2 gap-x-6 gap-y-8 text-left sm:mt-6 md:grid-cols-[1fr_auto_1fr] md:items-center">
-          <div className="space-y-8 md:pb-16">
-            {a ? <Stat {...a} /> : null}
-            {b ? <Stat {...b} /> : null}
-          </div>
-          <div className="order-last col-span-2 md:order-none md:col-span-1">
-            <HeroVisual cards={hero.floatingCards} />
-          </div>
-          <div className="space-y-8 md:pb-16 md:text-right">
-            {c ? <Stat {...c} /> : null}
-            {d ? <Stat {...d} /> : null}
-          </div>
-        </div>
       </Container>
     </section>
   );

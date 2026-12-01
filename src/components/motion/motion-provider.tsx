@@ -170,11 +170,6 @@ export const MotionProvider = ({ children }: { children: ReactNode }) => {
         const distance = Number(el.dataset.drift) || -10;
         gsap.fromTo(el, { xPercent: 0 }, { xPercent: distance, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
       });
-
-      // Hero logo: rises and settles on first paint.
-      gsap.utils.toArray<HTMLElement>("[data-hero-logo]").forEach((el) => {
-        gsap.fromTo(el, { opacity: 0, y: 120, scale: 0.8, rotation: -8 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 1.6, ease: "expo.out", delay: 0.3 });
-      });
     });
 
     // Magnetic buttons and cards (fine pointers only).
