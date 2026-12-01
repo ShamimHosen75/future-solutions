@@ -7,17 +7,16 @@ import { caseStudies, caseStudyHref } from "./work";
  */
 
 export const hero = {
-  badges: ["Google", "Clutch", "Upwork", "Behance", "Dribbble"],
-  title: "We design and build digital products that move businesses forward",
-  /** The headline is shown as: titleStart, then one rotating word, then titleEnd. */
-  titleStart: "We design and build",
-  rotatingWords: ["websites", "mobile apps", "custom software", "online stores", "brands"],
-  titleEnd: "that move businesses forward",
-  secondaryCta: { label: "See our work", href: "/work" },
-  proof: { rating: "4.9", text: "from 150+ happy clients", names: ["Ayesha Rahman", "Daniel Moore", "Sara Khan", "Leo Park"] },
+  /** Shown on three lines. The middle line gets the brand gradient. */
+  titleLines: ["Grow your business with", "smart digital web", "solutions"],
   subtitle:
-    "Strategy, design and engineering under one roof. From first idea to launched product, with a senior team that ships on time.",
-  cta: { label: "Book a free call", href: "#contact" },
+    "Future Solutions IT designs and builds websites, mobile apps and custom software that bring in customers, save your team time and are ready to grow with you.",
+  cta: { label: "Get started", href: "#contact" },
+  proof: { value: "150+", text: "Happy clients", names: ["Ayesha Rahman", "Daniel Moore", "Sara Khan"] },
+  video: {
+    label: "Watch our showreel",
+    caption: "Watch our showreel and see how businesses grow with Future Solutions IT websites, apps and software.",
+  },
 };
 
 export const showreel = {

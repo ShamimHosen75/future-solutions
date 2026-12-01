@@ -13,12 +13,12 @@ const socials = [
 ];
 
 export const Footer = () => (
-  <footer className="bg-[#020408] pt-16 pb-8 text-white">
+  <footer className="bg-[#020408]/80 pt-16 pb-8 text-white">
     <Container>
       <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
         <div data-reveal="left">
           <Logo id="footer-logo" />
-          <p className="mt-4 max-w-xs text-sm text-muted-dark">{site.tagline}</p>
+          <p className="mt-4 max-w-xs text-sm text-muted-dark">{site.description}</p>
           <p className="mt-8 text-sm font-medium">Want to talk directly?</p>
           <a href={`https://wa.me/${site.whatsapp}`} className="mt-3 inline-flex items-center gap-3 text-lg font-semibold hover:text-orange-400">
             <span className="flex size-10 items-center justify-center rounded-full bg-[#25d366] text-white">

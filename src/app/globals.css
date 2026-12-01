@@ -101,7 +101,7 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    background: var(--color-paper);
+    background: var(--color-ink);
     color: var(--color-text);
     font-family: var(--font-sans);
   }
@@ -119,6 +119,16 @@
 @layer utilities {
   .text-gradient-brand {
     background: linear-gradient(100deg, var(--color-orange-300), var(--color-orange-600) 45%, var(--color-blue-400) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Dark sections are a translucent ink veil, so the site-wide particle wave shows through. */
+  .bg-ink-veil {
+    background-color: rgb(4 7 13 / 0.45);
+  }
+  .text-silver {
+    background: linear-gradient(180deg, #ffffff 10%, #9aa6bb 120%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

@@ -62,7 +62,7 @@ export default function AboutPage() {
       <Partners />
 
       {/* 4. Team marquee + kinetic headline */}
-      <section data-tone="dark" className="overflow-hidden bg-ink py-20 text-white sm:py-28">
+      <section data-tone="dark" className="overflow-hidden bg-ink-veil py-20 text-white sm:py-28">
         <Marquee duration={50} gapClass="gap-4">
           {about.team.map((m, i) => (
             <div

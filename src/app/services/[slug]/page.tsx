@@ -47,7 +47,7 @@ export default async function ServicePage({ params }: Params) {
   return (
     <>
       {/* 1. Hero */}
-      <section data-tone="dark" className="relative overflow-hidden bg-ink pt-32 pb-20 text-white sm:pt-40 sm:pb-28">
+      <section data-tone="dark" className="relative overflow-hidden bg-ink-veil pt-32 pb-20 text-white sm:pt-40 sm:pb-28">
         <HeroGlow />
         <Container className="relative grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div>

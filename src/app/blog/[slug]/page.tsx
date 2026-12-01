@@ -43,7 +43,7 @@ export default async function PostPage({ params }: Params) {
 
   return (
     <>
-      <section data-tone="dark" className="relative overflow-hidden bg-ink pt-32 pb-40 text-white sm:pt-40 sm:pb-52">
+      <section data-tone="dark" className="relative overflow-hidden bg-ink-veil pt-32 pb-40 text-white sm:pt-40 sm:pb-52">
         <HeroGlow />
         <Container className="relative max-w-[920px]">
           <Link href="/blog" data-reveal className="inline-flex items-center gap-2 text-sm text-white/65 hover:text-white">

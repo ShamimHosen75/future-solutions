@@ -6,7 +6,7 @@ import { getService, serviceGroups, serviceHref, servicesByGroup, type ServiceGr
 export const site = {
   name: "Future Solutions IT",
   shortName: "FSIT",
-  tagline: "Smart solutions. Lasting impact.",
+  tagline: "Digital Web Solutions",
   description:
     "Future Solutions IT designs and builds websites, apps and software products for ambitious businesses worldwide.",
   url: "https://futuresolutions.online",

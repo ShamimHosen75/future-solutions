@@ -5,7 +5,7 @@ import { ArrowRight, CornerDownRight, LinkedIn, Mail, Whatsapp } from "@/compone
 import { BriefForm } from "./brief-form";
 
 export const Contact = () => (
-  <section id="contact" data-tone="dark" className="relative overflow-hidden bg-ink py-20 text-white sm:py-28">
+  <section id="contact" data-tone="dark" className="relative overflow-hidden bg-ink-veil py-20 text-white sm:py-28">
     <div aria-hidden data-parallax="0.3" className="pointer-events-none absolute -left-40 top-20 size-[500px] rounded-full bg-blue-600/20 blur-[120px]" />
     <div aria-hidden data-parallax="-0.3" className="pointer-events-none absolute -right-40 bottom-0 size-[500px] rounded-full bg-orange-600/15 blur-[120px]" />
     <Container className="relative grid gap-5 lg:grid-cols-[1fr_1.1fr]">

@@ -8,7 +8,7 @@ import { Whatsapp } from "@/components/ui/icons";
  * and an oversized outlined line that drifts sideways with the scroll ([data-drift]).
  */
 export const BigCta = () => (
-  <section data-tone="dark" aria-labelledby="big-cta-title" className="relative overflow-hidden bg-ink pt-24 pb-10 text-white sm:pt-32">
+  <section data-tone="dark" aria-labelledby="big-cta-title" className="relative overflow-hidden bg-ink-veil pt-24 pb-10 text-white sm:pt-32">
     <div aria-hidden className="pointer-events-none absolute inset-0">
       <div className="absolute left-1/2 top-10 h-[360px] w-[760px] -translate-x-1/2 rounded-full bg-orange-600/15 blur-[120px]" />
       <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(60%_60%_at_50%_40%,#000,transparent)]" />
