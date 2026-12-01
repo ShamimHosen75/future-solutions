@@ -3,12 +3,23 @@ import { caseStudies, caseStudyHref } from "./work";
 
 /**
  * Homepage content. ALL copy, names, numbers and testimonials below are PLACEHOLDERS
- * written for layout purposes. Replace them with real Future Solutions content before launch.
+ * written for layout purposes. Replace them with real Future Solutions IT content before launch.
  */
 
 export const hero = {
   badges: ["Google", "Clutch", "Upwork", "Behance", "Dribbble"],
   title: "We design and build digital products that move businesses forward",
+  /** The headline is shown as: titleStart, then one rotating word, then titleEnd. */
+  titleStart: "We design and build",
+  rotatingWords: ["websites", "mobile apps", "custom software", "online stores", "brands"],
+  titleEnd: "that move businesses forward",
+  secondaryCta: { label: "See our work", href: "/work" },
+  proof: { rating: "4.9", text: "from 150+ happy clients", names: ["Ayesha Rahman", "Daniel Moore", "Sara Khan", "Leo Park"] },
+  /** Small floating cards around the logo (desktop only). */
+  floatingCards: [
+    { label: "Conversion rate", value: "+38%", note: "after redesign" },
+    { label: "Launched", value: "6 weeks", note: "from kick-off" },
+  ],
   subtitle:
     "Strategy, design and engineering under one roof. From first idea to launched product, with a senior team that ships on time.",
   cta: { label: "Book a free call", href: "#contact" },
@@ -54,12 +65,20 @@ export const work = {
   projects: caseStudies.slice(0, 6).map((c) => ({ ...c, href: caseStudyHref(c.slug) })) satisfies Project[],
 };
 
+export const capabilities = {
+  /** Two crossing ribbons of big type under the showreel. */
+  rows: [
+    ["Business websites", "Mobile apps", "Online stores", "Web apps", "Dashboards"],
+    ["Built for speed", "Easy to update", "Ready to grow", "Mobile first", "SEO ready"],
+  ],
+};
+
 export const redesign = {
   eyebrow: "Redesign existing products",
   text: "Already have a website or app that is not performing? We audit it, find what holds it back, and rebuild it into a product that looks great and works hard for your business, with support long after launch.",
 };
 
-export type ServiceCard = { title: string; slug: string; tags: string[]; theme: MockTheme; device: MockDevice };
+export type ServiceCard = { title: string; slug: string; text: string; tags: string[]; theme: MockTheme; device: MockDevice };
 
 export const services = {
   eyebrow: "All services",
@@ -67,13 +86,13 @@ export const services = {
   intro: "From the first sketch to production code and growth, every service is handled in-house. No hand-offs, no surprises.",
   cta: { label: "All services", href: "/services" },
   items: [
-    { title: "Website design", slug: "website-ui-ux", tags: ["UI/UX", "Landing pages", "Responsive"], theme: "blue", device: "browser" },
-    { title: "Web development", slug: "web-development", tags: ["Next.js", "CMS", "Performance"], theme: "night", device: "laptop" },
-    { title: "Mobile apps", slug: "mobile-apps", tags: ["iOS", "Android", "Flutter"], theme: "orange", device: "phones" },
-    { title: "Dashboard design", slug: "dashboard-design", tags: ["Data visualisation", "Admin panels"], theme: "sand", device: "dashboard" },
-    { title: "E-commerce", slug: "e-commerce", tags: ["Storefronts", "Payments", "Inventory"], theme: "cyan", device: "browser" },
-    { title: "Custom software", slug: "custom-software", tags: ["ERP", "CRM", "Internal tools"], theme: "ember", device: "dashboard" },
-    { title: "AI automation", slug: "ai-automation", tags: ["Chatbots", "Workflows", "Integrations"], theme: "blue", device: "phones" },
+    { title: "Website design", text: "Clear, fast pages that turn visitors into enquiries, designed for every screen.", slug: "website-ui-ux", tags: ["UI/UX", "Landing pages", "Responsive"], theme: "blue", device: "browser" },
+    { title: "Web development", text: "Next.js sites and web apps with a CMS your team can update without a developer.", slug: "web-development", tags: ["Next.js", "CMS", "Performance"], theme: "night", device: "laptop" },
+    { title: "Mobile apps", text: "iOS and Android apps your customers enjoy using every day.", slug: "mobile-apps", tags: ["iOS", "Android", "Flutter"], theme: "orange", device: "phones" },
+    { title: "Dashboard design", text: "Admin panels and reports that make complex data easy to read.", slug: "dashboard-design", tags: ["Data visualisation", "Admin panels"], theme: "sand", device: "dashboard" },
+    { title: "E-commerce", text: "Online stores with smooth checkout, payments and inventory built in.", slug: "e-commerce", tags: ["Storefronts", "Payments", "Inventory"], theme: "cyan", device: "browser" },
+    { title: "Custom software", text: "ERP, CRM and internal tools shaped around how your team works.", slug: "custom-software", tags: ["ERP", "CRM", "Internal tools"], theme: "ember", device: "dashboard" },
+    { title: "AI automation", text: "Chatbots and workflows that take repetitive work off your plate.", slug: "ai-automation", tags: ["Chatbots", "Workflows", "Integrations"], theme: "blue", device: "phones" },
   ] satisfies ServiceCard[],
 };
 
@@ -131,12 +150,15 @@ export const ai = {
 
 export const howWeWork = {
   eyebrow: "How we work",
-  title: "Simple process, no surprises",
+  title: "From idea to launch, step by step",
   intro: "A clear path from first call to launch. You always know what is happening, what is next and what it costs.",
   steps: [
-    { icon: "compass", title: "Discover and plan", text: "A free call, a written scope and a fixed timeline. Kick-off within 48 hours of sign-off." },
-    { icon: "layers", title: "Design and build", text: "Weekly demos, shared boards and direct access to your designers and developers." },
-    { icon: "rocket", title: "Launch and grow", text: "Tested, documented and deployed. Then ongoing support, analytics and improvements." },
+    { icon: "compass", title: "Discover", time: "Day 1", text: "A free call to understand your goals, users and budget. No sales pitch." },
+    { icon: "calendar", title: "Plan", time: "Days 2 to 3", text: "A written scope, fixed timeline and price. Kick-off within 48 hours of sign-off." },
+    { icon: "layers", title: "Design", time: "Week 1 to 2", text: "Wireframes, then polished screens and a clickable prototype you can test." },
+    { icon: "spark", title: "Build", time: "Weeks 2 to 6", text: "Weekly demos on a live staging link, with direct access to your developers." },
+    { icon: "shield", title: "Test", time: "Final week", text: "Speed, security, accessibility and every device checked before launch." },
+    { icon: "rocket", title: "Launch and grow", time: "Ongoing", text: "Deployed, documented and handed over. Then support, analytics and improvements." },
   ],
   banner: { title: "Grow faster with better digital products", cta: { label: "See pricing", href: "/pricing" } },
 } as const;
@@ -165,7 +187,7 @@ export const dailyModel = {
 } as const;
 
 export const whyUs = {
-  eyebrow: "Why Future Solutions",
+  eyebrow: "Why Future Solutions IT",
   title: "The partner growing businesses actually need",
   intro: "Most teams choose between an expensive in-house hire, a slow agency or an unreliable freelancer. We remove that trade-off.",
   points: [
@@ -206,12 +228,26 @@ export const recognition = {
   ],
 };
 
+export const insights = {
+  eyebrow: "Insights",
+  title: "Ideas and guides for growing online",
+  cta: { label: "Read the blog", href: "/blog" },
+};
+
+export const bigCta = {
+  eyebrow: "Have a project in mind?",
+  text: "Tell us what you are building. A senior team member replies within 12 hours, often sooner.",
+  primary: { label: "Send a brief", href: "#brief" },
+  secondary: { label: "Chat on WhatsApp" },
+  outro: "From idea to digital experience.",
+};
+
 export const faq = {
   eyebrow: "FAQs",
   title: "Common questions",
   items: [
-    { q: "What does Future Solutions do?", a: "We design and develop websites, mobile apps, e-commerce stores and custom software, and help businesses grow them with SEO, automation and digital marketing." },
-    { q: "Why work with Future Solutions?", a: "You get one senior team for strategy, design and development, a fixed scope and timeline, and support after launch. Placeholder answer, update with your real differentiators." },
+    { q: "What does Future Solutions IT do?", a: "We design and develop websites, mobile apps, e-commerce stores and custom software, and help businesses grow them with SEO, automation and digital marketing." },
+    { q: "Why work with Future Solutions IT?", a: "You get one senior team for strategy, design and development, a fixed scope and timeline, and support after launch. Placeholder answer, update with your real differentiators." },
     { q: "Can you redesign an existing website or app?", a: "Yes. We start with an audit of your current product, agree priorities with you, then redesign and rebuild in stages so your business keeps running." },
     { q: "Do you take one-off projects or only monthly plans?", a: "Both. Fixed-price projects work well for new builds; monthly plans suit ongoing design, development and growth work. Placeholder answer." },
     { q: "How fast can we start?", a: "Usually within 48 hours of approving the proposal. You will see the first designs within the first week. Placeholder answer." },

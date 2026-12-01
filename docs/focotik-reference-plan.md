@@ -1,7 +1,7 @@
-# Future Solutions website: project plan and requirements analysis
+# Future Solutions IT website: project plan and requirements analysis
 
 **Reference site:** https://www.focotik.agency/ (analysed 23 Nov 2026)
-**Target:** the Future Solutions agency website (this repository)
+**Target:** the Future Solutions IT agency website (this repository)
 **Status:** planning only. No code changes yet. Company information will be supplied next.
 
 ---
@@ -63,7 +63,7 @@ These are real defects on the reference site. We will avoid them:
 
 ## 2. Sitemap
 
-Focotik's structure, mapped to the Future Solutions equivalent. "Exists" refers to this repo today.
+Focotik's structure, mapped to the Future Solutions IT equivalent. "Exists" refers to this repo today.
 
 ```
 /                               Home
@@ -167,7 +167,7 @@ This is Focotik's strongest SEO and conversion page. One template, reused per se
 13. Testimonials: 2 video + 6 text.
 14. FAQ accordion (service-specific, with FAQPage schema) + final CTA.
 
-Focotik has 13 service pages. Suggested Future Solutions list (confirm with your info): Website design, Website development, E-commerce, Mobile app, Custom software / web app, UI/UX design, Branding, SaaS product design, AI automation, Digital marketing / SEO, Website redesign.
+Focotik has 13 service pages. Suggested Future Solutions IT list (confirm with your info): Website design, Website development, E-commerce, Mobile app, Custom software / web app, UI/UX design, Branding, SaaS product design, AI automation, Digital marketing / SEO, Website redesign.
 
 ### 3.5 Solution pages (`/solutions/*`)
 

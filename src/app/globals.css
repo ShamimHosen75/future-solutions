@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Brand tokens, sampled from the Future Solutions logo:
+ * Brand tokens, sampled from the Future Solutions IT logo:
  *   orange  #FFA51A -> #FE6B01 -> #FD4D00
  *   blue    #00D4FF -> #006BC8 -> #003A80
  * Dark sections use a deep navy-black so both glows read well.
@@ -144,10 +144,61 @@
   .mask-fade-x {
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
+  .text-stroke {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.75);
+  }
+  .text-stroke-soft {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(255 255 255 / 0.16);
+  }
   .pause-on-hover:hover .animate-marquee,
   .pause-on-hover:hover .animate-marquee-reverse {
     animation-play-state: paused;
   }
+}
+
+/* Pointer spotlight: a soft brand glow under the cursor, drawn above the card background */
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(254 107 1 / 0.16), rgb(0 212 255 / 0.06) 45%, transparent 70%);
+  transition: opacity 0.4s ease;
+}
+[data-spotlight]:hover::before {
+  opacity: 1;
+}
+
+/* Hero light beam sweeping across the grid */
+.hero-beam {
+  animation: beam 9s ease-in-out infinite;
+  transform: translateX(-20vw) rotate(18deg);
+}
+@keyframes beam {
+  0% {
+    transform: translateX(-20vw) rotate(18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(120vw) rotate(18deg);
+  }
+}
+
+/* Process timeline: a step lights up when it reaches the middle of the screen */
+.process-step.is-active .process-dot {
+  border-color: transparent;
+  background-image: linear-gradient(135deg, var(--color-orange-400), var(--color-orange-600));
+  color: #fff;
+  box-shadow: 0 0 0 6px rgb(254 107 1 / 0.14);
+}
+.process-step.is-active .process-body {
+  border-color: rgb(254 107 1 / 0.35);
+  box-shadow: 0 24px 50px -30px rgb(4 7 13 / 0.35);
 }
 
 /* Lenis */
@@ -191,4 +242,22 @@ html.lenis body {
   .animate-marquee-reverse {
     animation: none;
   }
+  .hero-beam {
+    display: none;
+  }
+  .process-step .process-dot {
+    border-color: transparent;
+    background-image: linear-gradient(135deg, var(--color-orange-400), var(--color-orange-600));
+    color: #fff;
+  }
+  [data-progress-y] {
+    transform: none !important;
+  }
+}
+
+/* Without JS the timeline is shown fully lit */
+html:not(.js) .process-step .process-dot {
+  border-color: transparent;
+  background-image: linear-gradient(135deg, var(--color-orange-400), var(--color-orange-600));
+  color: #fff;
 }

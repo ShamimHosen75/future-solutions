@@ -4,13 +4,13 @@ import { getService, serviceGroups, serviceHref, servicesByGroup, type ServiceGr
  * Site-wide settings. Everything here is PLACEHOLDER until the company details are confirmed.
  */
 export const site = {
-  name: "Future Solutions",
-  shortName: "FS",
+  name: "Future Solutions IT",
+  shortName: "FSIT",
   tagline: "Smart solutions. Lasting impact.",
   description:
-    "Future Solutions designs and builds websites, apps and software products for ambitious businesses worldwide.",
-  url: "https://futuresolution.online",
-  email: "hello@futuresolution.online",
+    "Future Solutions IT designs and builds websites, apps and software products for ambitious businesses worldwide.",
+  url: "https://futuresolutions.online",
+  email: "hello@futuresolutions.online",
   phone: "+880 1700-000000",
   whatsapp: "8801700000000",
   bookingUrl: "/contact#brief",

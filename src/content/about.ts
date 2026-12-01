@@ -6,14 +6,14 @@ export const about = {
   eyebrow: "About us",
   title: "A senior team building the future of digital business",
   intro:
-    "Future Solutions is a design and engineering studio based in Dhaka, working with startups and growing businesses around the world. Placeholder copy, replace with your story.",
+    "Future Solutions IT is a design and engineering studio based in Dhaka, working with startups and growing businesses around the world. Placeholder copy, replace with your story.",
   stats: [
     { value: 8, suffix: "+", label: "Years in business" },
     { value: 150, suffix: "+", label: "Projects delivered" },
     { value: 25, suffix: "+", label: "Team members" },
   ],
   mission: {
-    eyebrow: "Why Future Solutions",
+    eyebrow: "Why Future Solutions IT",
     title: "Our name is our promise",
     intro: "We build products that are ready for what comes next, for our clients and their customers.",
     principles: [
@@ -40,7 +40,7 @@ export const about = {
   founder: {
     name: "Founder Name",
     role: "Founder & CEO",
-    bio: "Placeholder bio. Add a short story about the founder: background, why they started Future Solutions and what drives the team today.",
+    bio: "Placeholder bio. Add a short story about the founder: background, why they started Future Solutions IT and what drives the team today.",
     stats: [
       { value: "10+", label: "Years experience" },
       { value: "150+", label: "Projects led" },

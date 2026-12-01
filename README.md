@@ -1,6 +1,6 @@
-# Future Solutions website
+# Future Solutions IT website
 
-Fresh rebuild of the Future Solutions agency site. The homepage follows the section order and layout patterns of the reference site (focotik.agency), restyled in the colours of the Future Solutions logo. All copy, names, numbers and testimonials are **placeholders** to be replaced with real company content.
+Fresh rebuild of the Future Solutions IT agency site. The homepage follows the section order and layout patterns of the reference site (focotik.agency), restyled in the colours of the Future Solutions IT logo. All copy, names, numbers and testimonials are **placeholders** to be replaced with real company content.
 
 Planning notes: [`docs/focotik-reference-plan.md`](docs/focotik-reference-plan.md).
 
