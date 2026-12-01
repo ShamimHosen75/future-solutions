@@ -85,45 +85,6 @@ export const services = {
   ] satisfies ServiceCard[],
 };
 
-export const clientProof = {
-  eyebrow: "Client proof",
-  title: "Beyond the brief, our clients speak",
-  items: [
-    {
-      brand: "Client A",
-      quote:
-        "Placeholder testimonial. They understood our goals from the first call, delivered on schedule and the new platform doubled our enquiries in three months.",
-      name: "Client Name",
-      role: "Founder, Company A",
-      tags: ["Web app", "UI/UX", "SEO"],
-    },
-    {
-      brand: "Client B",
-      quote:
-        "Placeholder testimonial. Clear communication, fast iterations and a product our customers love using every day. We will keep building with them.",
-      name: "Client Name",
-      role: "CEO, Company B",
-      tags: ["Mobile app", "MVP", "Design system"],
-    },
-    {
-      brand: "Client C",
-      quote:
-        "Placeholder testimonial. Our old system was slowing the whole team down. The custom dashboard they built saves us hours every week.",
-      name: "Client Name",
-      role: "Operations Lead, Company C",
-      tags: ["Custom software", "Dashboard"],
-    },
-    {
-      brand: "Client D",
-      quote:
-        "Placeholder testimonial. From branding to the online store, everything feels like one consistent experience. Sales are up and returns are down.",
-      name: "Client Name",
-      role: "Director, Company D",
-      tags: ["E-commerce", "Branding"],
-    },
-  ],
-};
-
 export const ai = {
   eyebrow: "How we use AI",
   title: "AI-accelerated delivery, human-led quality",
@@ -176,23 +137,6 @@ export const numbers = {
     { value: 4.9, suffix: "", label: "Average rating", tone: "orange", decimals: 1 },
   ],
 } as const;
-
-export const recognition = {
-  eyebrow: "Recognition",
-  title: "Recognised for quality work",
-  intro: "Our work and client feedback are featured across leading review and design platforms.",
-  /** Placeholder labels. Replace with your real profile badges and links. */
-  badges: [
-    { name: "Google", text: "5.0 rating on Google reviews" },
-    { name: "Clutch", text: "Verified reviews on Clutch" },
-    { name: "Upwork", text: "Top Rated on Upwork" },
-    { name: "Behance", text: "Projects featured on Behance" },
-    { name: "Dribbble", text: "Featured profile on Dribbble" },
-    { name: "Fiverr", text: "Level 2 seller on Fiverr" },
-    { name: "GoodFirms", text: "Top web developers" },
-    { name: "LinkedIn", text: "Growing community" },
-  ],
-};
 
 export const insights = {
   eyebrow: "Insights",

@@ -6,7 +6,6 @@ import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 import { NamedIcon } from "@/components/ui/icon-map";
 import { ArrowUpRight, Mail, Pin, Whatsapp } from "@/components/ui/icons";
 import { Contact } from "@/components/sections/contact";
-import { Recognition } from "@/components/sections/recognition";
 import { Faq } from "@/components/sections/faq";
 
 export const metadata: Metadata = {
@@ -71,7 +70,6 @@ export default function ContactPage() {
         </Container>
       </Section>
 
-      <Recognition />
       <Faq eyebrow="FAQs" title="Before you get in touch" items={contactPage.faqs} />
     </>
   );
