@@ -5,7 +5,6 @@ import { WorkGrid } from "@/components/page/work-grid";
 import { CtaBand } from "@/components/page/cta-band";
 import { Button, Container, Section } from "@/components/ui/primitives";
 import { Partners } from "@/components/sections/partners";
-import { ClientProof } from "@/components/sections/client-proof";
 
 export const metadata: Metadata = {
   title: "Our work",
@@ -37,7 +36,6 @@ export default function WorkPage() {
       </Section>
 
       <Partners />
-      <ClientProof />
       <CtaBand />
     </>
   );

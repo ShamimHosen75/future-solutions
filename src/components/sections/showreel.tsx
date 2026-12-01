@@ -5,6 +5,8 @@ import { showreel } from "@/content/home";
 import { Container } from "@/components/ui/primitives";
 import { Close, Play } from "@/components/ui/icons";
 
+export const SHOWREEL_OPEN_EVENT = "showreel:open";
+
 /**
  * Large rounded showreel card. Plays a muted loop while visible (once a video file is set),
  * and opens a full lightbox player on click.
@@ -25,6 +27,13 @@ export const Showreel = () => {
     return () => observer.disconnect();
   }, []);
 
+  // The hero play button opens the same player.
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(SHOWREEL_OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(SHOWREEL_OPEN_EVENT, onOpen);
+  }, []);
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -33,7 +42,7 @@ export const Showreel = () => {
   }, [open]);
 
   return (
-    <section className="bg-paper pt-28 pb-16 sm:pt-36">
+    <section id="showreel" className="bg-paper pt-20 pb-16 sm:pt-28">
       <Container>
         <button
           type="button"

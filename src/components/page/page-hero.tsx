@@ -21,7 +21,7 @@ type PageHeroProps = {
 export const PageHero = ({ eyebrow, title, intro, crumbs, align = "center", children, flush, className }: PageHeroProps) => (
   <section
     data-tone="dark"
-    className={cn("relative overflow-hidden bg-ink pt-32 text-white sm:pt-40", flush ? "pb-0" : "pb-20 sm:pb-24", className)}
+    className={cn("relative overflow-hidden bg-ink-veil pt-32 text-white sm:pt-40", flush ? "pb-0" : "pb-20 sm:pb-24", className)}
   >
     <HeroGlow />
     {flush ? <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-ink" /> : null}

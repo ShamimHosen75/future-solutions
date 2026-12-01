@@ -59,7 +59,7 @@ export default async function CaseStudyPage({ params }: Params) {
 
   return (
     <>
-      <section data-tone="dark" className="relative overflow-hidden bg-ink pt-32 pb-40 text-white sm:pt-40 sm:pb-56">
+      <section data-tone="dark" className="relative overflow-hidden bg-ink-veil pt-32 pb-40 text-white sm:pt-40 sm:pb-56">
         <HeroGlow />
         <Container className="relative">
           <nav aria-label="Breadcrumb" data-reveal className="mb-6 text-xs text-white/55">

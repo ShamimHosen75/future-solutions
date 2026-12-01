@@ -11,14 +11,17 @@ export const Marquee = ({
   duration = 40,
   className,
   gapClass = "gap-4",
+  fade = true,
 }: {
   children: ReactNode;
   reverse?: boolean;
   duration?: number;
   className?: string;
   gapClass?: string;
+  /** Fade the left and right edges. */
+  fade?: boolean;
 }) => (
-  <div className={cn("pause-on-hover mask-fade-x overflow-hidden", className)}>
+  <div className={cn("pause-on-hover overflow-hidden", fade && "mask-fade-x", className)}>
     <div
       className={cn("flex w-max", reverse ? "animate-marquee-reverse" : "animate-marquee")}
       style={{ "--marquee-duration": `${duration}s` } as CSSProperties}

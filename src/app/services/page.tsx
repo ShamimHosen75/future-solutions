@@ -5,7 +5,6 @@ import { ServiceCard } from "@/components/page/service-card";
 import { CtaBand } from "@/components/page/cta-band";
 import { Button, Container, Eyebrow, Section } from "@/components/ui/primitives";
 import { HowWeWork } from "@/components/sections/how-we-work";
-import { ClientProof } from "@/components/sections/client-proof";
 import { Faq } from "@/components/sections/faq";
 
 export const metadata: Metadata = {
@@ -59,7 +58,6 @@ export default function ServicesPage() {
       </Section>
 
       <HowWeWork />
-      <ClientProof />
       <Faq />
       <CtaBand />
     </>

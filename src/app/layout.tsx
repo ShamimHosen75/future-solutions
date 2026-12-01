@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { WaveBackground } from "@/components/motion/wave-background";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -40,9 +41,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <MotionProvider>
           <div aria-hidden data-scroll-progress className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-[linear-gradient(90deg,#ffb547,#fd4d00,#00d4ff)] motion-reduce:hidden" style={{ transform: "scaleX(0)" }} />
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <WaveBackground />
+          <div className="relative z-[1]">
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+          </div>
         </MotionProvider>
       </body>
     </html>

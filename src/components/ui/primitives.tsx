@@ -17,7 +17,7 @@ export const Section = ({ tone = "light", className, ...props }: SectionProps) =
     data-tone={tone}
     className={cn(
       "relative py-20 sm:py-28",
-      tone === "dark" ? "bg-ink text-white" : "bg-paper text-text",
+      tone === "dark" ? "bg-ink-veil text-white" : "bg-paper text-text",
       className,
     )}
     {...props}

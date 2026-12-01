@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 /**
- * The Future Solutions mark, redrawn as a crisp vector from the original logo artwork.
+ * The Future Solutions IT mark, redrawn as a crisp vector from the original logo artwork.
  * Pass a unique `id` when more than one mark is on the page, so gradient ids stay unique.
  */
 export const LogoMark = ({ id = "fs", className, title }: { id?: string; className?: string; title?: string }) => (

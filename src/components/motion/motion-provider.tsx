@@ -30,7 +30,12 @@ const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: r
  * - `[data-kinetic]` text: words light up one by one as the block scrolls past
  * - `[data-progress-line]` elements: scale from 0 to 1 along X as their parent scrolls through view
  * - `[data-scroll-progress]` bar: fills with page scroll
+ * - `[data-progress-y]` line: grows from the top as its parent scrolls through view
+ * - `[data-step]` items: get `is-active` once they reach the middle of the screen
+ * - `[data-stack-card]` cards: sticky deck; each card shrinks back a little as the next one slides over it (desktop)
+ * - `[data-drift="-12"]` text: slides sideways by that many percent of its width while it crosses the screen
  * - `[data-magnetic]` elements: pull gently toward the pointer
+ * - `[data-spotlight]` cards: a soft glow follows the pointer (CSS reads --mx / --my)
  * Scroll animations are rebuilt on every route change. Everything is skipped under prefers-reduced-motion.
  */
 export const MotionProvider = ({ children }: { children: ReactNode }) => {
@@ -149,9 +154,21 @@ export const MotionProvider = ({ children }: { children: ReactNode }) => {
         gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.3 } });
       });
 
-      // Hero logo: rises and settles on first paint.
-      gsap.utils.toArray<HTMLElement>("[data-hero-logo]").forEach((el) => {
-        gsap.fromTo(el, { opacity: 0, y: 120, scale: 0.8, rotation: -8 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 1.6, ease: "expo.out", delay: 0.3 });
+      gsap.utils.toArray<HTMLElement>("[data-progress-y]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { scaleY: 0 },
+          { scaleY: 1, ease: "none", scrollTrigger: { trigger: el.parentElement ?? el, start: "top 60%", end: "bottom 60%", scrub: 0.4 } },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-step]").forEach((el) => {
+        ScrollTrigger.create({ trigger: el, start: "top 62%", toggleClass: { targets: el, className: "is-active" } });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-drift]").forEach((el) => {
+        const distance = Number(el.dataset.drift) || -10;
+        gsap.fromTo(el, { xPercent: 0 }, { xPercent: distance, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
       });
     });
 
@@ -179,6 +196,32 @@ export const MotionProvider = ({ children }: { children: ReactNode }) => {
       };
     });
 
+    // Stacked cards only stick on wider screens, so only shrink them there.
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 768px)", () => {
+      const cards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        const inner = card.querySelector("[data-stack-inner]");
+        if (!next || !inner) return;
+        const scrollTrigger = { trigger: next, start: "top bottom", end: "top 20%", scrub: true };
+        gsap.to(inner, { scale: 0.94, ease: "none", scrollTrigger });
+        const shade = inner.querySelector("[data-stack-shade]");
+        if (shade) gsap.to(shade, { opacity: 0.5, ease: "none", scrollTrigger: { ...scrollTrigger } });
+      });
+    });
+
+    // Pointer spotlight on cards: one delegated listener writes the glow position as CSS variables.
+    const onSpotlight = (e: PointerEvent) => {
+      const card = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-spotlight]");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (finePointer) document.addEventListener("pointermove", onSpotlight, { passive: true });
+
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     // Fonts and images can shift layout after first paint.
     const refresh = () => ScrollTrigger.refresh();
@@ -186,8 +229,10 @@ export const MotionProvider = ({ children }: { children: ReactNode }) => {
 
     return () => {
       cancelAnimationFrame(frame);
+      document.removeEventListener("pointermove", onSpotlight);
       window.removeEventListener("load", refresh);
       cleanups.forEach((fn) => fn());
+      mm.revert();
       ctx.revert();
     };
   }, [pathname]);

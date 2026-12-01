@@ -15,7 +15,7 @@ export const CtaBand = ({
   cta = { label: "Let's talk", href: "/contact" },
   tone = "light",
 }: CtaBandProps) => (
-  <section className={cn("py-16 sm:py-20", tone === "dark" ? "bg-ink" : "bg-paper")}>
+  <section className={cn("py-16 sm:py-20", tone === "dark" ? "bg-ink-veil" : "bg-paper")}>
     <Container>
       <div
         data-zoom

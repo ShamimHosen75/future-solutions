@@ -9,8 +9,6 @@ import { LinkedIn } from "@/components/ui/icons";
 import { Counter } from "@/components/motion/counter";
 import { Marquee } from "@/components/motion/marquee";
 import { Partners } from "@/components/sections/partners";
-import { ClientProof } from "@/components/sections/client-proof";
-import { Recognition } from "@/components/sections/recognition";
 import { Contact } from "@/components/sections/contact";
 import { site } from "@/content/site";
 
@@ -64,7 +62,7 @@ export default function AboutPage() {
       <Partners />
 
       {/* 4. Team marquee + kinetic headline */}
-      <section data-tone="dark" className="overflow-hidden bg-ink py-20 text-white sm:py-28">
+      <section data-tone="dark" className="overflow-hidden bg-ink-veil py-20 text-white sm:py-28">
         <Marquee duration={50} gapClass="gap-4">
           {about.team.map((m, i) => (
             <div
@@ -201,9 +199,6 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* 10. Testimonials + recognition */}
-      <ClientProof />
-      <Recognition />
 
       {/* 11. Team grid + careers */}
       <Section tone="light" id="team">
