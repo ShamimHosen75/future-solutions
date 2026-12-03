@@ -1,84 +1,84 @@
-# Future Solutions — website & admin dashboard
+# Future Solutions website
 
-> Smart Solutions. Lasting Impact.
+Fresh rebuild of the Future Solutions agency site. The homepage follows the section order and layout patterns of the reference site (focotik.agency), restyled in the colours of the Future Solutions logo. All copy, names, numbers and testimonials are **placeholders** to be replaced with real company content.
 
-Official website and content dashboard for **Future Solutions**, a software company and IT training institute in Uttara, Dhaka.
+Planning notes: [`docs/focotik-reference-plan.md`](docs/focotik-reference-plan.md).
 
 ## Stack
 
-| Layer | Choice |
-| --- | --- |
-| Framework | Next.js 15 (App Router, `src/`), TypeScript strict |
-| Styling | Tailwind CSS v4 with brand tokens as CSS variables |
-| Motion / 3D | GSAP + ScrollTrigger, Lenis, Motion, Three.js via React Three Fiber |
-| Data | Supabase (Postgres, Auth, Storage, RLS) via `@supabase/ssr` |
-| Dashboard UI | shadcn/ui primitives, TanStack Table, React Hook Form + Zod, Tiptap, dnd-kit |
-| Email / Hosting | Resend / Vercel |
+Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Lenis smooth scroll · Geist font
 
-## Getting started
+## Run it
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in your keys
-npm run dev
+npm run dev        # http://localhost:3000
+npm run build      # production build
 ```
 
-The site renders with built-in defaults until Supabase is configured, so the design system can be reviewed without a database.
-
-### Supabase setup
-
-1. Create a project at supabase.com and copy the URL, anon key and service-role key into `.env.local`.
-2. Apply the schema. Either paste the files in `supabase/migrations/` (in order) into the SQL editor, or link the CLI:
-
-   ```bash
-   npx supabase init          # creates supabase/config.toml (migrations are already here)
-   npx supabase link --project-ref YOUR-PROJECT-REF
-   npm run db:push            # applies supabase/migrations/*
-   ```
-
-3. Load sample content by running `supabase/seed.sql` in the SQL editor (it is idempotent; safe to re-run).
-4. Create your admin account in **Authentication → Users** (or sign up through `/admin/login`). The **first** user automatically gets the `admin` role; later users are `editor` until an admin promotes them.
-5. Optional: regenerate `src/types/database.ts` from the live schema with `npm run db:types`.
-
-### Scripts
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run check` | Lint, typecheck and production build |
-| `npm run db:push` | Apply migrations to the linked Supabase project |
-| `npm run db:reset` | Reset a local Supabase stack and re-seed |
-| `npm run db:types` | Regenerate database types |
-
-## Project layout
+## Where things live
 
 ```
 src/
-  app/              routes (public pages under (site), admin under /admin)
+  app/
+    page.tsx              homepage: ordered list of sections (add / remove / reorder here)
+    layout.tsx            header, footer, motion provider, SEO metadata
+    globals.css           brand colour tokens and keyframes
+    api/contact/route.ts  "Send a brief" form endpoint (delivery not wired yet, see TODO)
+  content/
+    site.ts               company name, contact details, navigation, offices
+    home.ts               all homepage copy and data (placeholders)
   components/
-    ui/             design-system primitives (Button, GlassCard, Logo…)
-    layout/         Header, Footer, WhatsApp button
-    sections/       page sections (hero, services, stats…)
-    three/          React Three Fiber scenes
-    admin/          dashboard components
-  lib/
-    data/           typed, cached Supabase queries (one file per table)
-    supabase/       browser / server / public / admin clients + middleware
-    env.ts          Zod-validated environment variables
-    site.ts         static site constants (navigation, contact fallbacks)
-  types/            database + content types
-supabase/
-  migrations/       schema, RLS, storage bucket
-  seed.sql          realistic sample content
-public/brand/       logo assets (see README inside)
+    sections/             one file per homepage section
+    layout/               header (mega menu, mobile menu) and footer
+    motion/               motion provider, marquee, counter
+    ui/                   buttons, headings, icons, placeholder artwork
+public/brand/             logo files (original, transparent, mark, hero)
 ```
 
-## Access model
+## Brand colours (from the logo)
 
-| Role | Can |
-| --- | --- |
-| Visitor (anon) | Read published content; submit leads and reviews (reviews land unapproved) |
-| Editor | Everything above plus create / edit / publish all content and media |
-| Admin | Everything, plus leads inbox, site settings, users and analytics |
+| Token | Hex | Use |
+| --- | --- | --- |
+| `orange-300 / 500 / 600` | `#FFB547` `#FE6B01` `#FD4D00` | primary buttons, accents, eyebrows |
+| `blue-400 / 600 / 800` | `#00D4FF` `#006BC8` `#003A80` | secondary accents, AI section, glows |
+| `ink` | `#04070D` | dark sections |
+| `paper` | `#F6F7F9` | light sections |
 
-Roles live in `public.profiles.role` and are enforced by Postgres RLS, not just by the UI.
+## Homepage sections (in order)
+
+1. Hero: rating badges, headline, CTA, four counting stats, floating logo with pointer tilt
+2. Showreel card with lightbox player (set `showreel.videoSrc` in `content/home.ts`)
+3. Partner logos: three marquee rows in alternating directions
+4. Featured work: 2-column case-study grid with hover zoom
+5. Redesign callout with animated growth curve
+6. Services carousel (auto-scrolling cards, pauses on hover)
+7. Client proof: logo tabs switch a video testimonial and quote, auto-advancing
+8. How we use AI (brand-blue panel)
+9. How we work: 3 steps and a CTA banner
+10. Daily working model with a chat mock-up
+11. Why us: six "from / to" comparison points
+12. By the numbers: colour tiles with counters
+13. Recognition badges
+14. FAQ accordion (with FAQPage structured data)
+15. Contact: team leads, next steps, booking card and the brief form
+
+### Adding a new section
+
+1. Create `src/components/sections/my-section.tsx` (wrap it in `<Section tone="light|dark">` and use `<SectionHeading>` for a consistent heading).
+2. Put its copy in `src/content/home.ts`.
+3. Add it to the `sections` array in `src/app/page.tsx` at the position you want.
+
+## Motion
+
+- Headings built with `SplitText` / `SectionHeading` slide up word by word when they enter the viewport.
+- Any element with `data-reveal` fades and rises in, staggered with its neighbours.
+- Lenis smooth scroll runs on mouse/trackpad devices only.
+- Everything is turned off under `prefers-reduced-motion`.
+
+## Still to do
+
+- Replace placeholder content, client logos, project images and testimonials.
+- Add the showreel video and a booking link (`site.bookingUrl`).
+- Connect the contact form to email or a CRM (`src/app/api/contact/route.ts`).
+- Build the inner pages (services, work, case study, pricing, about, blog, contact) from the plan.
