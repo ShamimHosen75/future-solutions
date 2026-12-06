@@ -14,7 +14,7 @@ export const ServiceCard = ({ service }: { service: Service }) => (
       <span className="flex size-12 items-center justify-center rounded-xl bg-[linear-gradient(135deg,rgb(254_107_1/0.12),rgb(0_150_230/0.12))] text-orange-500">
         <NamedIcon name={service.icon} className="size-6 transition-transform duration-500 group-hover:scale-110" />
       </span>
-      <span className="flex size-9 items-center justify-center rounded-full border border-line text-ink transition-[background-color,color,border-color,transform] duration-500 group-hover:rotate-45 group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+      <span className="flex size-9 items-center justify-center rounded-full border border-line text-ink transition-[background-color,color,border-color,transform] duration-500 group-hover:rotate-45 group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-snow">
         <ArrowUpRight className="size-4" />
       </span>
     </div>

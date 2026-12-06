@@ -22,7 +22,7 @@ export default function WorkPage() {
 
           <div
             data-zoom
-            className="mt-20 flex flex-col items-start justify-between gap-6 rounded-[var(--radius-card)] bg-[linear-gradient(135deg,#cdf3ff,#ffe6cc)] p-8 sm:flex-row sm:items-center sm:p-10"
+            className="mt-20 flex flex-col items-start justify-between gap-6 rounded-[var(--radius-card)] bg-[image:var(--pastel)] p-8 sm:flex-row sm:items-center sm:p-10"
           >
             <div>
               <p className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{workPage.midCta.title}</p>

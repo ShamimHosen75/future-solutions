@@ -225,11 +225,11 @@ export const LaunchStage = () => {
       >
         {/* Sky, stars and the planet horizon */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,#04070d_0%,#05112b_38%,#0a2a6e_68%,#1f4fb8_80%)]" />
+          <div className="absolute inset-0 bg-[image:var(--ls-sky)]" />
           {STARS.map((star, i) => (
             <span
               key={i}
-              className="absolute rounded-full bg-white"
+              className="absolute rounded-full bg-[var(--ls-star)]"
               style={{ left: `${star.left}%`, top: `${star.top}%`, width: star.size, height: star.size, opacity: star.opacity }}
             />
           ))}
@@ -237,10 +237,8 @@ export const LaunchStage = () => {
           <div
             className="absolute top-[76%] left-1/2 aspect-square w-[460%] -translate-x-1/2 rounded-full sm:w-[300%] lg:w-[240%]"
             style={{
-              background:
-                "radial-gradient(60% 4% at 50% 0%, rgb(255 181 71 / 0.55), transparent 70%), radial-gradient(circle at 50% 0%, #142447 0%, #070d1c 6%, #04070d 14%)",
-              boxShadow:
-                "0 0 0 1.5px rgb(255 214 150 / 0.95), 0 -6px 24px 4px rgb(255 181 71 / 0.85), 0 -20px 90px 24px rgb(254 107 1 / 0.6), 0 -60px 200px 60px rgb(0 107 200 / 0.45)",
+              background: "var(--ls-planet)",
+              boxShadow: "var(--ls-planet-glow)",
             }}
           />
           <div className="absolute top-[76%] left-1/2 h-[3px] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[linear-gradient(90deg,transparent,#ffb547_25%,#fff6e6_50%,#ffb547_75%,transparent)] blur-[1.5px]" />
@@ -292,7 +290,7 @@ export const LaunchStage = () => {
                 onClick={press}
                 aria-pressed={!helmet}
                 aria-label={`${launchStage.button}: show the next service`}
-                className="group absolute flex aspect-square w-[13%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffb547,#fe6b01_45%,#c23a00)] text-[clamp(0.45rem,1.3vw,0.7rem)] leading-[1.05] font-black tracking-wide text-white uppercase shadow-[0_0_0_4px_rgb(4_7_13/0.6),0_0_24px_rgb(254_107_1/0.8)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 active:scale-90"
+                className="group absolute flex aspect-square w-[13%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffb547,#fe6b01_45%,#c23a00)] text-[clamp(0.45rem,1.3vw,0.7rem)] leading-[1.05] font-black tracking-wide text-snow uppercase shadow-[0_0_0_4px_rgb(4_7_13/0.6),0_0_24px_rgb(254_107_1/0.8)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 active:scale-90"
                 style={{ left: `${(BUTTON.x / 600) * 100}%`, top: `${(BUTTON.y / 620) * 100}%` }}
               >
                 <span className="absolute inset-0 animate-ping rounded-full bg-orange-500/30 motion-reduce:hidden" />

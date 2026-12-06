@@ -24,7 +24,7 @@ export const Hero = () => {
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div data-parallax="0.3" className="absolute -right-40 -top-40 h-[520px] w-[720px] rounded-full bg-orange-600/15 blur-[120px]" />
           <div data-parallax="-0.2" className="absolute -bottom-40 -left-20 h-[420px] w-[620px] rounded-full bg-blue-600/20 blur-[120px]" />
-          <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_40%,rgb(4_7_13/0.65))]" />
+          <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_40%,color-mix(in_oklab,var(--color-ink)_65%,transparent))]" />
         </div>
 
         <Container className="relative max-w-[1240px]">
@@ -61,7 +61,7 @@ export const Hero = () => {
                   className="group inline-flex h-16 items-center gap-5 rounded-full border border-white/15 bg-white/5 py-2 pr-2 pl-7 text-base font-medium shadow-[0_10px_40px_-12px_rgb(253_77_0/0.6)] transition-colors hover:bg-white/10"
                 >
                   {hero.cta.label}
-                  <span className="flex size-12 items-center justify-center rounded-full bg-gradient-orange transition-transform duration-500 group-hover:rotate-[-45deg]">
+                  <span className="flex size-12 items-center justify-center rounded-full bg-gradient-orange text-snow transition-transform duration-500 group-hover:rotate-[-45deg]">
                     <ArrowRight className="size-5" />
                   </span>
                 </Link>

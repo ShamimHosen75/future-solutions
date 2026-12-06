@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 
 /**
  * Site-wide three.js background: a flowing field of glowing particles in the brand orange and blue.
- * It sits fixed behind every page and shows through the dark sections, which use a translucent ink veil.
+ * It sits fixed behind every page and shows through the sections, which use a translucent veil.
+ * Dark theme: glowing additive particles. Light theme: deeper brand tones, normally blended, so they read on paper.
  *
  * Kept cheap on purpose:
  * - three.js is loaded lazily after the page is idle, so it never blocks first paint
@@ -79,6 +80,7 @@ export const WaveBackground = () => {
         uSize: { value: (small ? 2.8 : 3.4) * renderer.getPixelRatio() },
         uOrange: { value: new THREE.Color("#fe6b01") },
         uBlue: { value: new THREE.Color("#00d4ff") },
+        uAlpha: { value: 1 },
       };
 
       const material = new THREE.ShaderMaterial({
@@ -112,15 +114,31 @@ export const WaveBackground = () => {
         fragmentShader: /* glsl */ `
           uniform vec3 uOrange;
           uniform vec3 uBlue;
+          uniform float uAlpha;
           varying float vMix;
           varying float vFade;
           void main() {
             float d = length(gl_PointCoord - 0.5);
-            float alpha = smoothstep(0.5, 0.0, d) * vFade;
+            float alpha = smoothstep(0.5, 0.0, d) * vFade * uAlpha;
             gl_FragColor = vec4(mix(uOrange, uBlue, vMix), alpha);
           }
         `,
       });
+
+      const applyTheme = () => {
+        const light = document.documentElement.dataset.theme === "light";
+        uniforms.uOrange.value.set(light ? "#fd4d00" : "#fe6b01");
+        uniforms.uBlue.value.set(light ? "#0096e6" : "#00d4ff");
+        uniforms.uAlpha.value = light ? 0.55 : 1;
+        material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+        material.needsUpdate = true;
+      };
+      applyTheme();
+      const themeObserver = new MutationObserver(() => {
+        applyTheme();
+        render();
+      });
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
       const points = new THREE.Points(geometry, material);
       points.rotation.x = 0.12;
@@ -167,7 +185,7 @@ export const WaveBackground = () => {
       };
       const onVisibility = () => (document.hidden ? pause() : play());
 
-      // Only draw while a see-through (dark) section is on screen; solid light sections hide the canvas anyway.
+      // Only draw while a see-through section is on screen (every themed section is translucent).
       const visible = new Set<Element>();
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
@@ -177,7 +195,7 @@ export const WaveBackground = () => {
       const observeVeils = () => {
         observer.disconnect();
         visible.clear();
-        document.querySelectorAll("[data-tone='dark'], footer").forEach((el) => observer.observe(el));
+        document.querySelectorAll("main > section, main > div, footer").forEach((el) => observer.observe(el));
       };
       observeVeils();
       observeRef.current = observeVeils;
@@ -192,6 +210,7 @@ export const WaveBackground = () => {
       cleanup = () => {
         pause();
         observer.disconnect();
+        themeObserver.disconnect();
         observeRef.current = () => {};
         window.removeEventListener("resize", resize);
         window.removeEventListener("pointermove", onPointer);

@@ -13,7 +13,7 @@ const socials = [
 ];
 
 export const Footer = () => (
-  <footer className="bg-[#020408]/80 pt-16 pb-8 text-white">
+  <footer data-tone="dark" className="bg-ink/80 pt-16 pb-8 text-white">
     <Container>
       <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
         <div data-reveal="left">
@@ -47,7 +47,7 @@ export const Footer = () => (
 
       <ul className="mt-16 grid gap-3 md:grid-cols-3">
         {offices.map((o) => (
-          <li key={o.city} data-reveal="scale" className="relative overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(135deg,rgb(0_58_128/0.35),transparent_60%)] p-5">
+          <li key={o.city} data-reveal="scale" className="relative overflow-hidden rounded-2xl border border-white/10 bg-[image:var(--office-tint)] p-5">
             <span className="text-2xl" aria-hidden>
               {o.flag}
             </span>

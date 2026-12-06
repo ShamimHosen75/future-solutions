@@ -40,7 +40,7 @@ export const NewsletterForm = () => {
           aria-invalid={!!error}
           className="min-w-0 flex-1 bg-transparent px-4 text-sm text-ink placeholder:text-muted/70 focus:outline-none"
         />
-        <button type="submit" className="h-11 shrink-0 rounded-full bg-gradient-orange px-5 text-sm font-medium text-white active:scale-[0.97]">
+        <button type="submit" className="h-11 shrink-0 rounded-full bg-gradient-orange px-5 text-sm font-medium text-snow active:scale-[0.97]">
           Subscribe
         </button>
       </div>

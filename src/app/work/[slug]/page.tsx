@@ -110,7 +110,7 @@ export default async function CaseStudyPage({ params }: Params) {
         </Container>
       </section>
 
-      <div className="relative bg-paper">
+      <div data-tone="light" className="relative bg-paper">
         <Container className="relative -mt-28 sm:-mt-44">
           <div data-clip className="overflow-hidden rounded-[calc(var(--radius-card)*1.4)] shadow-[0_40px_80px_-40px_rgb(4_7_13/0.6)]">
             <MockVisual theme={project.theme} device={project.device} className="aspect-[16/9]" />
@@ -172,7 +172,8 @@ export default async function CaseStudyPage({ params }: Params) {
                   <div
                     key={m.label}
                     data-reveal="scale"
-                    className={cn("flex flex-col rounded-[var(--radius-card)] p-5 text-white", i === 0 ? "bg-gradient-orange" : "bg-ink")}
+                    data-tone={i === 0 ? "keep" : "dark"}
+                    className={cn("flex flex-col rounded-[var(--radius-card)] p-5 text-white ring-1 ring-white/10", i === 0 ? "bg-gradient-orange" : "bg-ink")}
                   >
                     <dt className="order-2 mt-1 text-xs opacity-80 sm:text-sm">{m.label}</dt>
                     <dd className="text-2xl font-semibold tracking-tight sm:text-4xl">{m.value}</dd>
@@ -195,7 +196,7 @@ export default async function CaseStudyPage({ params }: Params) {
         </Container>
       </Section>
 
-      <section className="border-t border-line bg-white py-20 sm:py-28">
+      <section data-tone="light" className="border-t border-line bg-white py-20 sm:py-28">
         <Container>
           <SectionHeading
             eyebrow="More projects"

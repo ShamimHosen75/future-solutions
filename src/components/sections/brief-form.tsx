@@ -50,7 +50,7 @@ export const BriefForm = () => {
   if (status === "sent") {
     return (
       <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-[var(--radius-card)] border border-white/10 bg-ink-2/70 p-8 text-center backdrop-blur-md text-white motion-safe:animate-[fade-in_0.5s_ease-out]">
-        <span className="flex size-14 items-center justify-center rounded-full bg-gradient-orange text-2xl text-white">✓</span>
+        <span className="flex size-14 items-center justify-center rounded-full bg-gradient-orange text-2xl text-snow">✓</span>
         <p className="mt-5 text-2xl font-semibold">Thanks, we have your brief</p>
         <p className="mt-2 max-w-sm text-sm text-muted-dark">We will reply within 24 hours, usually the same day.</p>
         <button type="button" onClick={() => setStatus("idle")} className="mt-6 text-sm font-medium text-orange-400 underline-offset-4 hover:underline">
@@ -95,7 +95,7 @@ export const BriefForm = () => {
                   key={t}
                   className={cn(
                     "cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-400",
-                    checked ? "border-orange-500 bg-orange-500 text-white" : "border-white/15 text-white/80 hover:border-white/40",
+                    checked ? "border-orange-500 bg-orange-500 text-snow" : "border-white/15 text-white/80 hover:border-white/40",
                   )}
                 >
                   <input
@@ -121,7 +121,7 @@ export const BriefForm = () => {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-8 h-12 w-full rounded-full bg-gradient-orange font-medium text-white shadow-[0_8px_30px_-8px_rgb(253_77_0/0.7)] transition-[transform,opacity] active:scale-[0.98] disabled:opacity-60"
+        className="mt-8 h-12 w-full rounded-full bg-gradient-orange font-medium text-snow shadow-[0_8px_30px_-8px_rgb(253_77_0/0.7)] transition-[transform,opacity] active:scale-[0.98] disabled:opacity-60"
       >
         {status === "sending" ? "Sending..." : "Submit"}
       </button>

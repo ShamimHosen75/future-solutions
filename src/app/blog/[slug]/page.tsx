@@ -69,7 +69,7 @@ export default async function PostPage({ params }: Params) {
         </Container>
       </section>
 
-      <div className="bg-paper">
+      <div data-tone="light" className="bg-paper">
         <Container className="-mt-28 max-w-[1080px] sm:-mt-36">
           <div data-clip className="overflow-hidden rounded-[calc(var(--radius-card)*1.4)] shadow-[0_40px_80px_-40px_rgb(4_7_13/0.6)]">
             <MockVisual theme={post.theme} device={post.device} className="aspect-[16/8]" />
@@ -77,7 +77,7 @@ export default async function PostPage({ params }: Params) {
         </Container>
       </div>
 
-      <section className="bg-paper py-16 sm:py-24">
+      <section data-tone="light" className="bg-paper py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-[220px_1fr] lg:gap-16">
           <aside className="hidden lg:block">
             <ChapterNav chapters={toc} title="On this page" numbered={false} />
@@ -104,7 +104,7 @@ export default async function PostPage({ params }: Params) {
                   </ul>
                 ) : null}
                 {i === inlineCtaAfter ? (
-                  <aside className="mt-10 rounded-[var(--radius-card)] bg-[linear-gradient(135deg,#cdf3ff,#ffe6cc)] p-6 sm:p-8">
+                  <aside className="mt-10 rounded-[var(--radius-card)] bg-[image:var(--pastel)] p-6 sm:p-8">
                     <p className="text-xl font-semibold text-ink">Planning a project like this?</p>
                     <p className="mt-1.5 text-sm text-ink/70">Get a free consultation and a fixed quote from our team.</p>
                     <Button href="/contact" variant="dark" className="mt-5">
@@ -127,7 +127,7 @@ export default async function PostPage({ params }: Params) {
         </Container>
       </section>
 
-      <section className="border-t border-line bg-white py-20 sm:py-24">
+      <section data-tone="light" className="border-t border-line bg-white py-20 sm:py-24">
         <Container>
           <h2 className="mb-10 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">Related articles</h2>
           <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

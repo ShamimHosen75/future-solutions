@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 export const LegalPage = ({ title, updated, sections }: { title: string; updated: string; sections: { heading: string; text: string }[] }) => (
   <>
     <PageHero title={title} intro={`Last updated ${updated}. Placeholder text, replace with your reviewed policy.`} crumbs={[{ label: title }]} />
-    <section className="bg-paper py-16 sm:py-24">
+    <section data-tone="light" className="bg-paper py-16 sm:py-24">
       <Container className="max-w-[760px]">
         {sections.map((s) => (
           <div key={s.heading} className="mb-10">

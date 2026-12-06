@@ -51,7 +51,7 @@ export const ServicesBento = () => (
                       </li>
                     ))}
                   </ul>
-                  <span className="mt-auto flex size-10 items-center justify-center rounded-full border border-white/15 transition-[background-color,border-color,transform] duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-orange-500">
+                  <span className="mt-auto flex size-10 items-center justify-center rounded-full border border-white/15 transition-[background-color,border-color,transform] duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-orange-500 group-hover:text-snow">
                     <ArrowUpRight className="size-4" />
                     <span className="sr-only">Learn more about {item.title}</span>
                   </span>

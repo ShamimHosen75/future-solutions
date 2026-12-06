@@ -15,10 +15,11 @@ export const CtaBand = ({
   cta = { label: "Let's talk", href: "/contact" },
   tone = "light",
 }: CtaBandProps) => (
-  <section className={cn("py-16 sm:py-20", tone === "dark" ? "bg-ink-veil" : "bg-paper")}>
+  <section data-tone={tone} className={cn("py-16 sm:py-20", tone === "dark" ? "bg-ink-veil" : "bg-paper")}>
     <Container>
       <div
         data-zoom
+        data-tone="keep"
         className="relative overflow-hidden rounded-[calc(var(--radius-card)*1.4)] bg-[linear-gradient(135deg,#003a80_0%,#04070d_55%,#3a0d00_100%)] px-6 py-12 text-white ring-1 ring-white/10 sm:px-12 sm:py-16"
       >
         <div aria-hidden data-parallax="0.4" className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-orange-600/30 blur-[100px]" />

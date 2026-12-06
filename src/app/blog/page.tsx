@@ -34,14 +34,14 @@ export default function BlogPage() {
         </Container>
       </Section>
 
-      <section className="border-t border-line bg-white py-20 sm:py-28">
+      <section data-tone="light" className="border-t border-line bg-white py-20 sm:py-28">
         <Container>
           <SectionHeading eyebrow="All articles" title="Latest from the team" />
           <BlogGrid />
         </Container>
       </section>
 
-      <section className="bg-paper pt-16 sm:pt-20">
+      <section data-tone="light" className="bg-paper pt-16 sm:pt-20">
         <Container>
           <div
             data-zoom

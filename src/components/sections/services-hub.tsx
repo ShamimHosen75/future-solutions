@@ -129,7 +129,7 @@ export const ServicesHub = () => {
 
           <div className="relative flex justify-center lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">
             <span aria-hidden className="hub-glow pointer-events-none absolute left-1/2 top-1/2 size-[22rem] -translate-x-1/2 -translate-y-1/2 rounded-full" />
-            <div ref={tileRef} className="hub-tile relative flex size-28 items-center justify-center rounded-[1.6rem] border border-white/15 bg-[linear-gradient(160deg,#1a2338,#070b14)] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.08)] sm:size-32">
+            <div ref={tileRef} className="hub-tile relative flex size-28 items-center justify-center rounded-[1.6rem] border border-white/15 bg-[image:var(--hub-tile-bg)] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.08)] sm:size-32">
               <span className="flex size-[4.5rem] items-center justify-center rounded-full bg-white/[0.04] ring-1 ring-white/10 sm:size-20">
                 <LogoMark id="hub-logo" title="Future Solutions IT" className="h-11 w-auto sm:h-12" />
               </span>
@@ -148,7 +148,7 @@ export const ServicesHub = () => {
                     }}
                     href={serviceHref(service.slug)}
                     className={cn(
-                      "group relative flex items-center gap-3 rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgb(17_26_46/0.95),rgb(7_11_20/0.95))] px-4 py-3.5 shadow-[0_20px_40px_-24px_rgb(0_0_0/0.9)] transition-colors duration-300",
+                      "group relative flex items-center gap-3 rounded-2xl border border-white/10 bg-[image:var(--hub-card-bg)] px-4 py-3.5 shadow-[0_20px_40px_-24px_var(--shadow-ink)] transition-colors duration-300",
                       slot.side === "left" ? "hover:border-orange-400/50" : "hover:border-blue-400/50",
                     )}
                   >

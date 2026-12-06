@@ -104,6 +104,7 @@ export const PricingPlans = () => {
           {pricing.subscription.map((plan, i) => (
             <li
               key={plan.name}
+              data-tone={plan.highlighted ? "keep" : undefined}
               className={cn(
                 "relative flex flex-col rounded-[calc(var(--radius-card)*1.2)] p-7 motion-safe:animate-[fade-in_0.5s_ease-out_both]",
                 plan.highlighted ? "bg-ink text-white shadow-[0_40px_80px_-40px_rgb(253_77_0/0.6)] ring-1 ring-orange-500/50" : "border border-line bg-white",
@@ -111,7 +112,7 @@ export const PricingPlans = () => {
               style={{ animationDelay: `${i * 80}ms` }}
             >
               {plan.highlighted ? (
-                <span className="absolute -top-3 left-7 rounded-full bg-gradient-orange px-3 py-1 text-xs font-semibold text-white">Most popular</span>
+                <span className="absolute -top-3 left-7 rounded-full bg-gradient-orange px-3 py-1 text-xs font-semibold text-snow">Most popular</span>
               ) : null}
               <h3 className="text-xl font-semibold">{plan.name}</h3>
               <p className={cn("mt-2 text-sm", plan.highlighted ? "text-muted-dark" : "text-muted")}>{plan.description}</p>

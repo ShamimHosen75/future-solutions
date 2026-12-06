@@ -282,6 +282,7 @@ export const LatestWork = () => {
               >
                 <Link
                   href={project.href}
+                  data-tone="keep"
                   draggable={false}
                   tabIndex={isActive ? 0 : -1}
                   onClick={(e) => onCardClick(e, i)}
@@ -293,7 +294,7 @@ export const LatestWork = () => {
                 >
                   <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_55%_at_30%_0%,rgb(255_255_255/0.35),transparent_70%)]" />
                   <span className="relative flex items-center gap-1.5">
-                    <span className="flex h-7 w-10 items-center justify-center rounded-full bg-orange-600 text-white shadow-[0_6px_16px_-6px_rgb(253_77_0/0.9)] sm:h-8 sm:w-11">
+                    <span className="flex h-7 w-10 items-center justify-center rounded-full bg-orange-600 text-snow shadow-[0_6px_16px_-6px_rgb(253_77_0/0.9)] sm:h-8 sm:w-11">
                       <LiveIcon className="size-4" />
                     </span>
                     <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-ink sm:px-3.5 sm:text-sm">{project.category}</span>

@@ -7,6 +7,7 @@ import { navigation } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/primitives";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { ArrowRight, ChevronDown, Close, Menu } from "@/components/ui/icons";
 
 export const Header = () => {
@@ -59,6 +60,7 @@ export const Header = () => {
 
   return (
     <header
+      data-tone="dark"
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500",
         hidden && !mobileOpen && !servicesOpen ? "-translate-y-full" : "translate-y-0",
@@ -129,6 +131,7 @@ export const Header = () => {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <div className="hidden sm:block">
             <Button href="/contact">Let&apos;s talk</Button>
           </div>
@@ -147,7 +150,7 @@ export const Header = () => {
       {/* Mobile menu */}
       <div
         className={cn(
-          "fixed inset-x-0 top-18 bottom-0 overflow-y-auto bg-ink px-5 pb-10 pt-6 transition-[opacity,visibility] duration-300 lg:hidden",
+          "fixed inset-x-0 top-18 h-[calc(100dvh-4.5rem)] overflow-y-auto bg-ink px-5 pb-10 pt-6 transition-[opacity,visibility] duration-300 lg:hidden",
           mobileOpen ? "visible opacity-100" : "invisible opacity-0",
         )}
       >

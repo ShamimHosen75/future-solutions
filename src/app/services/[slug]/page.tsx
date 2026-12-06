@@ -79,7 +79,7 @@ export default async function ServicePage({ params }: Params) {
               {service.highlights.map((h) => (
                 <li key={h} className="flex items-start gap-2.5 text-sm text-white/85">
                   <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-gradient-orange">
-                    <Check className="size-3 text-white" strokeWidth={3} />
+                    <Check className="size-3 text-snow" strokeWidth={3} />
                   </span>
                   {h}
                 </li>
@@ -94,12 +94,12 @@ export default async function ServicePage({ params }: Params) {
       </section>
 
       {/* 2. Partners */}
-      <div className="pt-16 sm:pt-20 bg-paper">
+      <div data-tone="light" className="pt-16 sm:pt-20 bg-paper">
         <Partners />
       </div>
 
       {/* 3. Problem */}
-      <section className="bg-white py-20 sm:py-28">
+      <section data-tone="light" className="bg-white py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-center">
           <div data-reveal="left">
             <Eyebrow>{problem.eyebrow}</Eyebrow>
@@ -204,7 +204,7 @@ export default async function ServicePage({ params }: Params) {
       {/* 7. Fit */}
       <Section tone="light">
         <Container>
-          <div data-zoom className="grid gap-10 rounded-[calc(var(--radius-card)*1.4)] bg-[linear-gradient(135deg,#cdf3ff,#ffe6cc)] p-8 sm:p-12 lg:grid-cols-[1fr_1.4fr]">
+          <div data-zoom className="grid gap-10 rounded-[calc(var(--radius-card)*1.4)] bg-[image:var(--pastel)] p-8 sm:p-12 lg:grid-cols-[1fr_1.4fr]">
             <div>
               <Eyebrow>Are we a fit?</Eyebrow>
               <h2 className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl">We work best with teams who</h2>

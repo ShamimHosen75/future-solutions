@@ -73,7 +73,7 @@ export const MockVisual = ({
 }) => {
   const accent = theme === "blue" || theme === "cyan" ? "orange" : "blue";
   return (
-    <div className={cn("relative flex items-center justify-center overflow-hidden", !bare && backgrounds[theme], className)} aria-hidden>
+    <div data-tone="keep" className={cn("relative flex items-center justify-center overflow-hidden", !bare && backgrounds[theme], className)} aria-hidden>
       {device === "laptop" ? (
         <div className="w-[68%] translate-y-[6%]">
           <div className="aspect-[16/10] overflow-hidden rounded-t-lg border-[3px] border-b-0 border-black/80 shadow-2xl">

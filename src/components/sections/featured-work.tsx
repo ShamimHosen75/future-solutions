@@ -38,7 +38,8 @@ export const FeaturedWork = () => (
                 href={project.href}
                 data-stack-inner
                 data-spotlight
-                className="group relative grid origin-top overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink text-white shadow-[0_30px_80px_-40px_rgb(4_7_13/0.8)] md:min-h-[460px] md:grid-cols-[1fr_1.25fr]"
+                data-tone="dark"
+                className="group relative grid origin-top overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink text-white shadow-[0_30px_80px_-40px_var(--shadow-ink)] md:min-h-[460px] md:grid-cols-[1fr_1.25fr]"
               >
                 <div className="relative z-10 flex flex-col p-6 sm:p-10">
                   <p className="flex items-center gap-3 text-xs font-medium text-muted-dark">
@@ -69,7 +70,7 @@ export const FeaturedWork = () => (
                   ) : null}
                   <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium">
                     View case study
-                    <span className="flex size-9 items-center justify-center rounded-full bg-gradient-orange transition-transform duration-500 group-hover:rotate-45">
+                    <span className="flex size-9 items-center justify-center rounded-full bg-gradient-orange text-snow transition-transform duration-500 group-hover:rotate-45">
                       <ArrowUpRight className="size-4" />
                     </span>
                   </span>

@@ -45,7 +45,7 @@ export default function AboutPage() {
           />
           <ol className="grid gap-4 md:grid-cols-3">
             {about.mission.principles.map((p, i) => (
-              <li key={p.title} data-reveal="scale" className="relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-7 text-white">
+              <li key={p.title} data-reveal="scale" data-tone="dark" className="relative overflow-hidden rounded-[var(--radius-card)] bg-ink p-7 text-white ring-1 ring-white/10">
                 <span aria-hidden className="absolute -right-4 -top-6 text-[7rem] leading-none font-semibold text-white/[0.05]">
                   {i + 1}
                 </span>
@@ -106,7 +106,7 @@ export default function AboutPage() {
       </Section>
 
       {/* 6. Story */}
-      <section className="bg-white py-20 sm:py-28">
+      <section data-tone="light" className="bg-white py-20 sm:py-28">
         <Container>
           <SectionHeading eyebrow="Our story" title="How we got here" />
           <div className="relative">
@@ -168,7 +168,7 @@ export default function AboutPage() {
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {about.values.map((v) => (
               <li key={v.title} data-reveal="scale" className="group rounded-[var(--radius-card)] border border-line bg-white p-6 text-center">
-                <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-orange text-white transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
+                <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-orange text-snow transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
                   <NamedIcon name={v.icon} className="size-7" />
                 </span>
                 <h3 className="mt-6 text-lg font-semibold">{v.title}</h3>
@@ -210,7 +210,7 @@ export default function AboutPage() {
                 <div
                   className={
                     "flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[var(--radius-card)] transition-transform duration-500 group-hover:-translate-y-1 " +
-                    (i % 2 ? "bg-[linear-gradient(160deg,#cdf3ff,#7fd8f5)]" : "bg-[linear-gradient(160deg,#ffe6cc,#e9c9a2)]")
+                    (i % 2 ? "bg-[image:var(--team-cyan)]" : "bg-[image:var(--team-sand)]")
                   }
                 >
                   <Avatar name={m.name} hue={i % 2 ? "blue" : "orange"} className="size-20 text-xl" />

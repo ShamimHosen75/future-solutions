@@ -83,7 +83,7 @@ type ButtonProps = {
 };
 
 const buttonVariants = {
-  primary: "bg-gradient-orange text-white shadow-[0_8px_30px_-8px_rgb(253_77_0/0.7)] hover:shadow-[0_10px_40px_-6px_rgb(253_77_0/0.9)]",
+  primary: "bg-gradient-orange text-snow shadow-[0_8px_30px_-8px_rgb(253_77_0/0.7)] hover:shadow-[0_10px_40px_-6px_rgb(253_77_0/0.9)]",
   dark: "bg-ink text-white hover:bg-ink-3",
   light: "bg-white text-ink hover:bg-paper",
   "outline-dark": "border border-line-dark text-white hover:bg-white/10",

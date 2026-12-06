@@ -45,7 +45,7 @@ export const Faq = ({ items = faq.items, eyebrow = faq.eyebrow, title = faq.titl
                     className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-semibold tracking-tight transition-colors hover:text-orange-600 sm:text-xl"
                   >
                     {item.q}
-                    <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-500", isOpen ? "rotate-180 border-orange-500 bg-orange-500 text-white" : "border-line")}>
+                    <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-500", isOpen ? "rotate-180 border-orange-500 bg-orange-500 text-snow" : "border-line")}>
                       <ChevronDown className="size-4" />
                     </span>
                   </button>
