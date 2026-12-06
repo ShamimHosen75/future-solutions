@@ -44,7 +44,7 @@ export const Mascot = ({ robot, side, className }: MascotProps) => {
     <div ref={ref} aria-hidden data-side={side} data-in={inView} className={cn("mascot pointer-events-none select-none", className)}>
       <div className="mascot-enter">
         <div className="mascot-sway">
-          <Image src={src} alt="" width={width} height={height} sizes="220px" className="h-auto w-full" draggable={false} />
+          <Image src={src} alt="" width={width} height={height} sizes="400px" className="h-auto w-full" draggable={false} />
         </div>
         <span className="mascot-shadow" />
       </div>

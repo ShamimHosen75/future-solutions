@@ -14,7 +14,7 @@ export const BigCta = () => (
       <div className="absolute left-1/2 top-10 h-[360px] w-[760px] -translate-x-1/2 rounded-full bg-orange-600/15 blur-[120px]" />
       <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(60%_60%_at_50%_40%,#000,transparent)]" />
     </div>
-    <Mascot robot="wave" side="left" className="absolute left-[max(2rem,calc(50%-600px))] top-[38%] z-10 hidden w-[clamp(150px,14vw,200px)] lg:block" />
+    <Mascot robot="wave" side="left" className="absolute left-[max(1rem,calc(50%-660px))] top-[17rem] z-10 hidden w-[clamp(210px,calc(50vw-300px),340px)] lg:block" />
     <Container className="relative text-center">
       <Eyebrow className="mb-5">{bigCta.eyebrow}</Eyebrow>
       <h2 id="big-cta-title" className="sr-only">

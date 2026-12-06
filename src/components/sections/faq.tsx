@@ -28,8 +28,8 @@ export const Faq = ({ items = faq.items, eyebrow = faq.eyebrow, title = faq.titl
   return (
     <Section id="faq" tone="light" className="overflow-x-clip">
       <Container className="relative max-w-[920px]">
-        {mascot && <Mascot robot="love" side="right" className="absolute -top-16 right-8 hidden w-[150px] lg:block" />}
-        <SectionHeading eyebrow={eyebrow} title={title} />
+        {mascot && <Mascot robot="love" side="right" className="absolute -top-28 right-2 hidden w-[270px] lg:block" />}
+        <SectionHeading eyebrow={eyebrow} title={title} className={mascot ? "lg:mb-40" : undefined} />
         <ul className="border-t border-line">
           {items.map((item, i) => {
             const isOpen = open === i;
