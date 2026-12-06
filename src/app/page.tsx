@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { Hero } from "@/components/sections/hero";
-import { Showreel } from "@/components/sections/showreel";
+import { ServicesHub } from "@/components/sections/services-hub";
 import { Partners } from "@/components/sections/partners";
 import { FeaturedWork } from "@/components/sections/featured-work";
 import { RedesignCallout } from "@/components/sections/redesign-callout";
@@ -22,7 +22,7 @@ import { Contact } from "@/components/sections/contact";
  */
 const sections: { id: string; Component: ComponentType }[] = [
   { id: "hero", Component: Hero },
-  { id: "showreel", Component: Showreel },
+  { id: "services-hub", Component: ServicesHub },
   { id: "capabilities", Component: CapabilityRibbons },
   { id: "partners", Component: Partners },
   { id: "featured-work", Component: FeaturedWork },
