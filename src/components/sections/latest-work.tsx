@@ -13,8 +13,8 @@ import { cn } from "@/lib/cn";
 /** Wheel geometry. `radius` is the distance from a card's top edge to the wheel's centre, far below the section. */
 type Geometry = { width: number; height: number; radius: number; step: number; peek: number };
 
-const DESKTOP: Geometry = { width: 430, height: 560, radius: 1250, step: 29, peek: 80 };
-const MOBILE: Geometry = { width: 268, height: 390, radius: 760, step: 30, peek: 56 };
+const DESKTOP: Geometry = { width: 430, height: 560, radius: 1250, step: 29, peek: 130 };
+const MOBILE: Geometry = { width: 268, height: 390, radius: 760, step: 30, peek: 90 };
 
 /** Brand gradients for each card, keyed by the case study's theme. */
 const cardSkins: Record<MockTheme, { background: string; dark: boolean }> = {
@@ -201,6 +201,8 @@ export const LatestWork = () => {
 
   const ringRadius = geo.radius - geo.height * 0.42;
   const stageHeight = geo.height + geo.peek;
+  /** Fully visible down to the bottom of the centre card, then fades to transparent. */
+  const fadeMask = `linear-gradient(to bottom, black ${geo.height + 6}px, transparent ${stageHeight}px)`;
 
   return (
     <Section id="latest-work" tone="light" className="overflow-hidden pb-10 sm:pb-14">
@@ -220,7 +222,13 @@ export const LatestWork = () => {
         aria-roledescription="carousel"
         aria-label="Recent projects"
         className="work-wheel relative mt-12 overflow-hidden select-none sm:mt-16"
-        style={{ height: stageHeight, touchAction: "pan-y" }}
+        style={{
+          height: stageHeight,
+          touchAction: "pan-y",
+          // Cards fade out into the section background instead of ending on a hard edge.
+          maskImage: fadeMask,
+          WebkitMaskImage: fadeMask,
+        }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -278,7 +286,7 @@ export const LatestWork = () => {
                   tabIndex={isActive ? 0 : -1}
                   onClick={(e) => onCardClick(e, i)}
                   className={cn(
-                    "group relative flex h-full flex-col items-center overflow-hidden rounded-[1.75rem] px-6 pt-7 text-center shadow-[0_40px_80px_-40px_rgb(4_7_13/0.55)] sm:rounded-[2rem] sm:px-9 sm:pt-9",
+                    "group relative flex h-full flex-col items-center overflow-hidden rounded-[1.75rem] px-6 pt-7 text-center sm:rounded-[2rem] sm:px-9 sm:pt-9",
                     skin.dark ? "text-ink" : "text-white",
                   )}
                   style={{ background: skin.background }}
@@ -320,7 +328,7 @@ export const LatestWork = () => {
         </div>
       </div>
 
-      <Container className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:mt-10">
+      <Container className="mt-2 flex flex-wrap items-center justify-center gap-4 sm:mt-4">
         <button
           type="button"
           onClick={() => goTo(Math.round(motion.current.offset) - 1)}
