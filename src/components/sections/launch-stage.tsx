@@ -284,7 +284,7 @@ export const LaunchStage = () => {
         </div>
 
         {/* Robot */}
-        <div className="absolute bottom-[-4%] left-1/2 z-10 w-[min(104vw,480px)] -translate-x-1/2 sm:bottom-[-6%] sm:w-[min(70vw,620px)] lg:w-[min(46vw,640px)]">
+        <div className="absolute bottom-0 left-1/2 z-20 w-[min(88vw,400px)] -translate-x-1/2 sm:w-[min(58vw,500px)] lg:w-[min(38vw,520px)]">
           <div ref={robotRef}>
             <div ref={floatRef} className="relative aspect-[600/620]">
               <Robot headRef={headRef} eyesRef={eyesRef} domeRef={domeRef} />
@@ -303,11 +303,14 @@ export const LaunchStage = () => {
           </div>
         </div>
 
+        {/* Soft fade at the bottom, so the stage melts into the page instead of ending on a hard edge */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-b from-transparent via-ink/60 to-ink sm:h-40" />
+
         {/* Corner labels */}
-        <p data-ls-fade data-ls-corner className="absolute bottom-6 left-7 z-10 hidden text-xs font-medium text-white/75 sm:block">
+        <p data-ls-fade data-ls-corner className="absolute bottom-6 left-7 z-20 hidden text-xs font-medium text-white/75 sm:block">
           {launchStage.cornerLeft}
         </p>
-        <p data-ls-fade data-ls-corner className="absolute right-7 bottom-6 z-10 hidden text-xs font-medium text-white/75 sm:block">
+        <p data-ls-fade data-ls-corner className="absolute right-7 bottom-6 z-20 hidden text-xs font-medium text-white/75 sm:block">
           {launchStage.cornerRight}
         </p>
       </div>
@@ -323,7 +326,12 @@ type RobotRefs = {
 
 /** Vector robot in the style of the brand mascot: white shell, black face screen, glowing cyan eyes, blue accents. */
 const Robot = ({ headRef, eyesRef, domeRef }: RobotRefs) => (
-  <svg viewBox="0 0 600 620" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+  <svg
+    viewBox="0 0 600 620"
+    className="absolute inset-0 h-full w-full overflow-visible"
+    style={{ maskImage: "linear-gradient(180deg, #000 72%, transparent 95%)", WebkitMaskImage: "linear-gradient(180deg, #000 72%, transparent 95%)" }}
+    aria-hidden
+  >
     <defs>
       <radialGradient id="ls-shell" cx="38%" cy="28%" r="80%">
         <stop offset="0%" stopColor="#ffffff" />
