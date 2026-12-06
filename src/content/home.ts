@@ -26,6 +26,26 @@ export const showreel = {
   label: "Watch our showreel",
 };
 
+export const launchStage = {
+  /** Corner labels at the bottom of the stage. */
+  cornerLeft: "Web · Apps · AI",
+  cornerRight: "futuresolutions.online",
+  /** Label on the robot's chest button. */
+  button: "Push me",
+  /**
+   * Each press of the chest button toggles the helmet and swaps to the next headline,
+   * so visitors can "flip" through what the studio does. The first one shows on load.
+   */
+  slides: [
+    { eyebrow: "Future Solutions IT", title: "Build Beyond", subtitle: "Websites, apps and AI that take your business further" },
+    { eyebrow: "Website design", title: "Look Brilliant", subtitle: "Bold, clear websites your customers trust at first glance" },
+    { eyebrow: "Web development", title: "Ship Faster", subtitle: "Fast, secure sites and platforms built to grow with you" },
+    { eyebrow: "Mobile apps", title: "Go Mobile", subtitle: "iOS and Android apps people love to open every day" },
+    { eyebrow: "AI automation", title: "Work Smarter", subtitle: "AI agents and automations that save your team hours" },
+    { eyebrow: "E-commerce & dashboards", title: "Sell & Scale", subtitle: "Online stores and dashboards that turn data into sales" },
+  ],
+};
+
 export const servicesHub = {
   /** Accent-colored lead phrase, followed by the rest of the statement in white. */
   lead: "One partner. From idea to launch.",
