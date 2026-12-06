@@ -15,6 +15,9 @@ import { ByTheNumbers } from "@/components/sections/by-the-numbers";
 import { Faq } from "@/components/sections/faq";
 import { Contact } from "@/components/sections/contact";
 
+/** The homepage FAQ carries the robot mascot beside its heading. */
+const HomeFaq = () => <Faq mascot />;
+
 /**
  * Homepage section order.
  * To add a new section: create it in src/components/sections/, then insert it here.
@@ -33,7 +36,7 @@ const sections: { id: string; Component: ComponentType }[] = [
   { id: "how-we-work", Component: HowWeWork },
   { id: "numbers", Component: ByTheNumbers },
   { id: "insights", Component: Insights },
-  { id: "faq", Component: Faq },
+  { id: "faq", Component: HomeFaq },
   { id: "big-cta", Component: BigCta },
   { id: "contact", Component: Contact },
 ];

@@ -5,15 +5,18 @@ import { faq } from "@/content/home";
 import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 import { ChevronDown } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
+import { Mascot } from "@/components/ui/mascot";
 
 /** One-open-at-a-time accordion. Height animates via the grid-rows 0fr -> 1fr trick. */
 type FaqProps = {
   items?: readonly { q: string; a: string }[];
   eyebrow?: string;
   title?: string;
+  /** Show the robot mascot beside the heading (homepage only, where the title is short). */
+  mascot?: boolean;
 };
 
-export const Faq = ({ items = faq.items, eyebrow = faq.eyebrow, title = faq.title }: FaqProps) => {
+export const Faq = ({ items = faq.items, eyebrow = faq.eyebrow, title = faq.title, mascot = false }: FaqProps) => {
   const [open, setOpen] = useState<number | null>(null);
 
   const jsonLd = {
@@ -23,8 +26,9 @@ export const Faq = ({ items = faq.items, eyebrow = faq.eyebrow, title = faq.titl
   };
 
   return (
-    <Section id="faq" tone="light">
-      <Container className="max-w-[920px]">
+    <Section id="faq" tone="light" className="overflow-x-clip">
+      <Container className="relative max-w-[920px]">
+        {mascot && <Mascot robot="love" side="right" className="absolute -top-16 right-8 hidden w-[150px] lg:block" />}
         <SectionHeading eyebrow={eyebrow} title={title} />
         <ul className="border-t border-line">
           {items.map((item, i) => {
