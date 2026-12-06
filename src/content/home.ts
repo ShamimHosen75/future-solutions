@@ -26,6 +26,16 @@ export const showreel = {
   label: "Watch our showreel",
 };
 
+export const servicesHub = {
+  /** Accent-colored lead phrase, followed by the rest of the statement in white. */
+  lead: "One partner. From idea to launch.",
+  text: "We bring together product strategy, design, engineering and AI automation to help businesses build digital products and grow with confidence.",
+  tagline: "Future Solutions IT is a digital product studio building websites, apps and software.",
+  /** Four services shown around the logo (two left, two right). Slugs must exist in src/content/services.ts. */
+  slugs: ["website-ui-ux", "web-development", "mobile-apps", "ai-automation"],
+  cta: { label: "Explore all services", href: "/services" },
+};
+
 export const partners = {
   title: "Trusted by teams we have worked with",
   /** Placeholder brand names. Replace with real client logos (SVG) you have permission to show. */
@@ -54,7 +64,7 @@ export const work = {
 };
 
 export const capabilities = {
-  /** Two crossing ribbons of big type under the showreel. */
+  /** Two crossing ribbons of big type under the services hub. */
   rows: [
     ["Business websites", "Mobile apps", "Online stores", "Web apps", "Dashboards"],
     ["Built for speed", "Easy to update", "Ready to grow", "Mobile first", "SEO ready"],

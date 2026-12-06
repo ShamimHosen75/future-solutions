@@ -14,7 +14,7 @@ const MaskedWords = ({ text, className }: { text: string; className: string }) =
 
 /**
  * Homepage hero: a rounded glass card floating over the site-wide particle wave, with a very large headline,
- * a short pitch and call to action on the right, and a ring-framed showreel button on the left.
+ * a short pitch and call to action on the right, and a ring-framed showreel button (opens a lightbox) on the left.
  */
 export const Hero = () => {
   const [first = "", middle = "", last = ""] = hero.titleLines;
