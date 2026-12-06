@@ -40,18 +40,18 @@ export const ServicesBento = () => (
                   wide && "md:flex-row",
                 )}
               >
-                <div className={cn("relative z-10 flex flex-col p-6", wide && "md:w-[45%] md:p-8")}>
+                <div className={cn("relative z-10 flex flex-1 flex-col p-6", wide && "md:w-[45%] md:flex-none md:p-8")}>
                   <span className="text-xs font-medium tabular-nums text-orange-400">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className={cn("mt-3 font-semibold tracking-tight", wide ? "text-2xl sm:text-3xl" : "text-xl")}>{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-dark">{item.text}</p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${item.title} includes`}>
+                  <ul className="mt-4 mb-6 flex flex-wrap gap-1.5" aria-label={`${item.title} includes`}>
                     {item.tags.map((tag) => (
                       <li key={tag} className="rounded-full bg-white/8 px-2.5 py-1 text-[11px] text-white/75 ring-1 ring-white/10">
                         {tag}
                       </li>
                     ))}
                   </ul>
-                  <span className="mt-6 flex size-10 items-center justify-center rounded-full border border-white/15 transition-[background-color,border-color,transform] duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-orange-500 md:mt-auto">
+                  <span className="mt-auto flex size-10 items-center justify-center rounded-full border border-white/15 transition-[background-color,border-color,transform] duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-orange-500">
                     <ArrowUpRight className="size-4" />
                     <span className="sr-only">Learn more about {item.title}</span>
                   </span>

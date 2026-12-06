@@ -453,3 +453,34 @@ html:not(.js) .process-step .process-dot {
     opacity: 0;
   }
 }
+
+/* ---------- Latest work drag wheel ---------- */
+.work-wheel-cursor {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-wheel,
+  .work-wheel a {
+    cursor: none;
+  }
+  .work-wheel-cursor {
+    display: block;
+  }
+  .work-wheel-cursor-inner {
+    translate: -50% -50%;
+    scale: 0;
+    opacity: 0;
+    transition:
+      scale 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease,
+      gap 0.3s ease;
+  }
+  .work-wheel:hover .work-wheel-cursor-inner {
+    scale: 1;
+    opacity: 1;
+  }
+  .work-wheel[data-dragging] .work-wheel-cursor-inner {
+    scale: 0.85;
+    gap: 1.1rem;
+  }
+}

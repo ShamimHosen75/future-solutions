@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { Hero } from "@/components/sections/hero";
 import { ServicesHub } from "@/components/sections/services-hub";
+import { LatestWork } from "@/components/sections/latest-work";
 import { Partners } from "@/components/sections/partners";
 import { FeaturedWork } from "@/components/sections/featured-work";
 import { RedesignCallout } from "@/components/sections/redesign-callout";
@@ -10,7 +11,6 @@ import { Insights } from "@/components/sections/insights";
 import { BigCta } from "@/components/sections/big-cta";
 import { AiSection } from "@/components/sections/ai-section";
 import { HowWeWork } from "@/components/sections/how-we-work";
-import { WhyUs } from "@/components/sections/why-us";
 import { ByTheNumbers } from "@/components/sections/by-the-numbers";
 import { Faq } from "@/components/sections/faq";
 import { Contact } from "@/components/sections/contact";
@@ -23,14 +23,14 @@ import { Contact } from "@/components/sections/contact";
 const sections: { id: string; Component: ComponentType }[] = [
   { id: "hero", Component: Hero },
   { id: "services-hub", Component: ServicesHub },
+  { id: "latest-work", Component: LatestWork },
   { id: "capabilities", Component: CapabilityRibbons },
   { id: "partners", Component: Partners },
+  { id: "services", Component: ServicesBento },
   { id: "featured-work", Component: FeaturedWork },
   { id: "redesign", Component: RedesignCallout },
-  { id: "services", Component: ServicesBento },
   { id: "ai", Component: AiSection },
   { id: "how-we-work", Component: HowWeWork },
-  { id: "why-us", Component: WhyUs },
   { id: "numbers", Component: ByTheNumbers },
   { id: "insights", Component: Insights },
   { id: "faq", Component: Faq },

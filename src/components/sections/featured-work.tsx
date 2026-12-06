@@ -12,7 +12,7 @@ import { ArrowUpRight } from "@/components/ui/icons";
  * On phones the cards simply follow each other.
  */
 export const FeaturedWork = () => (
-  <Section id="work" tone="light" className="pt-0 sm:pt-4">
+  <Section id="work" tone="light">
     <Container>
       <SectionHeading
         eyebrow={work.eyebrow}

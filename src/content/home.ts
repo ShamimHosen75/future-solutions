@@ -63,6 +63,28 @@ export const work = {
   projects: caseStudies.slice(0, 6).map((c) => ({ ...c, href: caseStudyHref(c.slug) })) satisfies Project[],
 };
 
+/**
+ * "Latest work" drag wheel: project cards arranged on a large circle that visitors drag (or step with the arrows) to rotate.
+ * Cards come from src/content/work.ts. Each card shows its category in the badge.
+ */
+export const latestWork = {
+  /** Shown on two lines. The second line gets the brand gradient. */
+  titleLines: ["Recent projects we have", "launched for our clients"],
+  intro:
+    "Websites, web apps, mobile apps and custom software. See how we turn a simple idea into a fast, easy product that real customers use every day.",
+  cta: { label: "See all projects", href: "/work" },
+  cardCta: "View project",
+  projects: caseStudies.slice(0, 8).map((c) => ({
+    slug: c.slug,
+    title: c.title,
+    summary: c.summary,
+    category: c.category,
+    theme: c.theme,
+    device: c.device,
+    href: caseStudyHref(c.slug),
+  })),
+};
+
 export const capabilities = {
   /** Two crossing ribbons of big type under the services hub. */
   rows: [
