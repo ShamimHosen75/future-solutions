@@ -221,7 +221,7 @@ export const LaunchStage = () => {
         ref={stageRef}
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
-        className="relative h-[min(88svh,880px)] min-h-[600px] sm:h-[min(100svh,880px)] sm:min-h-[620px] overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink sm:rounded-[2.25rem]"
+        className="relative flex flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink sm:rounded-[2.25rem]"
       >
         {/* Sky, stars and the planet horizon */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -255,8 +255,7 @@ export const LaunchStage = () => {
           <h2
             key={slide.title}
             aria-label={slide.title}
-            className="mt-3 text-[2.7rem] leading-[0.95] font-black tracking-[-0.03em] text-white uppercase italic sm:text-7xl lg:text-[6.5rem]"
-            style={{ textShadow: "0 0 18px rgb(255 255 255 / 0.55), 0 0 60px rgb(91 227 255 / 0.35)" }}
+            className="mt-3 text-[clamp(1.8rem,8.6vw,2.7rem)] leading-[0.95] whitespace-nowrap font-black tracking-[-0.03em] text-white uppercase italic sm:text-7xl lg:text-[6.5rem]"
           >
             {slide.title.split(" ").map((word, w, words) => (
               <span key={w} aria-hidden className="inline-block whitespace-nowrap">
@@ -269,7 +268,7 @@ export const LaunchStage = () => {
               </span>
             ))}
           </h2>
-          <p data-ls-fade data-ls-subtitle className="mt-3 max-w-md text-sm text-white/85 sm:text-base">
+          <p data-ls-fade data-ls-subtitle className="mt-3 min-h-[2.75em] max-w-md text-sm leading-snug text-white/85 sm:min-h-0 sm:text-base">
             {slide.subtitle}
           </p>
         </div>
@@ -284,7 +283,7 @@ export const LaunchStage = () => {
         </div>
 
         {/* Robot */}
-        <div className="absolute bottom-0 left-1/2 z-20 w-[min(88vw,400px)] -translate-x-1/2 sm:w-[min(58vw,500px)] lg:w-[min(38vw,520px)]">
+        <div className="relative z-20 mx-auto mt-2 w-[min(88vw,400px)] sm:-mt-6 lg:-mt-8 sm:w-[min(58vw,500px)] lg:w-[min(38vw,520px)]">
           <div ref={robotRef}>
             <div ref={floatRef} className="relative aspect-[600/620]">
               <Robot headRef={headRef} eyesRef={eyesRef} domeRef={domeRef} />
