@@ -8,7 +8,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 type Errors = Partial<Record<"email" | "name" | "details", string>>;
 
 const inputClass =
-  "w-full border-0 border-b border-line bg-transparent px-0 py-2.5 text-[15px] text-ink placeholder:text-muted/60 focus:border-orange-500 focus:ring-0 focus:outline-none";
+  "w-full border-0 border-b border-white/15 bg-transparent px-0 py-2.5 text-[15px] text-white [color-scheme:dark] placeholder:text-white/35 focus:border-orange-500 focus:ring-0 focus:outline-none";
 
 const validate = (data: FormData): Errors => {
   const errors: Errors = {};
@@ -49,11 +49,11 @@ export const BriefForm = () => {
 
   if (status === "sent") {
     return (
-      <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-[var(--radius-card)] bg-white p-8 text-center text-ink motion-safe:animate-[fade-in_0.5s_ease-out]">
+      <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-[var(--radius-card)] border border-white/10 bg-ink-2/70 p-8 text-center backdrop-blur-md text-white motion-safe:animate-[fade-in_0.5s_ease-out]">
         <span className="flex size-14 items-center justify-center rounded-full bg-gradient-orange text-2xl text-white">✓</span>
         <p className="mt-5 text-2xl font-semibold">Thanks, we have your brief</p>
-        <p className="mt-2 max-w-sm text-sm text-muted">We will reply within 24 hours, usually the same day.</p>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-6 text-sm font-medium text-orange-600 underline-offset-4 hover:underline">
+        <p className="mt-2 max-w-sm text-sm text-muted-dark">We will reply within 24 hours, usually the same day.</p>
+        <button type="button" onClick={() => setStatus("idle")} className="mt-6 text-sm font-medium text-orange-400 underline-offset-4 hover:underline">
           Send another brief
         </button>
       </div>
@@ -61,9 +61,9 @@ export const BriefForm = () => {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="rounded-[var(--radius-card)] bg-white p-6 text-ink sm:p-8">
+    <form noValidate onSubmit={onSubmit} className="rounded-[var(--radius-card)] border border-white/10 bg-ink-2/70 p-6 text-white backdrop-blur-md sm:p-8">
       <p className="text-2xl font-semibold tracking-tight">{contact.form.title}</p>
-      <p className="mt-1.5 text-sm text-muted">{contact.form.text}</p>
+      <p className="mt-1.5 text-sm text-muted-dark">{contact.form.text}</p>
 
       <div className="mt-7 grid gap-6">
         <Field label="Email address" error={errors.email} htmlFor="brief-email">
@@ -74,7 +74,7 @@ export const BriefForm = () => {
             <input id="brief-name" name="name" autoComplete="name" required className={inputClass} aria-invalid={!!errors.name} aria-describedby={errors.name ? "brief-name-error" : undefined} />
           </Field>
           <Field label="Budget range" htmlFor="brief-budget">
-            <select id="brief-budget" name="budget" defaultValue="" className={cn(inputClass, "cursor-pointer")}>
+            <select id="brief-budget" name="budget" defaultValue="" className={cn(inputClass, "cursor-pointer [&>option]:bg-ink-2 [&>option]:text-white")}>
               <option value="" disabled>
                 Select a range
               </option>
@@ -86,7 +86,7 @@ export const BriefForm = () => {
         </div>
 
         <fieldset>
-          <legend className="text-xs font-medium text-muted">What are you building?</legend>
+          <legend className="text-xs font-medium text-muted-dark">What are you building?</legend>
           <div className="mt-3 flex flex-wrap gap-2">
             {contact.form.projectTypes.map((t) => {
               const checked = types.includes(t);
@@ -95,7 +95,7 @@ export const BriefForm = () => {
                   key={t}
                   className={cn(
                     "cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-400",
-                    checked ? "border-orange-500 bg-orange-500 text-white" : "border-line text-text/80 hover:border-text/40",
+                    checked ? "border-orange-500 bg-orange-500 text-white" : "border-white/15 text-white/80 hover:border-white/40",
                   )}
                 >
                   <input
@@ -126,23 +126,23 @@ export const BriefForm = () => {
         {status === "sending" ? "Sending..." : "Submit"}
       </button>
       {status === "error" ? (
-        <p role="alert" className="mt-3 text-center text-sm text-red-600">
+        <p role="alert" className="mt-3 text-center text-sm text-red-400">
           Something went wrong. Please try again or email us directly.
         </p>
       ) : null}
-      <p className="mt-4 text-center text-xs text-muted">{contact.form.note}</p>
+      <p className="mt-4 text-center text-xs text-muted-dark">{contact.form.note}</p>
     </form>
   );
 };
 
 const Field = ({ label, error, htmlFor, children }: { label: string; error?: string; htmlFor: string; children: React.ReactNode }) => (
   <div>
-    <label htmlFor={htmlFor} className="text-xs font-medium text-muted">
+    <label htmlFor={htmlFor} className="text-xs font-medium text-muted-dark">
       {label}
     </label>
     {children}
     {error ? (
-      <p id={`${htmlFor}-error`} className="mt-1.5 text-xs text-red-600">
+      <p id={`${htmlFor}-error`} className="mt-1.5 text-xs text-red-400">
         {error}
       </p>
     ) : null}
