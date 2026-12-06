@@ -1,6 +1,7 @@
 import { howWeWork } from "@/content/home";
 import { Button, Container, Eyebrow, Section, SplitText } from "@/components/ui/primitives";
 import { NamedIcon } from "@/components/ui/icon-map";
+import { Mascot } from "@/components/ui/mascot";
 
 /**
  * Process as a vertical timeline. The heading sticks on the left (desktop) while the line on the right fills
@@ -15,12 +16,18 @@ export const HowWeWork = () => (
         <p data-reveal className="mt-6 max-w-md text-base text-pretty text-muted sm:text-lg">
           {howWeWork.intro}
         </p>
-        <div data-reveal className="mt-8 rounded-[var(--radius-card)] border border-line bg-white p-6">
+        <div data-reveal className="relative mt-8 rounded-[var(--radius-card)] border border-line bg-white p-6">
           <p className="text-lg font-semibold tracking-tight">{howWeWork.banner.title}</p>
           <Button href={howWeWork.banner.cta.href} className="mt-4">
             {howWeWork.banner.cta.label}
           </Button>
         </div>
+        {/* Sized to the viewport height so the sticky column never runs off the bottom of the screen. */}
+        <Mascot
+          robot="idea"
+          side="right"
+          className="relative z-10 -mt-14 mr-2 ml-auto hidden w-[clamp(160px,calc((100svh-600px)*0.85),270px)] lg:block"
+        />
       </div>
 
       <ol className="relative">
