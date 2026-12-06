@@ -11,7 +11,6 @@ import { Insights } from "@/components/sections/insights";
 import { BigCta } from "@/components/sections/big-cta";
 import { AiSection } from "@/components/sections/ai-section";
 import { HowWeWork } from "@/components/sections/how-we-work";
-import { WhyUs } from "@/components/sections/why-us";
 import { ByTheNumbers } from "@/components/sections/by-the-numbers";
 import { Faq } from "@/components/sections/faq";
 import { Contact } from "@/components/sections/contact";
@@ -32,7 +31,6 @@ const sections: { id: string; Component: ComponentType }[] = [
   { id: "redesign", Component: RedesignCallout },
   { id: "ai", Component: AiSection },
   { id: "how-we-work", Component: HowWeWork },
-  { id: "why-us", Component: WhyUs },
   { id: "numbers", Component: ByTheNumbers },
   { id: "insights", Component: Insights },
   { id: "faq", Component: Faq },
