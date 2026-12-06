@@ -5,7 +5,6 @@ import { ServicesHub } from "@/components/sections/services-hub";
 import { LatestWork } from "@/components/sections/latest-work";
 import { Partners } from "@/components/sections/partners";
 import { FeaturedWork } from "@/components/sections/featured-work";
-import { RedesignCallout } from "@/components/sections/redesign-callout";
 import { ServicesBento } from "@/components/sections/services-bento";
 import { CapabilityRibbons } from "@/components/sections/capability-ribbons";
 import { Insights } from "@/components/sections/insights";
@@ -33,7 +32,6 @@ const sections: { id: string; Component: ComponentType }[] = [
   { id: "partners", Component: Partners },
   { id: "services", Component: ServicesBento },
   { id: "featured-work", Component: FeaturedWork },
-  { id: "redesign", Component: RedesignCallout },
   { id: "ai", Component: AiSection },
   { id: "how-we-work", Component: HowWeWork },
   { id: "numbers", Component: ByTheNumbers },
