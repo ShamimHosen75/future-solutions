@@ -150,7 +150,7 @@ const Place = ({ art, kicker, title, children }: { art: ReactNode; kicker: strin
       <ArrowUpRight className="size-4 text-white/30 transition-all duration-500 group-hover:rotate-45 group-hover:text-orange-400" />
     </div>
     <p className="mt-5 text-[11px] font-medium tracking-[0.16em] text-muted-dark uppercase">{kicker}</p>
-    <p className="mt-1 text-lg font-semibold">{title}</p>
+    <p className="capitalize mt-1 text-lg font-semibold">{title}</p>
     <div className="mt-2 space-y-1 text-sm leading-relaxed text-white/60">{children}</div>
   </div>
 );

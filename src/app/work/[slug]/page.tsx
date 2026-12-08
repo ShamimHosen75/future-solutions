@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: Params) {
           <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
             <div>
               <SplitText as="h1" text={project.title} className="text-[2.75rem] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-6xl lg:text-7xl" />
-              <p data-reveal className="mt-5 max-w-xl text-lg text-muted-dark sm:text-xl">
+              <p data-reveal className="capitalize mt-5 max-w-xl text-lg text-muted-dark sm:text-xl">
                 {project.summary}
               </p>
             </div>

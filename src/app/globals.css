@@ -35,7 +35,7 @@
   --color-snow: #ffffff;
   --color-coal: #04070d;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-primary), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --radius-card: 1.25rem;
@@ -111,6 +111,15 @@
     color: var(--page-fg);
     font-family: var(--font-sans);
     transition: background-color 0.4s ease;
+  }
+  /* Titles are Title Case site-wide; subtitles/descriptions opt in with the `capitalize` class */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-transform: capitalize;
   }
   /* Sections without an explicit text color take the remapped one, not the color inherited from body */
   [data-tone="light"] {

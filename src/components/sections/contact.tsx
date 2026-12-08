@@ -35,7 +35,7 @@ export const Contact = () => (
             ),
           )}
         </h2>
-        <p className="mt-5 max-w-xl text-base text-pretty text-muted-dark sm:text-lg">{contact.text}</p>
+        <p className="capitalize mt-5 max-w-xl text-base text-pretty text-muted-dark sm:text-lg">{contact.text}</p>
 
         <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4">
           <ActionTile

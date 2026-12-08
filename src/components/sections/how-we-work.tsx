@@ -26,7 +26,7 @@ export const HowWeWork = () => (
       <div className="lg:self-start lg:[@media(min-height:840px)]:sticky lg:[@media(min-height:840px)]:top-24">
         <Eyebrow className="mb-5">{howWeWork.eyebrow}</Eyebrow>
         <SplitText text={howWeWork.title} className="text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]" />
-        <p data-reveal className="mt-5 max-w-md text-base text-pretty text-muted sm:text-lg lg:max-w-[23rem] lg:text-base xl:max-w-sm">
+        <p data-reveal className="capitalize mt-5 max-w-md text-base text-pretty text-muted sm:text-lg lg:max-w-[23rem] lg:text-base xl:max-w-sm">
           {howWeWork.intro}
         </p>
 
@@ -39,7 +39,7 @@ export const HowWeWork = () => (
             </span>
             {howWeWork.ai.eyebrow}
           </p>
-          <p className="mt-2.5 text-xl leading-snug font-semibold tracking-tight sm:text-[1.35rem]">
+          <p className="capitalize mt-2.5 text-xl leading-snug font-semibold tracking-tight sm:text-[1.35rem]">
             {howWeWork.ai.title} <span className="text-gradient-brand whitespace-nowrap">{howWeWork.ai.highlight}</span>
           </p>
 

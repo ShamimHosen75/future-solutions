@@ -37,7 +37,7 @@ export const PageHero = ({ eyebrow, title, intro, crumbs, align = "center", chil
         )}
       />
       {intro ? (
-        <p data-reveal className={cn("mt-6 max-w-2xl text-base text-pretty text-muted-dark sm:text-lg", align === "center" && "mx-auto")}>
+        <p data-reveal className={cn("capitalize mt-6 max-w-2xl text-base text-pretty text-muted-dark sm:text-lg", align === "center" && "mx-auto")}>
           {intro}
         </p>
       ) : null}

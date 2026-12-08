@@ -28,7 +28,7 @@ export const BigCta = () => (
         <span className="text-gradient-brand">{site.email}</span>
         <span aria-hidden className="absolute -bottom-3 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-gradient-orange transition-transform duration-700 ease-out group-hover:scale-x-100" />
       </a>
-      <p data-reveal className="mx-auto mt-8 max-w-lg text-base text-pretty text-muted-dark sm:text-lg">
+      <p data-reveal className="capitalize mx-auto mt-8 max-w-lg text-base text-pretty text-muted-dark sm:text-lg">
         {bigCta.text}
       </p>
       <div data-reveal className="mt-8 flex flex-wrap justify-center gap-3">

@@ -64,7 +64,7 @@ export const SectionHeading = ({ eyebrow, title, intro, tone = "light", align = 
         className="text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]"
       />
       {intro ? (
-        <p data-reveal className={cn("mt-6 max-w-xl text-base text-pretty sm:text-lg", tone === "dark" ? "text-muted-dark" : "text-muted", align === "center" && "mx-auto")}>
+        <p data-reveal className={cn("capitalize mt-6 max-w-xl text-base text-pretty sm:text-lg", tone === "dark" ? "text-muted-dark" : "text-muted", align === "center" && "mx-auto")}>
           {intro}
         </p>
       ) : null}

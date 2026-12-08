@@ -143,7 +143,7 @@ export default function AboutPage() {
                 <LinkedIn className="size-6" />
               </a>
             </h2>
-            <p data-reveal className="mt-2 text-muted-dark">
+            <p data-reveal className="capitalize mt-2 text-muted-dark">
               {about.founder.role}
             </p>
             <p data-reveal className="mt-6 max-w-lg text-lg leading-relaxed text-white/80">

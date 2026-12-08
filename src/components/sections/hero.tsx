@@ -51,7 +51,7 @@ export const Hero = () => {
             </div>
 
             <div>
-              <p data-reveal className="max-w-xl text-base leading-relaxed text-pretty text-muted-dark sm:text-lg">
+              <p data-reveal className="capitalize max-w-xl text-base leading-relaxed text-pretty text-muted-dark sm:text-lg">
                 {hero.subtitle}
               </p>
               <div data-reveal className="mt-8 flex flex-wrap items-center gap-6">

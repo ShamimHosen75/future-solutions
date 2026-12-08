@@ -105,7 +105,7 @@ export default async function PostPage({ params }: Params) {
                 ) : null}
                 {i === inlineCtaAfter ? (
                   <aside className="mt-10 rounded-[var(--radius-card)] bg-[image:var(--pastel)] p-6 sm:p-8">
-                    <p className="text-xl font-semibold text-ink">Planning a project like this?</p>
+                    <p className="capitalize text-xl font-semibold text-ink">Planning a project like this?</p>
                     <p className="mt-1.5 text-sm text-ink/70">Get a free consultation and a fixed quote from our team.</p>
                     <Button href="/contact" variant="dark" className="mt-5">
                       Book a free call
