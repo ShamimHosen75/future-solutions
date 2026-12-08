@@ -12,7 +12,6 @@ import { MockVisual } from "@/components/ui/mock-visual";
 import { NamedIcon } from "@/components/ui/icon-map";
 import { Check } from "@/components/ui/icons";
 import { Partners } from "@/components/sections/partners";
-import { ByTheNumbers } from "@/components/sections/by-the-numbers";
 import { WhyUs } from "@/components/sections/why-us";
 import { Faq } from "@/components/sections/faq";
 import Link from "next/link";
@@ -224,8 +223,7 @@ export default async function ServicePage({ params }: Params) {
         </Container>
       </Section>
 
-      {/* 8-9. Numbers and why us */}
-      <ByTheNumbers />
+      {/* 8. Why us */}
       <WhyUs />
 
       {/* 10. FAQ */}

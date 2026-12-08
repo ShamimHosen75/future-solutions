@@ -99,7 +99,7 @@ export const navigation = {
   footer: [
     {
       title: "Services",
-      links: ["website-ui-ux", "web-development", "mobile-apps", "e-commerce", "custom-software", "ai-automation", "branding", "seo"].map(service),
+      links: ["web-development", "mobile-apps", "custom-software", "e-commerce", "ai-automation", "digital-marketing"].map(service),
     },
     {
       title: "Company",
