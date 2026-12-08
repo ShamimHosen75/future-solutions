@@ -218,21 +218,19 @@ export const faq = {
 };
 
 export const contact = {
-  leads: [
-    { name: "Team Lead", role: "Project Director" },
-    { name: "Team Lead", role: "Lead Developer" },
-  ],
-  steps: ["We reply within 12 hours.", "A specialist collects your details and prepares a brief.", "We sign an NDA if you need one."],
-  booking: {
-    title: "Book a free 30-minute call",
-    text: "Pick a time that suits you. We will discuss your product, goals and whether we are the right fit.",
-    cta: "Schedule a call",
-  },
+  /** Left card of the contact block (home, /contact, /about). */
+  eyebrow: "Start a project",
+  title: "Bring the idea. We'll build what comes next.",
+  text: "Websites, apps and software, designed and built by one senior team in Dhaka for businesses everywhere. Tell us where you want to go and we will map the quickest way there.",
+  call: { title: "Book a call", hint: "Tap to call", whatsapp: "or chat on WhatsApp" },
+  email: { title: "Send email", hint: "Write to us", note: "Briefs, files and questions welcome" },
+  steps: ["We reply within 12 hours.", "A specialist prepares a free brief and estimate.", "We sign an NDA if you need one."],
   form: {
-    title: "Send a brief",
-    text: "Tell us about your project. We will get back to you within 24 hours, often the same day.",
-    budgets: ["Under $2,000", "$2,000 to $5,000", "$5,000 to $10,000", "$10,000 to $25,000", "$25,000+"],
-    projectTypes: ["Website", "Mobile app", "E-commerce", "Custom software", "UI/UX design", "Branding", "AI automation", "Other"],
-    note: "Every message is read by a person on our team, not an automated system.",
+    title: "Quick brief",
+    badge: "Replies in under 24h",
+    consent: "By submitting this form you agree that we may use your details to reply to you, as described in our",
+    submit: "Send message",
+    success: { title: "Thanks, your message is in", text: "We will reply within 24 hours, usually the same day.", again: "Send another message" },
+    error: "Something went wrong. Please try again or email us directly.",
   },
 };

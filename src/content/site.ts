@@ -1,3 +1,4 @@
+import { caseStudyHref, caseStudies } from "./work";
 import { getService, serviceGroups, serviceHref, servicesByGroup, type ServiceGroup } from "./services";
 
 /**
@@ -56,8 +57,6 @@ export const navigation = {
     {
       title: "Company",
       links: [
-        { label: "Work", href: "/work" },
-        { label: "Pricing", href: "/pricing" },
         { label: "About", href: "/about" },
         { label: "Careers", href: "/about#careers" },
         { label: "Blog", href: "/blog" },
@@ -65,11 +64,11 @@ export const navigation = {
       ],
     },
     {
-      title: "Solutions",
+      title: "Work",
       links: [
-        { label: "MVP development", href: serviceHref("saas-products") },
-        service("product-redesign"),
-        { label: "Team extension", href: "/pricing" },
+        { label: "Case studies", href: "/work" },
+        ...caseStudies.slice(0, 3).map((c) => ({ label: c.title, href: caseStudyHref(c.slug) })),
+        { label: "Pricing", href: "/pricing" },
       ],
     },
   ] satisfies { title: string; links: NavLink[] }[],
@@ -92,6 +91,18 @@ export const offices = [
     countryCode: "BD",
   },
 ] as const;
+
+/** Footer: short company blurb and the "where we are" row. Only one real office, so the other cards are reach, not offices. */
+export const footer = {
+  blurb:
+    "Future Solutions IT is a web, app and software studio based in Dhaka, Bangladesh, building digital products for ambitious businesses around the world.",
+  status: "Taking on new projects",
+  reach: {
+    title: "Worldwide",
+    lines: ["Remote projects in any time zone", "Calls scheduled around your working hours"],
+  },
+  direct: { title: "Talk to us" },
+};
 
 export const phoneHref = `tel:${site.phoneE164}`;
 export const whatsappHref = `https://wa.me/${site.whatsapp}`;

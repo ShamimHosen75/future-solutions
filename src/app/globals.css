@@ -719,3 +719,46 @@ html:not(.js) .process-step .process-dot {
   background-color: #ffffff;
   box-shadow: 0 30px 70px -45px rgb(11 18 32 / 0.35);
 }
+
+/* ── Contact block + footer ─────────────────────────────────────────────── */
+
+/* Submit button: a soft light sweep across the gradient on hover. */
+.submit-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.submit-sheen:hover::before {
+  transform: translateX(110%);
+}
+
+/* Footer line art draws itself in as it scrolls into view (browsers with scroll-driven animations). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .line-draw [pathLength] {
+      stroke-dasharray: 1;
+      animation: line-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Footer wordmark: a faint brand gradient that fades into the page edge. */
+.footer-wordmark {
+  color: transparent;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-orange-500) 30%, transparent), color-mix(in oklab, var(--color-blue-500) 8%, transparent) 70%, transparent 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
