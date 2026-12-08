@@ -1,7 +1,8 @@
 import { getService, serviceGroups, serviceHref, servicesByGroup, type ServiceGroup } from "./services";
 
 /**
- * Site-wide settings. Everything here is PLACEHOLDER until the company details are confirmed.
+ * Site-wide settings. Email, phone, WhatsApp and the office address are the real company details;
+ * the social links are still placeholders.
  */
 export const site = {
   name: "Future Solutions IT",
@@ -10,9 +11,13 @@ export const site = {
   description:
     "Future Solutions IT designs and builds websites, apps and software products for ambitious businesses worldwide.",
   url: "https://futuresolutions.online",
-  email: "hello@futuresolutions.online",
-  phone: "+880 1700-000000",
-  whatsapp: "8801700000000",
+  email: "hello.futuresolutions@gmail.com",
+  /** Shown on the page. */
+  phone: "+880 1714-530063",
+  /** International format without spaces, for tel: links. */
+  phoneE164: "+8801714530063",
+  /** Digits only, for https://wa.me/ links. */
+  whatsapp: "8801714530063",
   bookingUrl: "/contact#brief",
   socials: {
     linkedin: "#",
@@ -75,7 +80,18 @@ export const navigation = {
 };
 
 export const offices = [
-  { city: "Dhaka", country: "Bangladesh", flag: "🇧🇩", address: "Road 13, Sector 13, Uttara, Dhaka 1230" },
-  { city: "Office two", country: "Add location", flag: "🌐", address: "Street address, city, postcode" },
-  { city: "Office three", country: "Add location", flag: "🌐", address: "Street address, city, postcode" },
+  {
+    city: "Dhaka",
+    country: "Bangladesh",
+    flag: "🇧🇩",
+    address: "Saleh Tower, 5th Floor, House 1, Road 13, Sector 13, Garib E Nawaz Avenue, Uttara, Dhaka 1230",
+    /** Split out for the Organization structured data. */
+    street: "Saleh Tower, 5th Floor, House 1, Road 13, Sector 13, Garib E Nawaz Avenue",
+    locality: "Uttara, Dhaka",
+    postalCode: "1230",
+    countryCode: "BD",
+  },
 ] as const;
+
+export const phoneHref = `tel:${site.phoneE164}`;
+export const whatsappHref = `https://wa.me/${site.whatsapp}`;

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { contactPage } from "@/content/contact-page";
-import { offices, site } from "@/content/site";
+import { offices, phoneHref, site, whatsappHref } from "@/content/site";
 import { PageHero } from "@/components/page/page-hero";
 import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 import { NamedIcon } from "@/components/ui/icon-map";
-import { ArrowUpRight, Mail, Pin, Whatsapp } from "@/components/ui/icons";
+import { ArrowUpRight, Mail, Phone, Pin, Whatsapp } from "@/components/ui/icons";
 import { Contact } from "@/components/sections/contact";
 import { Faq } from "@/components/sections/faq";
 
@@ -36,34 +36,46 @@ export default function ContactPage() {
       <Section tone="light" className="pt-0 sm:pt-0" id="offices">
         <Container>
           <SectionHeading eyebrow="Our offices" title="Visit or call us" />
-          <ul className="grid gap-4 md:grid-cols-3">
+          <ul className="grid gap-4">
             {offices.map((o) => (
-              <li key={o.city} data-reveal="scale" className="flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-6">
-                <div className="flex items-start justify-between">
-                  <span className="text-3xl" aria-hidden>
-                    {o.flag}
-                  </span>
-                  <Pin className="size-5 text-orange-500" />
+              <li key={o.city} data-reveal="scale" className="grid overflow-hidden rounded-[var(--radius-card)] border border-line bg-white md:grid-cols-[1fr_1.3fr]">
+                <div className="flex flex-col p-6 sm:p-8">
+                  <div className="flex items-start justify-between">
+                    <span className="text-3xl" aria-hidden>
+                      {o.flag}
+                    </span>
+                    <Pin className="size-5 text-orange-500" />
+                  </div>
+                  <h3 className="mt-5 text-xl font-semibold">{o.city}</h3>
+                  <p className="text-sm text-muted">{o.country}</p>
+                  <address className="mt-4 flex-1 text-sm leading-relaxed not-italic">{o.address}</address>
+                  <div className="mt-6 grid gap-2 border-t border-line pt-5 text-sm">
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.address}, ${o.country}`)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-between font-medium hover:text-orange-600"
+                    >
+                      Open in Google Maps <ArrowUpRight className="size-4" />
+                    </a>
+                    <a href={phoneHref} className="flex items-center gap-2 text-muted hover:text-ink">
+                      <Phone className="size-4" /> {site.phone}
+                    </a>
+                    <a href={whatsappHref} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-muted hover:text-ink">
+                      <Whatsapp className="size-4" /> WhatsApp {site.phone}
+                    </a>
+                    <a href={`mailto:${site.email}`} className="flex items-center gap-2 break-all text-muted hover:text-ink">
+                      <Mail className="size-4 shrink-0" /> {site.email}
+                    </a>
+                  </div>
                 </div>
-                <h3 className="mt-5 text-xl font-semibold">{o.city}</h3>
-                <p className="text-sm text-muted">{o.country}</p>
-                <p className="mt-4 flex-1 text-sm leading-relaxed">{o.address}</p>
-                <div className="mt-6 grid gap-2 border-t border-line pt-5 text-sm">
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${o.address}, ${o.country}`)}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-between font-medium hover:text-orange-600"
-                  >
-                    Open in Google Maps <ArrowUpRight className="size-4" />
-                  </a>
-                  <a href={`https://wa.me/${site.whatsapp}`} className="flex items-center gap-2 text-muted hover:text-ink">
-                    <Whatsapp className="size-4" /> {site.phone}
-                  </a>
-                  <a href={`mailto:${site.email}`} className="flex items-center gap-2 text-muted hover:text-ink">
-                    <Mail className="size-4" /> {site.email}
-                  </a>
-                </div>
+                <iframe
+                  title={`Map of our ${o.city} office`}
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(`${o.address}, ${o.country}`)}&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-72 w-full border-0 md:h-full md:min-h-80"
+                />
               </li>
             ))}
           </ul>

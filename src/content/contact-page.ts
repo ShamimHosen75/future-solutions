@@ -14,7 +14,7 @@ export const contactPage = {
   faqs: [
     { q: "How quickly will you reply?", a: "Within 12 hours on working days. Most briefs get a reply the same day. Placeholder answer." },
     { q: "What should I include in my brief?", a: "Your goals, who the product is for, any examples you like, your timeline and a rough budget. A few sentences is enough to start." },
-    { q: "Can we meet in person?", a: "Yes, if you are near one of our offices. Most of our clients work with us remotely over video calls." },
+    { q: "Can we meet in person?", a: "Yes. Our office is at Saleh Tower in Uttara, Dhaka, so drop by if you are nearby. Most of our clients work with us remotely over video calls." },
     { q: "Do you sign NDAs?", a: "Yes. We are happy to sign your NDA or provide ours before you share project details." },
     { q: "What happens after I send a brief?", a: "A specialist reviews it, may ask a few questions, and we schedule a call to discuss scope and next steps." },
     { q: "Do you work with small budgets?", a: "We work with startups and established companies. If your budget is small, we will suggest what is realistic to build first." },

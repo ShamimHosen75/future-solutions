@@ -1,7 +1,7 @@
 import { contact } from "@/content/home";
-import { site } from "@/content/site";
+import { phoneHref, site, whatsappHref } from "@/content/site";
 import { Avatar, Container } from "@/components/ui/primitives";
-import { ArrowRight, CornerDownRight, LinkedIn, Mail, Whatsapp } from "@/components/ui/icons";
+import { ArrowRight, CornerDownRight, LinkedIn, Mail, Phone, Whatsapp } from "@/components/ui/icons";
 import { BriefForm } from "./brief-form";
 
 export const Contact = () => (
@@ -38,7 +38,8 @@ export const Contact = () => (
           </ol>
           <div className="mt-8 grid gap-3">
             <ContactRow href={`mailto:${site.email}`} label="Email" value={site.email} icon={<Mail className="size-4" />} />
-            <ContactRow href={`https://wa.me/${site.whatsapp}`} label="WhatsApp" value={site.phone} icon={<Whatsapp className="size-4" />} />
+            <ContactRow href={phoneHref} label="Phone" value={site.phone} icon={<Phone className="size-4" />} />
+            <ContactRow href={whatsappHref} label="WhatsApp" value={site.phone} icon={<Whatsapp className="size-4" />} />
           </div>
         </div>
       </div>
