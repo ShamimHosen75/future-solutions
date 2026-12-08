@@ -202,7 +202,7 @@ export const faq = {
     { q: "Do you take one-off projects or only monthly plans?", a: "Both. Fixed-price projects work well for new builds; monthly plans suit ongoing design, development and growth work. Placeholder answer." },
     { q: "How fast can we start?", a: "Usually within 48 hours of approving the proposal. You will see the first designs within the first week. Placeholder answer." },
     { q: "Do you work with clients outside Bangladesh?", a: "Yes. We work with clients across Asia, the Middle East, Europe and North America, with overlapping working hours for each time zone." },
-    { q: "How much does a website or app cost?", a: "It depends on scope. After a free call we send a written estimate with fixed milestones. Placeholder answer, add your price ranges." },
+    { q: "How much does a website or app cost?", a: "It depends on scope. Every project gets a custom quote based on your business requirements. After a free call we send a written estimate with fixed milestones." },
   ],
 };
 
@@ -220,6 +220,8 @@ export const contact = {
     needs: ["Website", "Mobile app", "E-commerce", "Custom software", "UI/UX design", "Branding", "AI automation", "Something else"],
     badge: "Replies in under 24h",
     consent: "By submitting this form you agree that we may use your details to reply to you, as described in our",
+    /** Message pre-filled when the form is opened from a pricing plan's "Request a Quote" button. */
+    quoteMessage: "Hi, I'd like a custom quote for the {plan} plan. Here's a little about my business:",
     submit: "Send message",
     success: { title: "Thanks, your message is in", text: "We will reply within 24 hours, usually the same day.", again: "Send another message" },
     error: "Something went wrong. Please try again or email us directly.",
