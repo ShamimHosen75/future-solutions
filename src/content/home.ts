@@ -178,17 +178,6 @@ export const whyUs = {
   ],
 } as const;
 
-export const numbers = {
-  eyebrow: "By the numbers",
-  intro: "We partner with startups and established brands to deliver websites, apps and software that perform across industries.",
-  tiles: [
-    { value: 20, suffix: "+", label: "Countries served", tone: "navy" },
-    { value: 150, suffix: "+", label: "Projects delivered", tone: "cyan" },
-    { value: 98, suffix: "%", label: "Client retention", tone: "sand" },
-    { value: 4.9, suffix: "", label: "Average rating", tone: "orange", decimals: 1 },
-  ],
-} as const;
-
 export const insights = {
   eyebrow: "Insights",
   title: "Ideas and guides for growing online",
