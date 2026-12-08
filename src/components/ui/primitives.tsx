@@ -6,7 +6,7 @@ import { ArrowRight } from "./icons";
 export type Tone = "dark" | "light";
 
 export const Container = ({ className, ...props }: ComponentProps<"div">) => (
-  <div className={cn("mx-auto w-full max-w-[1200px] px-5 sm:px-8", className)} {...props} />
+  <div className={cn("mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10", className)} {...props} />
 );
 
 type SectionProps = ComponentProps<"section"> & { tone?: Tone };

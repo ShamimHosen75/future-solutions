@@ -26,6 +26,7 @@ const cardClass = "relative flex h-full flex-col overflow-hidden rounded-[2rem] 
 export const BriefForm = () => {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
+  const [needs, setNeeds] = useState<string[]>([]);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -39,11 +40,12 @@ export const BriefForm = () => {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(data)),
+        body: JSON.stringify({ ...Object.fromEntries(data), needs }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       form.reset();
+      setNeeds([]);
     } catch {
       setStatus("error");
     }
@@ -77,16 +79,43 @@ export const BriefForm = () => {
         </span>
       </div>
 
-      <div className="relative mt-5 flex flex-1 flex-col gap-3">
+      <div className="relative mt-6 flex flex-col gap-4">
         <Field name="name" label="Your name" autoComplete="name" error={errors.name} />
         <Field name="phone" label="Phone / WhatsApp" type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} />
         <Field name="email" label="Email address" type="email" autoComplete="email" error={errors.email} />
+        <fieldset className="pt-1">
+          <legend className="text-xs font-medium text-muted-dark">
+            {contact.form.needsLabel} <span className="text-white/35">(optional)</span>
+          </legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {contact.form.needs.map((need) => {
+              const checked = needs.includes(need);
+              return (
+                <label
+                  key={need}
+                  className={cn(
+                    "cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-400",
+                    checked ? "border-transparent bg-gradient-orange text-snow" : "border-line-dark text-white/75 hover:border-white/30",
+                  )}
+                >
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={checked}
+                    onChange={() => setNeeds((prev) => (checked ? prev.filter((n) => n !== need) : [...prev, need]))}
+                  />
+                  {need}
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
         <Field name="message" label="Your message" multiline error={errors.message} />
         {/* Honeypot: hidden from people, bots fill it in */}
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       </div>
 
-      <p className="relative mt-4 text-[11px] leading-relaxed text-muted-dark">
+      <p className="relative mt-4 text-[11px] lg:mt-auto lg:pt-4 leading-relaxed text-muted-dark">
         {contact.form.consent}{" "}
         <Link href="/privacy" className="font-medium text-orange-400 underline-offset-2 hover:underline">
           Privacy Policy
@@ -134,17 +163,17 @@ const Field = ({ name, label, type = "text", autoComplete, inputMode, multiline,
     "aria-invalid": !!error,
     "aria-describedby": error ? `${id}-error` : undefined,
     className: cn(
-      "peer block w-full rounded-xl border bg-white/[0.04] px-4 pb-2.5 pt-6 text-[15px] text-white transition-colors placeholder:text-transparent focus:bg-white/[0.06] focus:outline-none",
+      "peer block w-full rounded-xl border bg-white/[0.04] px-4 pb-3 pt-7 text-[15px] text-white transition-colors placeholder:text-transparent focus:bg-white/[0.06] focus:outline-none",
       error ? "border-red-400/60" : "border-line-dark focus:border-white/25",
-      multiline && "min-h-[150px] resize-y",
+      multiline && "h-[120px] min-h-[96px] resize-y",
     ),
   };
   return (
-    <div className={cn("relative", multiline && "flex flex-1 flex-col [&>textarea]:flex-1")}>
-      {multiline ? <textarea {...shared} rows={5} /> : <input {...shared} type={type} autoComplete={autoComplete} inputMode={inputMode} />}
+    <div className="relative">
+      {multiline ? <textarea {...shared} rows={3} /> : <input {...shared} type={type} autoComplete={autoComplete} inputMode={inputMode} />}
       <label
         htmlFor={id}
-        className="pointer-events-none absolute left-4 top-4 origin-left text-[15px] text-muted-dark transition-all duration-200 peer-focus:top-2 peer-focus:text-[11px] peer-focus:text-orange-400 peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-[11px]"
+        className="pointer-events-none absolute left-4 top-[1.15rem] origin-left text-[15px] text-muted-dark transition-all duration-200 peer-focus:top-2.5 peer-focus:text-[11px] peer-focus:text-orange-400 peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:text-[11px]"
       >
         {label}
         <span className="text-orange-400">*</span>

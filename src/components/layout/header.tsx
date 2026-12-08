@@ -67,7 +67,7 @@ export const Header = () => {
         scrolled || mobileOpen ? "border-b border-white/10 bg-ink/80 backdrop-blur-xl" : "border-b border-transparent",
       )}
     >
-      <div className="mx-auto flex h-18 max-w-[1200px] items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-18 max-w-site items-center justify-between px-5 sm:px-8 lg:px-10">
         <Logo id="header-logo" />
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">

@@ -27,7 +27,7 @@ export const Hero = () => {
           <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_40%,color-mix(in_oklab,var(--color-ink)_65%,transparent))]" />
         </div>
 
-        <Container className="relative max-w-[1240px]">
+        <Container className="relative">
           <h1
             data-split
             aria-label={hero.titleLines.join(" ")}

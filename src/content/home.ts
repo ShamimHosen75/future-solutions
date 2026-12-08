@@ -227,6 +227,8 @@ export const contact = {
   steps: ["We reply within 12 hours.", "A specialist prepares a free brief and estimate.", "We sign an NDA if you need one."],
   form: {
     title: "Quick brief",
+    needsLabel: "What do you need?",
+    needs: ["Website", "Mobile app", "E-commerce", "Custom software", "UI/UX design", "Branding", "AI automation", "Something else"],
     badge: "Replies in under 24h",
     consent: "By submitting this form you agree that we may use your details to reply to you, as described in our",
     submit: "Send message",
