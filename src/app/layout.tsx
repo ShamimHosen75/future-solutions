@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { site } from "@/content/site";
+import { offices, site } from "@/content/site";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/motion/motion-provider";
@@ -31,6 +31,22 @@ const orgJsonLd = {
   url: site.url,
   logo: `${site.url}/brand/logo-mark.png`,
   email: site.email,
+  telephone: site.phoneE164,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: offices[0].street,
+    addressLocality: offices[0].locality,
+    postalCode: offices[0].postalCode,
+    addressCountry: offices[0].countryCode,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: site.phoneE164,
+    email: site.email,
+    areaServed: "Worldwide",
+    availableLanguage: ["English", "Bengali"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

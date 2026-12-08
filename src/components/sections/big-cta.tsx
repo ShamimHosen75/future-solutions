@@ -1,5 +1,5 @@
 import { bigCta } from "@/content/home";
-import { site } from "@/content/site";
+import { site, whatsappHref } from "@/content/site";
 import { Button, Container, Eyebrow } from "@/components/ui/primitives";
 import { Whatsapp } from "@/components/ui/icons";
 import { Mascot } from "@/components/ui/mascot";
@@ -23,7 +23,7 @@ export const BigCta = () => (
       <a
         href={`mailto:${site.email}`}
         data-reveal="blur"
-        className="group relative inline-block max-w-full text-[clamp(1.6rem,6.4vw,5.5rem)] leading-none font-semibold tracking-[-0.04em] break-words"
+        className="group relative inline-block max-w-full text-[clamp(1.35rem,5.6vw,4.75rem)] leading-none font-semibold tracking-[-0.04em] break-words"
       >
         <span className="text-gradient-brand">{site.email}</span>
         <span aria-hidden className="absolute -bottom-3 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-gradient-orange transition-transform duration-700 ease-out group-hover:scale-x-100" />
@@ -36,7 +36,7 @@ export const BigCta = () => (
           {bigCta.primary.label}
         </Button>
         <a
-          href={`https://wa.me/${site.whatsapp}`}
+          href={whatsappHref}
           className="inline-flex h-13 items-center gap-2 rounded-full border border-line-dark px-6 text-base font-medium transition-colors hover:bg-white/10"
           target="_blank"
           rel="noreferrer"

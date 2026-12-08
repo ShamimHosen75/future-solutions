@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { navigation, offices, site } from "@/content/site";
+import { navigation, offices, phoneHref, site, whatsappHref } from "@/content/site";
 import { Logo } from "@/components/ui/logo";
 import { Container } from "@/components/ui/primitives";
-import { Facebook, Instagram, LinkedIn, Pin, Whatsapp, XLogo, YouTube } from "@/components/ui/icons";
+import { Facebook, Instagram, LinkedIn, Mail, Phone, Pin, Whatsapp, XLogo, YouTube } from "@/components/ui/icons";
 
 const socials = [
   { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedIn },
@@ -20,12 +20,20 @@ export const Footer = () => (
           <Logo id="footer-logo" />
           <p className="mt-4 max-w-xs text-sm text-muted-dark">{site.description}</p>
           <p className="mt-8 text-sm font-medium">Want to talk directly?</p>
-          <a href={`https://wa.me/${site.whatsapp}`} className="mt-3 inline-flex items-center gap-3 text-lg font-semibold hover:text-orange-400">
+          <a href={whatsappHref} className="mt-3 inline-flex items-center gap-3 text-lg font-semibold hover:text-orange-400">
             <span className="flex size-10 items-center justify-center rounded-full bg-[#25d366] text-white">
               <Whatsapp className="size-5" />
             </span>
             {site.phone}
           </a>
+          <div className="mt-4 grid gap-2 text-sm text-white/65">
+            <a href={phoneHref} className="inline-flex items-center gap-2 hover:text-white">
+              <Phone className="size-4" /> Call {site.phone}
+            </a>
+            <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 break-all hover:text-white">
+              <Mail className="size-4 shrink-0" /> {site.email}
+            </a>
+          </div>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {navigation.footer.map((col) => (
@@ -45,9 +53,9 @@ export const Footer = () => (
         </div>
       </div>
 
-      <ul className="mt-16 grid gap-3 md:grid-cols-3">
+      <ul className="mt-16 grid gap-3">
         {offices.map((o) => (
-          <li key={o.city} data-reveal="scale" className="relative overflow-hidden rounded-2xl border border-white/10 bg-[image:var(--office-tint)] p-5">
+          <li key={o.city} data-reveal="scale" className="relative overflow-hidden rounded-2xl border border-white/10 bg-[image:var(--office-tint)] p-5 pr-12">
             <span className="text-2xl" aria-hidden>
               {o.flag}
             </span>
