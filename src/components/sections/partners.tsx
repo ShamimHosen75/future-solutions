@@ -13,7 +13,7 @@ const Wordmark = ({ name, index }: { name: string; index: number }) => (
 );
 
 export const Partners = () => (
-  <section className="bg-paper pb-20 sm:pb-28" aria-labelledby="partners-title">
+  <section data-tone="light" className="bg-paper pb-20 sm:pb-28" aria-labelledby="partners-title">
     <p id="partners-title" data-reveal className="mb-8 text-center text-sm font-medium text-muted">
       {partners.title}
     </p>

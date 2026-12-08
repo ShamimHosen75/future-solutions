@@ -5,9 +5,9 @@ import { cn } from "@/lib/cn";
 
 const tones = {
   navy: "bg-[linear-gradient(140deg,#003a80,#04070d)] text-white",
-  cyan: "bg-[#cdf3ff] text-ink",
-  sand: "bg-[#ffe6cc] text-ink",
-  orange: "bg-gradient-orange text-white",
+  cyan: "bg-[var(--tile-cyan)] text-ink ring-1 ring-blue-400/15",
+  sand: "bg-[var(--tile-sand)] text-ink ring-1 ring-orange-400/15",
+  orange: "bg-gradient-orange text-snow",
 } as const;
 
 /** Decorative glyph pattern on each tile, different per tone. */
@@ -29,7 +29,7 @@ const Pattern = ({ tone }: { tone: keyof typeof tones }) => (
 );
 
 export const ByTheNumbers = () => (
-  <section className="bg-paper pb-20 sm:pb-28">
+  <section data-tone="light" className="bg-paper pb-20 sm:pb-28">
     <Container>
       <div className="mx-auto mb-12 max-w-xl text-center">
         <Eyebrow className="mb-4">{numbers.eyebrow}</Eyebrow>
@@ -39,7 +39,7 @@ export const ByTheNumbers = () => (
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {numbers.tiles.map((t) => (
-          <div key={t.label} data-reveal className={cn("flex items-center justify-between rounded-[var(--radius-card)] p-7 sm:p-8", tones[t.tone])}>
+          <div key={t.label} data-reveal="scale" data-tone={t.tone === "navy" || t.tone === "orange" ? "keep" : undefined} className={cn("flex items-center justify-between rounded-[var(--radius-card)] p-7 sm:p-8", tones[t.tone])}>
             <div>
               <p className="text-5xl font-semibold tracking-tight sm:text-6xl">
                 <Counter value={t.value} suffix={t.suffix} decimals={"decimals" in t ? t.decimals : 0} />

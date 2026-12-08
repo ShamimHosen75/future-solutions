@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/primitives";
 
 /** Dark band with a short redesign pitch and a drawn growth curve, like the reference. */
 export const RedesignCallout = () => (
-  <section data-tone="dark" className="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
+  <section data-tone="dark" className="relative overflow-hidden bg-ink-veil py-24 text-white sm:py-32">
     <Container className="grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
       <div>
         <span data-reveal className="inline-block rounded-full border border-orange-500/40 bg-orange-500/10 px-3 py-1 text-xs font-medium text-orange-300">
@@ -13,7 +13,7 @@ export const RedesignCallout = () => (
           {redesign.text}
         </p>
       </div>
-      <svg data-reveal viewBox="0 0 400 300" className="mx-auto w-full max-w-sm md:max-w-none" aria-hidden>
+      <svg data-reveal="scale" viewBox="0 0 400 300" className="mx-auto w-full max-w-sm md:max-w-none" aria-hidden>
         <defs>
           <linearGradient id="curve" x1="0" x2="1" y1="1" y2="0">
             <stop offset="0" stopColor="#006bc8" />

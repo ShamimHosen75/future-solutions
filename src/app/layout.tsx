@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { WaveBackground } from "@/components/motion/wave-background";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,21 +18,27 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#04070d" };
 
+/**
+ * Runs before first paint: applies the saved theme (dark is the default) so the page never flashes
+ * the wrong colors. The toggle in the header writes the same localStorage key.
+ */
+const themeScript = `(function(){var d=document.documentElement,t="dark";try{t=localStorage.getItem("fs-theme")==="light"?"light":"dark"}catch(e){}d.dataset.theme=t;d.classList.add("js");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#f6f7f9":"#04070d"})()`;
+
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  logo: `${site.url}/brand/logo-mark.webp`,
+  logo: `${site.url}/brand/logo-mark.png`,
   email: site.email,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Marks JS as available before paint, so reveal animations never flash content. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Applies the saved theme and marks JS as available before paint, so neither colors nor reveal animations flash. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }} />
       </head>
       <body>
@@ -39,9 +46,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <MotionProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <div aria-hidden data-scroll-progress className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-[linear-gradient(90deg,#ffb547,#fd4d00,#00d4ff)] motion-reduce:hidden" style={{ transform: "scaleX(0)" }} />
+          <WaveBackground />
+          <div className="relative z-[1]">
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+          </div>
         </MotionProvider>
       </body>
     </html>
