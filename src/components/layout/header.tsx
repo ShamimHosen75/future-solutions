@@ -126,7 +126,7 @@ export const Header = () => {
               onClick={toggleMore}
               onPointerEnter={(e) => onHover(e, openMore)}
               className={cn(
-                "flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-white",
+                "flex items-center gap-1.5 rounded-full px-5 py-2.5 text-base font-medium transition-colors hover:text-white",
                 moreOpen || moreActive ? "bg-white/10 text-white" : "text-white/80",
               )}
             >
@@ -166,7 +166,7 @@ const PillLink = ({ href, active, children }: { href: string; active: boolean; c
     href={href}
     aria-current={active ? "page" : undefined}
     className={cn(
-      "rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-white",
+      "rounded-full px-5 py-2.5 text-base font-medium transition-colors hover:text-white",
       active ? "bg-white/10 text-white" : "text-white/80",
     )}
   >
@@ -179,7 +179,7 @@ const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) 
   <div
     id="more-menu"
     className={cn(
-      "absolute left-1/2 top-full w-[min(940px,calc(100vw-48px))] -translate-x-1/2 pt-4 transition-[opacity,transform,visibility] duration-400 ease-out",
+      "absolute left-1/2 top-full w-[min(980px,calc(100vw-48px))] -translate-x-1/2 pt-4 transition-[opacity,transform,visibility] duration-400 ease-out",
       open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
     )}
   >
@@ -196,8 +196,8 @@ const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) 
             className={cn("transition-[opacity,transform] duration-500 ease-out", open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0")}
             style={{ transitionDelay: open ? `${60 + gi * 40}ms` : "0ms" }}
           >
-            <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-white">
-              <span aria-hidden className="h-3.5 w-1 rounded-full bg-gradient-orange" />
+            <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-white">
+              <span aria-hidden className="h-4 w-1 rounded-full bg-gradient-orange" />
               {group.title}
             </p>
             <ul className="mt-6 space-y-4">
@@ -209,7 +209,7 @@ const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) 
                       href={link.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "group/link inline-flex items-center gap-1.5 text-[15px] transition-colors",
+                        "group/link inline-flex items-center gap-1.5 text-base transition-colors",
                         active ? "text-orange-400" : "text-white/70 hover:text-white",
                       )}
                     >
@@ -277,7 +277,7 @@ const MobileMenu = ({ open, isActive, onNavigate }: { open: boolean; isActive: (
                   <Link
                     href={link.href}
                     onClick={onNavigate}
-                    className={cn("text-[15px]", isActive(link.href) ? "text-orange-400" : "text-white/70")}
+                    className={cn("text-base", isActive(link.href) ? "text-orange-400" : "text-white/70")}
                   >
                     {link.label}
                   </Link>
