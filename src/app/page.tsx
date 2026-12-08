@@ -8,7 +8,6 @@ import { FeaturedWork } from "@/components/sections/featured-work";
 import { ServicesBento } from "@/components/sections/services-bento";
 import { CapabilityRibbons } from "@/components/sections/capability-ribbons";
 import { BigCta } from "@/components/sections/big-cta";
-import { AiSection } from "@/components/sections/ai-section";
 import { HowWeWork } from "@/components/sections/how-we-work";
 import { ByTheNumbers } from "@/components/sections/by-the-numbers";
 import { Faq } from "@/components/sections/faq";
@@ -31,7 +30,6 @@ const sections: { id: string; Component: ComponentType }[] = [
   { id: "partners", Component: Partners },
   { id: "services", Component: ServicesBento },
   { id: "featured-work", Component: FeaturedWork },
-  { id: "ai", Component: AiSection },
   { id: "how-we-work", Component: HowWeWork },
   { id: "numbers", Component: ByTheNumbers },
   { id: "faq", Component: HomeFaq },

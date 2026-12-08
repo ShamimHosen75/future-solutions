@@ -136,30 +136,30 @@ export const services = {
   ] satisfies ServiceCard[],
 };
 
-export const ai = {
-  eyebrow: "How we use AI",
-  title: "AI-accelerated delivery, human-led quality",
-  intro:
-    "We use AI to speed up research, prototyping and testing, so our designers and engineers spend their time on the decisions that matter to your users.",
-  features: [
-    { icon: "bulb", title: "AI-first exploration", text: "Explore more ideas and UX options early, before committing to a direction." },
-    { icon: "clock", title: "Save time and budget", text: "Automate repetitive production work and reduce cost without lowering quality." },
-    { icon: "users", title: "Human-led final output", text: "Every screen and line of code is reviewed and owned by a senior specialist." },
-    { icon: "rocket", title: "Smarter outcomes", text: "Data-informed decisions that improve conversion, retention and speed." },
-  ],
-} as const;
-
 export const howWeWork = {
   eyebrow: "How we work",
   title: "From idea to launch, step by step",
-  intro: "A clear path from first call to launch. You always know what is happening, what is next and what it costs.",
+  intro: "A clear path from first call to launch, sped up by AI and owned by senior people. You always know what is happening, what is next and what it costs.",
+  /** AI layer folded into the process (was the standalone "How we use AI" section). */
+  ai: {
+    eyebrow: "AI inside every step",
+    title: "AI-accelerated delivery,",
+    highlight: "human-led quality",
+    principles: [
+      { icon: "bulb", title: "AI-first exploration", text: "Explore more ideas and UX options early, before committing to a direction." },
+      { icon: "clock", title: "Save time and budget", text: "Automate repetitive production work and reduce cost without lowering quality." },
+      { icon: "users", title: "Human-led final output", text: "Every screen and line of code is reviewed and owned by a senior specialist." },
+      { icon: "rocket", title: "Smarter outcomes", text: "Data-informed decisions that improve conversion, retention and speed." },
+    ],
+  },
+  /** `ai.principle` points at ai.principles above; the matching row lights up while the step is on screen. */
   steps: [
-    { icon: "compass", title: "Discover", time: "Day 1", text: "A free call to understand your goals, users and budget. No sales pitch." },
-    { icon: "calendar", title: "Plan", time: "Days 2 to 3", text: "A written scope, fixed timeline and price. Kick-off within 48 hours of sign-off." },
-    { icon: "layers", title: "Design", time: "Week 1 to 2", text: "Wireframes, then polished screens and a clickable prototype you can test." },
-    { icon: "spark", title: "Build", time: "Weeks 2 to 6", text: "Weekly demos on a live staging link, with direct access to your developers." },
-    { icon: "shield", title: "Test", time: "Final week", text: "Speed, security, accessibility and every device checked before launch." },
-    { icon: "rocket", title: "Launch and grow", time: "Ongoing", text: "Deployed, documented and handed over. Then support, analytics and improvements." },
+    { icon: "compass", title: "Discover", time: "Day 1", text: "A free call to understand your goals, users and budget. No sales pitch.", ai: { principle: 0, text: "AI maps your market, competitors and user questions before we even meet." } },
+    { icon: "calendar", title: "Plan", time: "Days 2 to 3", text: "A written scope, fixed timeline and price. Kick-off within 48 hours of sign-off.", ai: { principle: 1, text: "Estimates checked against past projects keep the quote tight and realistic." } },
+    { icon: "layers", title: "Design", time: "Week 1 to 2", text: "Wireframes, then polished screens and a clickable prototype you can test.", ai: { principle: 0, text: "Ideas to prototype in hours, so you compare more directions before choosing one." } },
+    { icon: "spark", title: "Build", time: "Weeks 2 to 6", text: "Weekly demos on a live staging link, with direct access to your developers.", ai: { principle: 1, text: "AI handles the repetitive code, so your budget goes into the features that matter." } },
+    { icon: "shield", title: "Test", time: "Final week", text: "Speed, security, accessibility and every device checked before launch.", ai: { principle: 2, text: "Automated checks run on every change. A senior specialist signs off every screen." } },
+    { icon: "rocket", title: "Launch and grow", time: "Ongoing", text: "Deployed, documented and handed over. Then support, analytics and improvements.", ai: { principle: 3, text: "Usage data points to the next change that lifts conversion, retention and speed." } },
   ],
   banner: { title: "Grow faster with better digital products", cta: { label: "See pricing", href: "/pricing" } },
 } as const;

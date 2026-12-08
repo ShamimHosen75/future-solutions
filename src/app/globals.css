@@ -197,7 +197,6 @@
   --silver-from: #ffffff;
   --silver-to: #9aa6bb;
   --shadow-ink: rgb(0 0 0 / 0.55);
-  --ai-card: linear-gradient(150deg, #003a80 0%, #00285a 45%, #04070d 100%);
   --ai-eyebrow: #5be3ff;
   --tile-cyan: rgb(0 150 230 / 0.14);
   --tile-sand: rgb(254 107 1 / 0.12);
@@ -221,7 +220,6 @@
   --silver-from: #0b1220;
   --silver-to: #3d4a63;
   --shadow-ink: rgb(11 18 32 / 0.14);
-  --ai-card: radial-gradient(120% 120% at 100% 0%, #c9f1ff 0%, #e8f6ff 38%, #ffffff 75%);
   --ai-eyebrow: #006bc8;
   --tile-cyan: #d6f4ff;
   --tile-sand: #ffe9d3;
@@ -351,6 +349,189 @@
 .process-step.is-active .process-body {
   border-color: rgb(254 107 1 / 0.35);
   box-shadow: 0 24px 50px -30px rgb(4 7 13 / 0.35);
+}
+
+/* ---------- How we work + AI layer (.hww) ---------- */
+/* AI principle rows: one is "on" at a time (ProcessAiSync); its text opens and its icon turns brand blue. */
+.hww-principle {
+  transition: background-color 0.5s, border-color 0.5s;
+}
+.hww-principle-icon {
+  transition: background-color 0.5s, color 0.5s, box-shadow 0.5s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hww-principle-text {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+}
+.hww-principle[data-on] {
+  border-color: rgb(0 150 230 / 0.28);
+  background-color: rgb(0 150 230 / 0.07);
+}
+.hww-principle[data-on] .hww-principle-icon {
+  background-image: linear-gradient(135deg, #00d4ff, #006bc8);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgb(0 107 200 / 0.7);
+  transform: rotate(-8deg) scale(1.06);
+}
+.hww-principle[data-on] .hww-principle-steps {
+  color: var(--ai-eyebrow);
+}
+.hww-principle[data-on] .hww-principle-text {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+/* Phones and tablets: the panel sits above the steps, so show every principle in full. */
+@media (max-width: 1023px) {
+  .hww-principle-text {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* Orb next to "AI inside every step": blue core with a slowly turning orange/blue ring */
+.hww-orb {
+  background: linear-gradient(135deg, #00d4ff, #006bc8);
+  box-shadow: 0 0 18px rgb(0 212 255 / 0.55);
+}
+.hww-orb::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, #fe6b01, transparent 35%, #00d4ff 60%, transparent 85%, #fe6b01);
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%);
+  mask: radial-gradient(circle, transparent 58%, #000 60%);
+  animation: hww-spin 4s linear infinite;
+}
+@keyframes hww-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Blue AI rail beside the orange one, with packets flowing down it */
+.hww-rail {
+  border-left: 1px dashed rgb(0 168 240 / 0.35);
+}
+.hww-packet {
+  position: absolute;
+  left: -2.5px;
+  top: 0;
+  width: 4px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, transparent, #00d4ff);
+  box-shadow: 0 0 8px #00d4ff;
+  animation: hww-flow 5.4s linear infinite;
+  opacity: 0;
+}
+.hww-packet:nth-child(2) {
+  animation-delay: -1.8s;
+}
+.hww-packet:nth-child(3) {
+  animation-delay: -3.6s;
+}
+@keyframes hww-flow {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  8%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 14px);
+    opacity: 0;
+  }
+}
+/* Comet: a glowing blue head that follows the scroll down the timeline */
+.hww-comet {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff 0 25%, #00d4ff 45%, rgb(0 107 200 / 0) 72%);
+  box-shadow: 0 0 22px 6px rgb(0 212 255 / 0.45);
+  pointer-events: none;
+}
+.hww-comet::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 2px;
+  height: 64px;
+  transform: translateX(-50%);
+  background: linear-gradient(0deg, rgb(0 212 255 / 0.9), transparent);
+  border-radius: 2px;
+}
+
+/* Step card: AI scan sweep when the step lights up, and the strip's meter fills */
+.hww .process-body::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(0 212 255 / 0.16) 45%, rgb(255 255 255 / 0.12) 50%, rgb(0 212 255 / 0.16) 55%, transparent);
+  transform: translateX(-130%) skewX(-12deg);
+  pointer-events: none;
+}
+.hww .process-step.is-active .process-body::after {
+  animation: hww-scan 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.15s 1 both;
+}
+@keyframes hww-scan {
+  to {
+    transform: translateX(330%) skewX(-12deg);
+  }
+}
+.hww-chip {
+  background: linear-gradient(135deg, #00d4ff, #006bc8);
+  filter: grayscale(0.85);
+  opacity: 0.7;
+  transition: filter 0.6s, opacity 0.6s, box-shadow 0.6s;
+}
+.process-step.is-active .hww-chip {
+  filter: none;
+  opacity: 1;
+  box-shadow: 0 0 0 4px rgb(0 168 240 / 0.15), 0 6px 18px -6px rgb(0 107 200 / 0.8);
+}
+.hww-meter {
+  background: linear-gradient(90deg, #00d4ff, #006bc8 55%, #fe6b01);
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+.process-step.is-active .hww-meter {
+  transform: scaleX(1);
+}
+.hww-strip {
+  transition: background-color 0.6s;
+}
+.process-step.is-active .hww-strip {
+  background-color: rgb(0 150 230 / 0.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hww-orb::before,
+  .hww-packet,
+  .hww .process-step.is-active .process-body::after {
+    animation: none;
+  }
+  .hww-packet,
+  .hww-comet {
+    display: none;
+  }
+  .hww-chip {
+    filter: none;
+    opacity: 1;
+  }
+  .hww-meter {
+    transform: none;
+  }
+}
+html:not(.js) .hww-chip {
+  filter: none;
+  opacity: 1;
 }
 
 /* Lenis */
@@ -710,12 +891,6 @@ html:not(.js) .process-step .process-dot {
   }
 }
 
-/* Light theme polish for glass panels that were designed on dark */
-[data-theme="light"] .ai-feature {
-  background-color: rgb(255 255 255 / 0.72);
-  border-color: rgb(11 18 32 / 0.07);
-  box-shadow: 0 10px 30px -20px rgb(0 58 128 / 0.35);
-}
 /* Dark-designed cards nested in a section become white cards (not paper on paper) */
 [data-theme="light"] [data-tone] [data-tone="dark"].bg-ink {
   background-color: #ffffff;
