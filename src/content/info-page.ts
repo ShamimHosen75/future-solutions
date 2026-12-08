@@ -2,7 +2,7 @@ import type { IconName } from "@/components/ui/icon-map";
 
 /**
  * Shared shape for the simple content pages linked from the header's "More" menu
- * (history, team, culture, careers, clients, expertise, ...).
+ * (history, team, careers, clients, expertise, ...).
  * Each page is a hero plus a list of blocks, rendered in order by <InfoPage />.
  */
 

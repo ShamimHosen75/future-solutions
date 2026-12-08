@@ -50,7 +50,7 @@ export const navigation = {
   more: [
     {
       title: "Services",
-      links: ["website-ui-ux", "web-development", "mobile-apps", "ai-automation"].map(service),
+      links: ["web-development", "mobile-apps", "ai-automation"].map(service),
     },
     {
       title: "Company",
@@ -58,16 +58,13 @@ export const navigation = {
         { label: "About us", href: "/about" },
         { label: "History", href: "/history" },
         { label: "Team", href: "/team" },
-        { label: "Culture", href: "/culture" },
       ],
     },
     {
       title: "Work",
       links: [
         { label: "Case studies", href: "/work" },
-        { label: "Methodologies", href: "/methodologies" },
         { label: "Expertise", href: "/expertise" },
-        { label: "Media", href: "/media" },
       ],
     },
     {
@@ -82,7 +79,6 @@ export const navigation = {
       title: "Join us",
       links: [
         { label: "Careers", href: "/careers" },
-        { label: "Internships", href: "/internships" },
         { label: "Freelance network", href: "/freelance-network" },
       ],
     },

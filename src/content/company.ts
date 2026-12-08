@@ -1,7 +1,7 @@
 import type { InfoPageContent } from "./info-page";
 import { about } from "./about";
 
-/** Company pages: History, Team, Culture. ALL names, dates and copy are PLACEHOLDERS. */
+/** Company pages: History, Team. ALL names, dates and copy are PLACEHOLDERS. */
 
 const company = { label: "Company", href: "/about" };
 
@@ -66,40 +66,4 @@ export const team: InfoPageContent = {
       ],
     },
   ],
-};
-
-export const culture: InfoPageContent = {
-  label: "Culture",
-  parent: company,
-  eyebrow: "Our culture",
-  title: "How we work together, every day",
-  intro: "A calm, curious and honest place to do the best work of your career. Placeholder copy, replace with your real culture story.",
-  blocks: [
-    {
-      type: "cards",
-      eyebrow: "Our values",
-      title: "What we believe in",
-      columns: 4,
-      items: about.values,
-    },
-    {
-      type: "cards",
-      eyebrow: "Life at Future Solutions IT",
-      title: "The small things that matter",
-      columns: 3,
-      items: [
-        { icon: "bulb", title: "Learning budget", text: "Courses, books and conference tickets for everyone on the team." },
-        { icon: "clock", title: "Flexible hours", text: "Core hours for collaboration, flexibility for everything else." },
-        { icon: "users", title: "Mentorship", text: "Every new joiner gets a senior mentor from day one." },
-        { icon: "chat", title: "Open feedback", text: "Weekly demos and honest reviews, in both directions." },
-        { icon: "globe", title: "Global projects", text: "Work with clients across Asia, Europe and North America." },
-        { icon: "rocket", title: "Team days", text: "Quarterly team outings, hack days and celebrations." },
-      ],
-    },
-  ],
-  cta: {
-    title: "Sound like your kind of team?",
-    text: "We are always happy to meet talented designers and developers.",
-    cta: { label: "See open roles", href: "/careers" },
-  },
 };

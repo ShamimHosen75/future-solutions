@@ -7,7 +7,7 @@ import type { MockDevice, MockTheme } from "@/components/ui/mock-visual";
  * To add a service: add an entry here. To remove one: delete it.
  */
 
-export type ServiceGroup = "Design" | "Build" | "Grow";
+export type ServiceGroup = "Design" | "Build" | "Grow" | "Market";
 
 export type Service = {
   slug: string;
@@ -25,10 +25,11 @@ export type Service = {
   offers: { title: string; text: string }[];
 };
 
-export const serviceGroups: { group: ServiceGroup; text: string }[] = [
-  { group: "Design", text: "Research, interfaces and brands that make products easy to use and easy to trust." },
-  { group: "Build", text: "Websites, apps and software engineered for speed, security and growth." },
-  { group: "Grow", text: "Automation, search and marketing that keep a launched product improving." },
+export const serviceGroups: { group: ServiceGroup; title: string; text: string }[] = [
+  { group: "Design", title: "Design services", text: "Research, interfaces and brands that make products easy to use and easy to trust." },
+  { group: "Build", title: "Development services", text: "Websites, apps and software engineered for speed, security and growth." },
+  { group: "Grow", title: "Growth services", text: "Automation, search and support that keep a launched product improving." },
+  { group: "Market", title: "Marketing services", text: "Ads, social media and content that bring the right customers to your business." },
 ];
 
 export const services: Service[] = [
@@ -243,6 +244,27 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "cms-wordpress-shopify",
+    title: "CMS (WordPress / Shopify)",
+    group: "Build",
+    icon: "layers",
+    theme: "cyan",
+    device: "browser",
+    summary: "WordPress websites and Shopify stores you can update yourself, built fast and secure.",
+    intro:
+      "We build custom WordPress websites and Shopify stores on themes made for your brand, so your team can edit pages, products and posts without a developer.",
+    highlights: ["Custom WordPress themes", "Shopify store setup and themes", "Easy editing for your team", "Speed, security and SEO built in"],
+    tags: ["WordPress", "Shopify", "WooCommerce"],
+    offers: [
+      { title: "WordPress websites", text: "Custom themes and blocks that match your design exactly." },
+      { title: "Shopify stores", text: "Store setup, custom themes, collections and checkout configured." },
+      { title: "WooCommerce", text: "Online selling added to an existing WordPress website." },
+      { title: "Plugins and apps", text: "The right plugins and apps chosen, set up and kept lean." },
+      { title: "Migration", text: "Move from another platform with content, products and SEO kept." },
+      { title: "Training", text: "Short videos and a guide so your team can manage content." },
+    ],
+  },
+  {
     slug: "ai-automation",
     title: "AI automation",
     group: "Grow",
@@ -287,7 +309,7 @@ export const services: Service[] = [
   {
     slug: "digital-marketing",
     title: "Digital marketing",
-    group: "Grow",
+    group: "Market",
     icon: "rocket",
     theme: "orange",
     device: "browser",
@@ -303,6 +325,90 @@ export const services: Service[] = [
       { title: "Content", text: "Posts, short videos and creatives for your channels." },
       { title: "Landing pages", text: "Focused pages built and tested for each campaign." },
       { title: "Tracking", text: "Pixels, conversions and dashboards configured correctly." },
+    ],
+  },
+  {
+    slug: "facebook-instagram-ads",
+    title: "Facebook & Instagram ads",
+    group: "Market",
+    icon: "users",
+    theme: "blue",
+    device: "phones",
+    summary: "Meta ad campaigns that reach the right people and turn clicks into customers.",
+    intro:
+      "We plan, design and run Facebook and Instagram ad campaigns, test creatives every week and track every sale or lead back to the ad that brought it.",
+    highlights: ["Audience and campaign strategy", "Scroll-stopping ad creatives", "Pixel and Conversions API setup", "Weekly optimisation and reports"],
+    tags: ["Meta ads", "Retargeting", "Lead ads"],
+    offers: [
+      { title: "Campaign strategy", text: "Objectives, audiences and budget planned around your goals." },
+      { title: "Ad creatives", text: "Images, carousels and short videos made for each placement." },
+      { title: "Audience targeting", text: "Interest, lookalike and custom audiences built and tested." },
+      { title: "Retargeting", text: "Bring back visitors who viewed products or started checkout." },
+      { title: "Tracking setup", text: "Meta Pixel and Conversions API configured correctly." },
+      { title: "Reporting", text: "Clear weekly results: spend, leads, sales and cost per result." },
+    ],
+  },
+  {
+    slug: "google-youtube-ads",
+    title: "Google & YouTube ads",
+    group: "Market",
+    icon: "compass",
+    theme: "sand",
+    device: "browser",
+    summary: "Search, Shopping and YouTube campaigns that show up when customers are ready to buy.",
+    intro:
+      "We build Google Search, Shopping, Performance Max and YouTube campaigns around the keywords and audiences that convert, and improve them every week.",
+    highlights: ["Search and Shopping campaigns", "YouTube video ads", "Conversion tracking with GA4", "Ongoing bid and keyword optimisation"],
+    tags: ["Google Ads", "YouTube", "Shopping"],
+    offers: [
+      { title: "Keyword research", text: "Find high-intent searches and cut wasted spend." },
+      { title: "Search ads", text: "Ad copy and extensions written and tested for clicks." },
+      { title: "Shopping and PMax", text: "Product feeds and Performance Max campaigns set up." },
+      { title: "YouTube ads", text: "Video campaigns that build awareness and drive action." },
+      { title: "Landing pages", text: "Pages matched to each campaign so clicks convert." },
+      { title: "Tracking", text: "Google Ads and GA4 conversions configured and checked." },
+    ],
+  },
+  {
+    slug: "social-media-marketing",
+    title: "Social media marketing",
+    group: "Market",
+    icon: "chat",
+    theme: "orange",
+    device: "phones",
+    summary: "Consistent, on-brand social media that grows your audience and engagement.",
+    intro:
+      "We plan your content calendar, design posts and short videos, and manage your pages so your brand shows up every week with a clear voice.",
+    highlights: ["Monthly content calendar", "Post and reel design", "Community management", "Growth and engagement reports"],
+    tags: ["Facebook", "Instagram", "LinkedIn"],
+    offers: [
+      { title: "Social strategy", text: "Goals, pillars and posting rhythm for each platform." },
+      { title: "Content calendar", text: "A month of posts planned and approved in advance." },
+      { title: "Design and video", text: "Branded posts, carousels, stories and reels." },
+      { title: "Page management", text: "Posting, replies and messages handled for you." },
+      { title: "Influencers", text: "Creators found and managed for campaigns." },
+      { title: "Reporting", text: "Reach, engagement and follower growth every month." },
+    ],
+  },
+  {
+    slug: "content-marketing",
+    title: "Content marketing",
+    group: "Market",
+    icon: "bulb",
+    theme: "night",
+    device: "browser",
+    summary: "Blogs, guides and videos that build trust and bring customers to you.",
+    intro:
+      "We research what your customers want to learn, then create helpful articles, guides and videos that rank in search and turn readers into leads.",
+    highlights: ["Content strategy and topics", "SEO-friendly articles", "Lead magnets and guides", "Email newsletters"],
+    tags: ["Blog", "SEO content", "Email"],
+    offers: [
+      { title: "Content strategy", text: "Topics and formats based on real customer questions." },
+      { title: "Blog articles", text: "Well-researched posts written for readers and search." },
+      { title: "Guides and e-books", text: "Lead magnets that grow your email list." },
+      { title: "Video content", text: "Short explainers and tutorials for your channels." },
+      { title: "Email newsletters", text: "Regular emails that keep customers engaged." },
+      { title: "Measurement", text: "Traffic, rankings and leads tracked for every piece." },
     ],
   },
   {

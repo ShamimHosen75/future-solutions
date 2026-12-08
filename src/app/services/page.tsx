@@ -33,7 +33,7 @@ export default function ServicesPage() {
 
       <Section tone="light">
         <Container className="space-y-20 sm:space-y-24">
-          {serviceGroups.map(({ group, text }, i) => (
+          {serviceGroups.map(({ group, title, text }, i) => (
             <div key={group} id={group.toLowerCase()} className="scroll-mt-28 grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-12">
               <div className="lg:sticky lg:top-28 lg:self-start">
                 <p data-reveal className="text-sm font-medium tabular-nums text-muted">
@@ -41,7 +41,7 @@ export default function ServicesPage() {
                 </p>
                 <Eyebrow className="mt-3">{group}</Eyebrow>
                 <h2 data-reveal className="mt-3 text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
-                  {group === "Design" ? "Design services" : group === "Build" ? "Development services" : "Growth services"}
+                  {title}
                 </h2>
                 <p data-reveal className="mt-4 text-sm leading-relaxed text-muted">
                   {text}
