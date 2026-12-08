@@ -1,5 +1,5 @@
 import { caseStudyHref, caseStudies } from "./work";
-import { getService, serviceGroups, serviceHref, servicesByGroup, type ServiceGroup } from "./services";
+import { getService, serviceHref } from "./services";
 
 /**
  * Site-wide settings. Email, phone, WhatsApp and the office address are the real company details;
@@ -31,24 +31,71 @@ export const site = {
 
 export type NavLink = { label: string; href: string };
 
-const serviceLinks = (group: ServiceGroup): NavLink[] =>
-  servicesByGroup(group).map((s) => ({ label: s.title, href: serviceHref(s.slug) }));
 const service = (slug: string): NavLink => {
   const s = getService(slug);
   return { label: s?.title ?? slug, href: serviceHref(slug) };
 };
 
+export type NavGroup = { title: string; links: NavLink[] };
+
 export const navigation = {
-  main: [
+  /** Links shown inside the header pill, before the "More" button. */
+  primary: [
+    { label: "Services", href: "/services" },
     { label: "Work", href: "/work" },
-    { label: "About", href: "/about" },
-    { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/contact" },
-    { label: "Pricing", href: "/pricing" },
+    { label: "Expertise", href: "/expertise" },
   ] satisfies NavLink[],
   servicesHref: "/services",
-  /** Header dropdown columns, generated from src/content/services.ts. */
-  services: serviceGroups.map(({ group }) => ({ group, items: serviceLinks(group) })),
+  /** The "More" mega menu: six groups in a 3 x 2 grid. Every link has its own page. */
+  more: [
+    {
+      title: "Services",
+      links: ["website-ui-ux", "web-development", "mobile-apps", "ai-automation"].map(service),
+    },
+    {
+      title: "Company",
+      links: [
+        { label: "About us", href: "/about" },
+        { label: "History", href: "/history" },
+        { label: "Team", href: "/team" },
+        { label: "Culture", href: "/culture" },
+      ],
+    },
+    {
+      title: "Work",
+      links: [
+        { label: "Case studies", href: "/work" },
+        { label: "Methodologies", href: "/methodologies" },
+        { label: "Expertise", href: "/expertise" },
+        { label: "Media", href: "/media" },
+      ],
+    },
+    {
+      title: "Clients & partners",
+      links: [
+        { label: "Clients", href: "/clients" },
+        { label: "Testimonials", href: "/testimonials" },
+        { label: "Partners", href: "/partners" },
+      ],
+    },
+    {
+      title: "Join us",
+      links: [
+        { label: "Careers", href: "/careers" },
+        { label: "Internships", href: "/internships" },
+        { label: "Freelance network", href: "/freelance-network" },
+      ],
+    },
+    {
+      title: "More",
+      links: [
+        { label: "Blog", href: "/blog" },
+        { label: "Pricing", href: "/pricing" },
+        { label: "FAQ", href: "/faq" },
+        { label: "Contact", href: "/contact" },
+      ],
+    },
+  ] satisfies NavGroup[],
   footer: [
     {
       title: "Services",
@@ -58,7 +105,7 @@ export const navigation = {
       title: "Company",
       links: [
         { label: "About", href: "/about" },
-        { label: "Careers", href: "/about#careers" },
+        { label: "Careers", href: "/careers" },
         { label: "Blog", href: "/blog" },
         { label: "Contact", href: "/contact" },
       ],
