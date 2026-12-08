@@ -472,7 +472,7 @@ export const serviceShared = {
     },
     {
       q: `How much does ${title.toLowerCase()} cost?`,
-      a: "It depends on scope. After a free call we send a fixed quote with milestones, or you can use a monthly plan. See the pricing page for ranges. Placeholder answer.",
+      a: "It depends on scope. After a free call we send a custom quote based on your business requirements, with clear milestones. Monthly plans are quoted the same way.",
     },
     { q: "Will I own the final work?", a: "Yes. All designs, code and accounts are yours once the project is paid. Nothing is locked to us." },
     { q: "Do you offer support after launch?", a: "Yes. Every project includes a support period, and you can continue with a monthly maintenance plan. Placeholder answer." },

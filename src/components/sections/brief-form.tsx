@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { contact } from "@/content/home";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
@@ -27,6 +27,20 @@ export const BriefForm = () => {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [needs, setNeeds] = useState<string[]>([]);
+  const [plan, setPlan] = useState("");
+  const [initialMessage, setInitialMessage] = useState("");
+
+  // "Request a Quote" on /pricing links here with ?plan=…&need=…: pre-select the chip and start the message.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fromPlan = params.get("plan")?.slice(0, 60) ?? "";
+    const need = params.get("need");
+    if (need && contact.form.needs.includes(need)) setNeeds([need]);
+    if (fromPlan) {
+      setPlan(fromPlan);
+      setInitialMessage(contact.form.quoteMessage.replace("{plan}", fromPlan));
+    }
+  }, []);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -40,12 +54,14 @@ export const BriefForm = () => {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(data), needs }),
+        body: JSON.stringify({ ...Object.fromEntries(data), needs, ...(plan ? { plan } : {}) }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       form.reset();
       setNeeds([]);
+      setPlan("");
+      setInitialMessage("");
     } catch {
       setStatus("error");
     }
@@ -79,6 +95,17 @@ export const BriefForm = () => {
         </span>
       </div>
 
+      {plan ? (
+        <p className="relative mt-5 flex items-center justify-between gap-3 rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-2.5 text-xs">
+          <span className="text-muted-dark">
+            Quote request for <span className="font-semibold text-white">{plan}</span>
+          </span>
+          <button type="button" onClick={() => setPlan("")} className="font-medium text-orange-400 underline-offset-2 hover:underline">
+            Clear
+          </button>
+        </p>
+      ) : null}
+
       <div className="relative mt-6 flex flex-col gap-4">
         <Field name="name" label="Your name" autoComplete="name" error={errors.name} />
         <Field name="phone" label="Phone / WhatsApp" type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} />
@@ -110,7 +137,7 @@ export const BriefForm = () => {
             })}
           </div>
         </fieldset>
-        <Field name="message" label="Your message" multiline error={errors.message} />
+        <Field key={initialMessage} name="message" label="Your message" multiline defaultValue={initialMessage} error={errors.message} />
         {/* Honeypot: hidden from people, bots fill it in */}
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       </div>
@@ -149,17 +176,19 @@ type FieldProps = {
   autoComplete?: string;
   inputMode?: "tel" | "email" | "text";
   multiline?: boolean;
+  defaultValue?: string;
   error?: string;
 };
 
 /** Filled input with a floating label and a brand-gradient focus line. */
-const Field = ({ name, label, type = "text", autoComplete, inputMode, multiline, error }: FieldProps) => {
+const Field = ({ name, label, type = "text", autoComplete, inputMode, multiline, defaultValue, error }: FieldProps) => {
   const id = `brief-${name}`;
   const shared = {
     id,
     name,
     required: true,
     placeholder: " ",
+    defaultValue,
     "aria-invalid": !!error,
     "aria-describedby": error ? `${id}-error` : undefined,
     className: cn(

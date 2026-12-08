@@ -1,43 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { pricing } from "@/content/pricing";
 import { Button } from "@/components/ui/primitives";
 import { Check } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
 type Tab = "subscription" | "project";
-type Billing = "monthly" | "quarterly";
 
-const format = (n: number) => `${pricing.currency}${Math.round(n).toLocaleString("en-US")}`;
-
-/** Tweens between price values when the billing period changes. */
-const AnimatedPrice = ({ value }: { value: number }) => {
-  const [display, setDisplay] = useState(value);
-  const from = useRef(value);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplay(value);
-      from.current = value;
-      return;
-    }
-    const start = performance.now();
-    const initial = from.current;
-    let frame = 0;
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / 500);
-      const next = initial + (value - initial) * (1 - Math.pow(1 - t, 3));
-      setDisplay(next);
-      from.current = next;
-      if (t < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [value]);
-
-  return <span className="tabular-nums">{format(display)}</span>;
+/** Contact form link with the plan (and optional service chip) pre-selected. */
+const quoteHref = (plan: string, need?: string) => {
+  const params = new URLSearchParams({ plan });
+  if (need) params.set("need", need);
+  return `/contact?${params.toString()}#brief`;
 };
+
+/** "Custom Quote" block that replaces a price: gradient title, note, full-width CTA. */
+const QuoteBlock = ({ plan, need, dark, compact }: { plan: string; need?: string; dark?: boolean; compact?: boolean }) => (
+  <div className="mt-8">
+    <p className={cn(compact ? "text-[2rem]" : "text-[2.5rem]", "leading-none font-bold tracking-[-0.03em] bg-clip-text text-transparent", dark ? "bg-[linear-gradient(100deg,var(--color-blue-300),var(--color-blue-400))]" : "bg-[linear-gradient(100deg,var(--color-blue-500),var(--color-blue-600)_55%,var(--color-blue-800))] [[data-theme=dark]_&]:bg-[linear-gradient(100deg,var(--color-blue-300),var(--color-blue-400))]")}>
+      {pricing.quote.label}
+    </p>
+    <p className={cn("mt-3 text-sm", dark ? "text-muted-dark" : "text-muted")}>{pricing.quote.note}</p>
+    <Button href={quoteHref(plan, need)} variant="primary" className="mt-6 h-12 w-full rounded-xl text-[15px] font-semibold">
+      {pricing.quote.cta}
+    </Button>
+  </div>
+);
 
 const Segmented = <T extends string>({ options, value, onChange, label }: { options: { value: T; label: React.ReactNode }[]; value: T; onChange: (v: T) => void; label: string }) => (
   <div role="tablist" aria-label={label} className="inline-flex rounded-full border border-line bg-white p-1">
@@ -61,9 +50,6 @@ const Segmented = <T extends string>({ options, value, onChange, label }: { opti
 
 export const PricingPlans = () => {
   const [tab, setTab] = useState<Tab>("subscription");
-  const [billing, setBilling] = useState<Billing>("monthly");
-  const discount = billing === "quarterly" ? 1 - pricing.quarterlyDiscount : 1;
-
   return (
     <div>
       <div data-reveal className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
@@ -76,27 +62,7 @@ export const PricingPlans = () => {
             { value: "project", label: "Fixed projects" },
           ]}
         />
-        {tab === "subscription" ? (
-          <Segmented
-            label="Billing period"
-            value={billing}
-            onChange={setBilling}
-            options={[
-              { value: "monthly", label: "Monthly" },
-              {
-                value: "quarterly",
-                label: (
-                  <>
-                    Quarterly
-                    <span className="rounded-full bg-orange-500/15 px-2 py-0.5 text-[11px] font-semibold text-orange-600">Save {pricing.quarterlyDiscount * 100}%</span>
-                  </>
-                ),
-              },
-            ]}
-          />
-        ) : (
-          <p className="text-sm text-muted">One-off price, paid in milestones</p>
-        )}
+        <p className="text-sm text-muted">{tab === "subscription" ? "Ongoing design and development, quoted monthly" : "One-off project, paid in milestones"}</p>
       </div>
 
       {tab === "subscription" ? (
@@ -116,21 +82,7 @@ export const PricingPlans = () => {
               ) : null}
               <h3 className="text-xl font-semibold">{plan.name}</h3>
               <p className={cn("mt-2 text-sm", plan.highlighted ? "text-muted-dark" : "text-muted")}>{plan.description}</p>
-              <p className="mt-8 flex items-baseline gap-1.5">
-                {plan.monthly ? (
-                  <>
-                    <span className="text-5xl font-semibold tracking-tight">
-                      <AnimatedPrice value={plan.monthly * discount} />
-                    </span>
-                    <span className={cn("text-sm", plan.highlighted ? "text-muted-dark" : "text-muted")}>/ month</span>
-                  </>
-                ) : (
-                  <span className="text-5xl font-semibold tracking-tight">Let&apos;s talk</span>
-                )}
-              </p>
-              <p className={cn("mt-2 min-h-5 text-xs", plan.highlighted ? "text-white/60" : "text-muted")}>
-                {plan.monthly && billing === "quarterly" ? `Billed ${format(plan.monthly * discount * 3)} every 3 months` : "Pause or cancel anytime"}
-              </p>
+              <QuoteBlock plan={plan.name} dark={plan.highlighted} />
               <p className={cn("mt-6 rounded-xl px-4 py-3 text-sm font-medium", plan.highlighted ? "bg-white/[0.06]" : "bg-paper")}>{plan.team}</p>
               <ul className="mt-6 flex-1 space-y-3">
                 {plan.features.map((f) => (
@@ -140,9 +92,6 @@ export const PricingPlans = () => {
                   </li>
                 ))}
               </ul>
-              <Button href="/contact" variant={plan.highlighted ? "primary" : "outline-light"} className="mt-8 w-full">
-                {plan.monthly ? "Book a free call" : "Contact us"}
-              </Button>
             </li>
           ))}
         </ul>
@@ -156,8 +105,7 @@ export const PricingPlans = () => {
             >
               <h3 className="text-lg font-semibold">{p.name}</h3>
               <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-blue-600">{p.days}</p>
-              <p className="mt-6 text-sm text-muted">From</p>
-              <p className="text-4xl font-semibold tracking-tight">{format(p.from)}</p>
+              <QuoteBlock plan={p.name} need={p.need} compact />
               <ul className="mt-6 flex-1 space-y-2.5">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm">
@@ -166,9 +114,6 @@ export const PricingPlans = () => {
                   </li>
                 ))}
               </ul>
-              <Button href="/contact" variant="outline-light" className="mt-8 w-full">
-                Get a quote
-              </Button>
             </li>
           ))}
         </ul>

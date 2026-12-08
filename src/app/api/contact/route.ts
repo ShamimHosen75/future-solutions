@@ -24,12 +24,13 @@ export async function POST(request: Request) {
     phone: text(body.phone, 40),
     message: text(body.message),
     needs: Array.isArray(body.needs) ? body.needs.filter((n): n is string => typeof n === "string").slice(0, 10) : [],
+    plan: text(body.plan, 60),
   };
 
   if (!isEmail(lead.email) || lead.name.length < 2 || lead.phone.replace(/\D/g, "").length < 7 || lead.message.length < 10) {
     return NextResponse.json({ ok: false, error: "Missing or invalid fields" }, { status: 422 });
   }
 
-  console.info("[contact] new brief", { name: lead.name, needs: lead.needs });
+  console.info("[contact] new brief", { name: lead.name, needs: lead.needs, plan: lead.plan || undefined });
   return NextResponse.json({ ok: true });
 }
