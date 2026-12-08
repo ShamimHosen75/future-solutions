@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getService, serviceShared, services, servicesByGroup } from "@/content/services";
+import { getService, serviceShared, services, servicesByGroup, serviceGroups } from "@/content/services";
 import { caseStudies, caseStudyHref } from "@/content/work";
 import { site } from "@/content/site";
 import { HeroGlow } from "@/components/page/page-hero";
@@ -32,6 +32,7 @@ export default async function ServicePage({ params }: Params) {
 
   const index = services.findIndex((s) => s.slug === service.slug);
   const work = [0, 1, 2].map((o) => caseStudies[(index + o) % caseStudies.length]!);
+  const groupTitle = serviceGroups.find((g) => g.group === service.group)?.title ?? "Services";
   const related = servicesByGroup(service.group).filter((s) => s.slug !== service.slug).slice(0, 3);
   const { problem, process, fit } = serviceShared;
 
@@ -61,7 +62,7 @@ export default async function ServicePage({ params }: Params) {
               <span className="mx-2">/</span>
               <span className="text-white/85">{service.title}</span>
             </nav>
-            <Eyebrow className="mb-5 text-orange-400">{service.group} services</Eyebrow>
+            <Eyebrow className="mb-5 text-orange-400">{groupTitle}</Eyebrow>
             <SplitText as="h1" text={`${service.title} that grows your business`} className="text-[2.5rem] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-6xl" />
             <p data-reveal className="capitalize mt-6 max-w-xl text-base text-pretty text-muted-dark sm:text-lg">
               {service.intro}
@@ -233,7 +234,7 @@ export default async function ServicePage({ params }: Params) {
       {related.length ? (
         <Section tone="light" className="pt-0 sm:pt-0">
           <Container>
-            <SectionHeading eyebrow={`More ${service.group.toLowerCase()} services`} title="Related services" />
+            <SectionHeading eyebrow={`More ${groupTitle.toLowerCase()}`} title="Related services" />
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((s) => (
                 <ServiceCard key={s.slug} service={s} />

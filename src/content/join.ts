@@ -1,8 +1,7 @@
 import type { InfoPageContent } from "./info-page";
-import { culture } from "./company";
 import { site } from "./site";
 
-/** Join us pages: Careers, Internships, Freelance network. ALL roles and copy are PLACEHOLDERS. */
+/** Join us pages: Careers, Freelance network. ALL roles and copy are PLACEHOLDERS. */
 
 const crumb = { label: "Join us", href: "/careers" };
 
@@ -30,53 +29,25 @@ export const careers: InfoPageContent = {
       ],
       empty: "Don't see your role? Send your CV anyway and we will reach out when something opens.",
     },
-    { ...culture.blocks[1], title: "Why you will like it here" },
+    {
+      type: "cards",
+      eyebrow: "Life at Future Solutions IT",
+      title: "Why you will like it here",
+      columns: 3,
+      items: [
+        { icon: "bulb", title: "Learning budget", text: "Courses, books and conference tickets for everyone on the team." },
+        { icon: "clock", title: "Flexible hours", text: "Core hours for collaboration, flexibility for everything else." },
+        { icon: "users", title: "Mentorship", text: "Every new joiner gets a senior mentor from day one." },
+        { icon: "chat", title: "Open feedback", text: "Weekly demos and honest reviews, in both directions." },
+        { icon: "globe", title: "Global projects", text: "Work with clients across Asia, Europe and North America." },
+        { icon: "rocket", title: "Team days", text: "Quarterly team outings, hack days and celebrations." },
+      ],
+    },
   ],
   cta: {
     title: "Ready to apply?",
     text: "Send your CV and portfolio. We reply to every application.",
     cta: { label: "Send your CV", href: `mailto:${site.email}?subject=Career%20application` },
-  },
-};
-
-export const internships: InfoPageContent = {
-  label: "Internships",
-  parent: crumb,
-  eyebrow: "Internships",
-  title: "Start your career on real client projects",
-  intro: "A paid, mentored internship for students and fresh graduates in design and development. Placeholder programme details.",
-  stats: [
-    { value: "3 months", label: "Programme length" },
-    { value: "1:1", label: "Senior mentor" },
-    { value: "Paid", label: "Monthly stipend" },
-  ],
-  blocks: [
-    {
-      type: "steps",
-      eyebrow: "How it works",
-      title: "Your three months with us",
-      items: [
-        { meta: "Month 1", title: "Learn the craft", text: "Our tools, process and standards, with a mentor beside you." },
-        { meta: "Month 2", title: "Ship real work", text: "Join a live client project and own small features end to end." },
-        { meta: "Month 3", title: "Show what you built", text: "Present your work to the team. Top interns get a full-time offer." },
-      ],
-    },
-    {
-      type: "cards",
-      eyebrow: "Tracks",
-      title: "Choose your track",
-      columns: 3,
-      items: [
-        { icon: "layers", title: "UI/UX design", text: "Figma, design systems and user research." },
-        { icon: "spark", title: "Web development", text: "React, Next.js and modern back-end tools." },
-        { icon: "rocket", title: "Mobile development", text: "React Native apps for iOS and Android." },
-      ],
-    },
-  ],
-  cta: {
-    title: "Applications open every quarter",
-    text: "Send your CV, portfolio or GitHub link, and tell us which track you want.",
-    cta: { label: "Apply now", href: `mailto:${site.email}?subject=Internship%20application` },
   },
 };
 

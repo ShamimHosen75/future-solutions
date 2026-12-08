@@ -1,7 +1,6 @@
 import type { InfoPageContent } from "./info-page";
-import { howWeWork } from "./home";
 
-/** Work pages: Expertise, Methodologies, Media. ALL copy is PLACEHOLDER. */
+/** Work pages: Expertise. ALL copy is PLACEHOLDER. */
 
 const workCrumb = { label: "Work", href: "/work" };
 
@@ -12,7 +11,7 @@ export const expertise: InfoPageContent = {
   title: "Deep skills across design, engineering and growth",
   intro: "The industries we know and the technology we use to build fast, secure and scalable products. Placeholder copy.",
   stats: [
-    { value: "14", label: "Core services" },
+    { value: "19", label: "Core services" },
     { value: "10+", label: "Industries" },
     { value: "30+", label: "Technologies" },
   ],
@@ -46,71 +45,4 @@ export const expertise: InfoPageContent = {
       ],
     },
   ],
-};
-
-export const methodologies: InfoPageContent = {
-  label: "Methodologies",
-  parent: workCrumb,
-  eyebrow: "Methodologies",
-  title: "A clear, proven way to build digital products",
-  intro: "How we plan, design, build and launch, so you always know what is happening and what comes next.",
-  blocks: [
-    {
-      type: "steps",
-      eyebrow: "Our process",
-      title: "From idea to launch, step by step",
-      items: howWeWork.steps.map((s) => ({ title: s.title, text: s.text, meta: s.time })),
-    },
-    {
-      type: "cards",
-      eyebrow: "Principles",
-      title: "How we keep projects on track",
-      columns: 3,
-      items: [
-        { icon: "calendar", title: "Agile sprints", text: "Two-week sprints with a demo at the end of each one." },
-        { icon: "layers", title: "Design systems", text: "Reusable components so design and code stay in sync." },
-        { icon: "shield", title: "Quality gates", text: "Code review, automated tests and QA before every release." },
-        { icon: "chat", title: "Shared tools", text: "One board, one chat channel and a live staging link." },
-        { icon: "wallet", title: "Fixed milestones", text: "Clear scope and payments tied to delivered work." },
-        { icon: "rocket", title: "Measure after launch", text: "Analytics and feedback loops that guide the next iteration." },
-      ],
-    },
-  ],
-};
-
-export const media: InfoPageContent = {
-  label: "Media",
-  parent: workCrumb,
-  eyebrow: "Media",
-  title: "News, talks and press about our work",
-  intro: "Announcements, events and press resources. Placeholder entries, replace with real coverage.",
-  blocks: [
-    {
-      type: "cards",
-      eyebrow: "Latest news",
-      title: "In the news",
-      columns: 3,
-      items: [
-        { icon: "spark", meta: "Press release", title: "Future Solutions IT opens a new office in Uttara", text: "Placeholder announcement about growth and new space for the team." },
-        { icon: "video", meta: "Talk", title: "Designing products people trust", text: "Placeholder talk from a local tech meetup." },
-        { icon: "globe", meta: "Feature", title: "Building for clients in 20+ countries", text: "Placeholder interview about working with international clients." },
-      ],
-    },
-    {
-      type: "cards",
-      eyebrow: "Press kit",
-      title: "Resources for journalists",
-      columns: 3,
-      items: [
-        { icon: "layers", title: "Logos & brand", text: "Logo files and brand colours. Ask us for the press kit." },
-        { icon: "users", title: "Leadership bios", text: "Short bios and photos of the leadership team." },
-        { icon: "chat", title: "Media contact", text: "Email us and we will reply within one working day." },
-      ],
-    },
-  ],
-  cta: {
-    title: "Writing about us?",
-    text: "Get in touch for interviews, quotes or the press kit.",
-    cta: { label: "Contact us", href: "/contact" },
-  },
 };
