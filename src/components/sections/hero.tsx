@@ -27,7 +27,7 @@ export const Hero = () => {
           <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_40%,color-mix(in_oklab,var(--color-ink)_65%,transparent))]" />
         </div>
 
-        <Container className="relative max-w-[1240px]">
+        <Container className="relative">
           <h1
             data-split
             aria-label={hero.titleLines.join(" ")}
@@ -51,7 +51,7 @@ export const Hero = () => {
             </div>
 
             <div>
-              <p data-reveal className="max-w-xl text-base leading-relaxed text-pretty text-muted-dark sm:text-lg">
+              <p data-reveal className="capitalize max-w-xl text-base leading-relaxed text-pretty text-muted-dark sm:text-lg">
                 {hero.subtitle}
               </p>
               <div data-reveal className="mt-8 flex flex-wrap items-center gap-6">

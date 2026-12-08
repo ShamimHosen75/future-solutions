@@ -1,28 +1,32 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { contact } from "@/content/home";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 
 type Status = "idle" | "sending" | "sent" | "error";
-type Errors = Partial<Record<"email" | "name" | "details", string>>;
-
-const inputClass =
-  "w-full border-0 border-b border-white/15 bg-transparent px-0 py-2.5 text-[15px] text-white [color-scheme:dark] placeholder:text-white/35 focus:border-orange-500 focus:ring-0 focus:outline-none";
+type FieldName = "name" | "phone" | "email" | "message";
+type Errors = Partial<Record<FieldName, string>>;
 
 const validate = (data: FormData): Errors => {
   const errors: Errors = {};
-  const email = String(data.get("email") ?? "").trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Enter a valid email address.";
-  if (String(data.get("name") ?? "").trim().length < 2) errors.name = "Tell us your name.";
-  if (String(data.get("details") ?? "").trim().length < 10) errors.details = "A sentence or two about your project helps.";
+  const value = (k: FieldName) => String(data.get(k) ?? "").trim();
+  if (value("name").length < 2) errors.name = "Tell us your name.";
+  if (value("phone").replace(/\D/g, "").length < 7) errors.phone = "Enter a phone or WhatsApp number.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value("email"))) errors.email = "Enter a valid email address.";
+  if (value("message").length < 10) errors.message = "A sentence or two about your project helps.";
   return errors;
 };
 
+const cardClass = "relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-line-dark bg-ink-2/80 p-5 text-white backdrop-blur-md sm:p-7";
+
+/** Quick-brief form: name, phone, email, message. Posts to /api/contact. */
 export const BriefForm = () => {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
-  const [types, setTypes] = useState<string[]>([]);
+  const [needs, setNeeds] = useState<string[]>([]);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,12 +40,12 @@ export const BriefForm = () => {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(data), projectTypes: types }),
+        body: JSON.stringify({ ...Object.fromEntries(data), needs }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       form.reset();
-      setTypes([]);
+      setNeeds([]);
     } catch {
       setStatus("error");
     }
@@ -49,102 +53,139 @@ export const BriefForm = () => {
 
   if (status === "sent") {
     return (
-      <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-[var(--radius-card)] border border-white/10 bg-ink-2/70 p-8 text-center backdrop-blur-md text-white motion-safe:animate-[fade-in_0.5s_ease-out]">
+      <div className={cn(cardClass, "min-h-[420px] items-center justify-center text-center motion-safe:animate-[fade-in_0.5s_ease-out]")}>
         <span className="flex size-14 items-center justify-center rounded-full bg-gradient-orange text-2xl text-snow">✓</span>
-        <p className="mt-5 text-2xl font-semibold">Thanks, we have your brief</p>
-        <p className="mt-2 max-w-sm text-sm text-muted-dark">We will reply within 24 hours, usually the same day.</p>
+        <p className="mt-5 text-2xl font-semibold">{contact.form.success.title}</p>
+        <p className="mt-2 max-w-sm text-sm text-muted-dark">{contact.form.success.text}</p>
         <button type="button" onClick={() => setStatus("idle")} className="mt-6 text-sm font-medium text-orange-400 underline-offset-4 hover:underline">
-          Send another brief
+          {contact.form.success.again}
         </button>
       </div>
     );
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="rounded-[var(--radius-card)] border border-white/10 bg-ink-2/70 p-6 text-white backdrop-blur-md sm:p-8">
-      <p className="text-2xl font-semibold tracking-tight">{contact.form.title}</p>
-      <p className="mt-1.5 text-sm text-muted-dark">{contact.form.text}</p>
+    <form noValidate onSubmit={onSubmit} aria-label={contact.form.title} className={cardClass}>
+      <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 size-64 rounded-full bg-blue-500/15 blur-[80px]" />
 
-      <div className="mt-7 grid gap-6">
-        <Field label="Email address" error={errors.email} htmlFor="brief-email">
-          <input id="brief-email" name="email" type="email" autoComplete="email" required className={inputClass} aria-invalid={!!errors.email} aria-describedby={errors.email ? "brief-email-error" : undefined} />
-        </Field>
-        <div className="grid gap-6 sm:grid-cols-2">
-          <Field label="Your name" error={errors.name} htmlFor="brief-name">
-            <input id="brief-name" name="name" autoComplete="name" required className={inputClass} aria-invalid={!!errors.name} aria-describedby={errors.name ? "brief-name-error" : undefined} />
-          </Field>
-          <Field label="Budget range" htmlFor="brief-budget">
-            <select id="brief-budget" name="budget" defaultValue="" className={cn(inputClass, "cursor-pointer [&>option]:bg-ink-2 [&>option]:text-white")}>
-              <option value="" disabled>
-                Select a range
-              </option>
-              {contact.form.budgets.map((b) => (
-                <option key={b}>{b}</option>
-              ))}
-            </select>
-          </Field>
-        </div>
+      <div className="relative flex items-center justify-between gap-3">
+        <p className="text-sm font-semibold">{contact.form.title}</p>
+        <span className="inline-flex items-center gap-2 rounded-full border border-line-dark px-3 py-1 text-[11px] text-muted-dark">
+          <span className="relative flex size-2">
+            <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70 motion-reduce:hidden" />
+            <span className="relative size-2 rounded-full bg-emerald-400" />
+          </span>
+          {contact.form.badge}
+        </span>
+      </div>
 
-        <fieldset>
-          <legend className="text-xs font-medium text-muted-dark">What are you building?</legend>
+      <div className="relative mt-6 flex flex-col gap-4">
+        <Field name="name" label="Your name" autoComplete="name" error={errors.name} />
+        <Field name="phone" label="Phone / WhatsApp" type="tel" autoComplete="tel" inputMode="tel" error={errors.phone} />
+        <Field name="email" label="Email address" type="email" autoComplete="email" error={errors.email} />
+        <fieldset className="pt-1">
+          <legend className="text-xs font-medium text-muted-dark">
+            {contact.form.needsLabel} <span className="text-white/35">(optional)</span>
+          </legend>
           <div className="mt-3 flex flex-wrap gap-2">
-            {contact.form.projectTypes.map((t) => {
-              const checked = types.includes(t);
+            {contact.form.needs.map((need) => {
+              const checked = needs.includes(need);
               return (
                 <label
-                  key={t}
+                  key={need}
                   className={cn(
-                    "cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-400",
-                    checked ? "border-orange-500 bg-orange-500 text-snow" : "border-white/15 text-white/80 hover:border-white/40",
+                    "cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-400",
+                    checked ? "border-transparent bg-gradient-orange text-snow" : "border-line-dark text-white/75 hover:border-white/30",
                   )}
                 >
                   <input
                     type="checkbox"
                     className="sr-only"
                     checked={checked}
-                    onChange={() => setTypes((prev) => (checked ? prev.filter((x) => x !== t) : [...prev, t]))}
+                    onChange={() => setNeeds((prev) => (checked ? prev.filter((n) => n !== need) : [...prev, need]))}
                   />
-                  {t}
+                  {need}
                 </label>
               );
             })}
           </div>
         </fieldset>
-
-        <Field label="Project details" error={errors.details} htmlFor="brief-details">
-          <textarea id="brief-details" name="details" rows={3} required className={cn(inputClass, "resize-y")} aria-invalid={!!errors.details} aria-describedby={errors.details ? "brief-details-error" : undefined} />
-        </Field>
+        <Field name="message" label="Your message" multiline error={errors.message} />
         {/* Honeypot: hidden from people, bots fill it in */}
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       </div>
 
+      <p className="relative mt-4 text-[11px] lg:mt-auto lg:pt-4 leading-relaxed text-muted-dark">
+        {contact.form.consent}{" "}
+        <Link href="/privacy" className="font-medium text-orange-400 underline-offset-2 hover:underline">
+          Privacy Policy
+        </Link>
+        .
+      </p>
+
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-8 h-12 w-full rounded-full bg-gradient-orange font-medium text-snow shadow-[0_8px_30px_-8px_rgb(253_77_0/0.7)] transition-[transform,opacity] active:scale-[0.98] disabled:opacity-60"
+        className="submit-sheen group relative mt-4 flex h-14 w-full items-center justify-between overflow-hidden rounded-2xl bg-gradient-orange pl-6 pr-2 text-base font-semibold text-snow shadow-[0_10px_34px_-10px_rgb(253_77_0/0.75)] transition-[transform,opacity] active:scale-[0.98] disabled:opacity-60"
       >
-        {status === "sending" ? "Sending..." : "Submit"}
+        <span>{status === "sending" ? "Sending..." : contact.form.submit}</span>
+        <span className="flex size-10 items-center justify-center rounded-xl bg-snow/15 transition-transform duration-500 group-hover:rotate-45">
+          <ArrowUpRight className="size-4" />
+        </span>
       </button>
       {status === "error" ? (
         <p role="alert" className="mt-3 text-center text-sm text-red-400">
-          Something went wrong. Please try again or email us directly.
+          {contact.form.error}
         </p>
       ) : null}
-      <p className="mt-4 text-center text-xs text-muted-dark">{contact.form.note}</p>
     </form>
   );
 };
 
-const Field = ({ label, error, htmlFor, children }: { label: string; error?: string; htmlFor: string; children: React.ReactNode }) => (
-  <div>
-    <label htmlFor={htmlFor} className="text-xs font-medium text-muted-dark">
-      {label}
-    </label>
+type FieldProps = {
+  name: FieldName;
+  label: string;
+  type?: string;
+  autoComplete?: string;
+  inputMode?: "tel" | "email" | "text";
+  multiline?: boolean;
+  error?: string;
+};
+
+/** Filled input with a floating label and a brand-gradient focus line. */
+const Field = ({ name, label, type = "text", autoComplete, inputMode, multiline, error }: FieldProps) => {
+  const id = `brief-${name}`;
+  const shared = {
+    id,
+    name,
+    required: true,
+    placeholder: " ",
+    "aria-invalid": !!error,
+    "aria-describedby": error ? `${id}-error` : undefined,
+    className: cn(
+      "peer block w-full rounded-xl border bg-white/[0.04] px-4 pb-3 pt-7 text-[15px] text-white transition-colors placeholder:text-transparent focus:bg-white/[0.06] focus:outline-none",
+      error ? "border-red-400/60" : "border-line-dark focus:border-white/25",
+      multiline && "h-[120px] min-h-[96px] resize-y",
+    ),
+  };
+  return (
+    <div className="relative">
+      {multiline ? <textarea {...shared} rows={3} /> : <input {...shared} type={type} autoComplete={autoComplete} inputMode={inputMode} />}
+      <label
+        htmlFor={id}
+        className="pointer-events-none absolute left-4 top-[1.15rem] origin-left text-[15px] text-muted-dark transition-all duration-200 peer-focus:top-2.5 peer-focus:text-[11px] peer-focus:text-orange-400 peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:text-[11px]"
+      >
+        {label}
+        <span className="text-orange-400">*</span>
+      </label>
+      <span aria-hidden className="pointer-events-none absolute inset-x-4 bottom-0 h-px origin-left scale-x-0 bg-[linear-gradient(90deg,var(--color-orange-400),var(--color-blue-400))] transition-transform duration-500 peer-focus:scale-x-100" />
+      {error ? <FieldError id={`${id}-error`}>{error}</FieldError> : null}
+    </div>
+  );
+};
+
+const FieldError = ({ id, children }: { id: string; children: ReactNode }) => (
+  <p id={id} className="mt-1 pl-1 text-xs text-red-400">
     {children}
-    {error ? (
-      <p id={`${htmlFor}-error`} className="mt-1.5 text-xs text-red-400">
-        {error}
-      </p>
-    ) : null}
-  </div>
+  </p>
 );

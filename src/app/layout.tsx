@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
+import { Inter_Tight } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import { offices, site } from "@/content/site";
 import { Header } from "@/components/layout/header";
@@ -7,6 +7,14 @@ import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { WaveBackground } from "@/components/motion/wave-background";
 import "./globals.css";
+
+/* Inter Tight (SIL Open Font License) is the primary site font. */
+const interTight = Inter_Tight({
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-primary",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -51,13 +59,13 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${interTight.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Applies the saved theme and marks JS as available before paint, so neither colors nor reveal animations flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }} />
       </head>
-      <body>
+      <body id="top">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-ink">
           Skip to content
         </a>

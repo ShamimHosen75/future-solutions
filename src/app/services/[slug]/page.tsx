@@ -64,7 +64,7 @@ export default async function ServicePage({ params }: Params) {
             </nav>
             <Eyebrow className="mb-5 text-orange-400">{service.group} services</Eyebrow>
             <SplitText as="h1" text={`${service.title} that grows your business`} className="text-[2.5rem] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-6xl" />
-            <p data-reveal className="mt-6 max-w-xl text-base text-pretty text-muted-dark sm:text-lg">
+            <p data-reveal className="capitalize mt-6 max-w-xl text-base text-pretty text-muted-dark sm:text-lg">
               {service.intro}
             </p>
             <div data-reveal className="mt-8 flex flex-wrap gap-3">
@@ -193,7 +193,7 @@ export default async function ServicePage({ params }: Params) {
           </div>
           <div data-reveal className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[var(--radius-card)] border border-orange-500/30 bg-orange-500/10 p-6 sm:flex-row sm:items-center">
             <div>
-              <p className="text-lg font-semibold">Need it faster?</p>
+              <p className="capitalize text-lg font-semibold">Need it faster?</p>
               <p className="mt-1 text-sm text-white/70">We can add people to your project to hit an urgent deadline.</p>
             </div>
             <Button href="/contact">Talk to us</Button>

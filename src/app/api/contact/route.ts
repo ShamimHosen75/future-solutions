@@ -4,7 +4,7 @@ const isEmail = (v: unknown): v is string => typeof v === "string" && /^[^\s@]+@
 const text = (v: unknown, max = 5000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 /**
- * Receives the "Send a brief" form.
+ * Receives the contact block's quick-brief form (name, phone, email, message).
  * TODO: deliver the lead (email via Resend, a CRM, or a database) once the provider is chosen.
  */
 export async function POST(request: Request) {
@@ -21,15 +21,15 @@ export async function POST(request: Request) {
   const lead = {
     email: body.email,
     name: text(body.name, 120),
-    budget: text(body.budget, 60),
-    projectTypes: Array.isArray(body.projectTypes) ? body.projectTypes.filter((t): t is string => typeof t === "string").slice(0, 10) : [],
-    details: text(body.details),
+    phone: text(body.phone, 40),
+    message: text(body.message),
+    needs: Array.isArray(body.needs) ? body.needs.filter((n): n is string => typeof n === "string").slice(0, 10) : [],
   };
 
-  if (!isEmail(lead.email) || lead.name.length < 2 || lead.details.length < 10) {
+  if (!isEmail(lead.email) || lead.name.length < 2 || lead.phone.replace(/\D/g, "").length < 7 || lead.message.length < 10) {
     return NextResponse.json({ ok: false, error: "Missing or invalid fields" }, { status: 422 });
   }
 
-  console.info("[contact] new brief", { name: lead.name, budget: lead.budget, projectTypes: lead.projectTypes });
+  console.info("[contact] new brief", { name: lead.name, needs: lead.needs });
   return NextResponse.json({ ok: true });
 }

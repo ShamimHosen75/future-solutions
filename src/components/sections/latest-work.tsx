@@ -211,7 +211,7 @@ export const LatestWork = () => {
           <span data-reveal className="block">{latestWork.titleLines[0]}</span>
           <span data-reveal className="block text-gradient-brand">{latestWork.titleLines[1]}</span>
         </h2>
-        <p data-reveal className="mx-auto mt-6 max-w-xl text-base text-pretty text-muted sm:text-lg">
+        <p data-reveal className="capitalize mx-auto mt-6 max-w-xl text-base text-pretty text-muted sm:text-lg">
           {latestWork.intro}
         </p>
       </Container>
