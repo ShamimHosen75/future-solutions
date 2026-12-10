@@ -15,6 +15,7 @@ import { Partners } from "@/components/sections/partners";
 import { WhyUs } from "@/components/sections/why-us";
 import { Faq } from "@/components/sections/faq";
 import Link from "next/link";
+import { ProductServicePage } from "@/components/page/product-service-page";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -23,12 +24,15 @@ export const generateStaticParams = () => services.map((s) => ({ slug: s.slug })
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const service = getService((await params).slug);
   if (!service) return {};
-  return { title: `${service.title} services`, description: service.summary };
+  const product = service.group === "Websites" || service.group === "Software";
+  return { title: product ? service.title : `${service.title} services`, description: service.summary };
 }
 
 export default async function ServicePage({ params }: Params) {
   const service = getService((await params).slug);
   if (!service) notFound();
+  // Websites + Software items have their own product-style page.
+  if (service.group === "Websites" || service.group === "Software") return <ProductServicePage service={service} />;
 
   const index = services.findIndex((s) => s.slug === service.slug);
   const work = [0, 1, 2].map((o) => caseStudies[(index + o) % caseStudies.length]!);

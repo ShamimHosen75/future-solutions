@@ -1,5 +1,6 @@
 import type { IconName } from "@/components/ui/icon-map";
 import type { MockDevice, MockTheme } from "@/components/ui/mock-visual";
+import { productServices } from "./services-products";
 
 /**
  * Service pages. ALL copy below is PLACEHOLDER written for layout.
@@ -7,7 +8,7 @@ import type { MockDevice, MockTheme } from "@/components/ui/mock-visual";
  * To add a service: add an entry here. To remove one: delete it.
  */
 
-export type ServiceGroup = "Design" | "Build" | "Grow" | "Market";
+export type ServiceGroup = "Websites" | "Software" | "Design" | "Build" | "Grow" | "Market";
 
 export type Service = {
   slug: string;
@@ -23,9 +24,23 @@ export type Service = {
   highlights: string[];
   tags: string[];
   offers: { title: string; text: string }[];
+  /** Websites + Software pages only (see services-products.ts). */
+  headline?: string;
+  /** Shorter label for the header menu. */
+  menuLabel?: string;
+  /** Who the product is for, shown as chips. */
+  audience?: string[];
+  /** Numbers shown on the hero mock screen (sample data, not claims). */
+  kpis?: { label: string; value: string }[];
+  /** Sidebar items (software) or page sections (websites) drawn on the hero mock. */
+  screens?: string[];
+  /** Chip pre-selected on the contact brief form by "Request a Quote". */
+  need?: string;
 };
 
 export const serviceGroups: { group: ServiceGroup; title: string; text: string }[] = [
+  { group: "Websites", title: "Websites", text: "Landing pages, multi-page sites, WordPress, online stores and ready templates, built fast and built to convert." },
+  { group: "Software", title: "Software", text: "Ready-to-launch and custom business software: ERP, HR, accounts, POS and industry systems for hotels, hospitals, schools and more." },
   { group: "Design", title: "Design services", text: "Research, interfaces and brands that make products easy to use and easy to trust." },
   { group: "Build", title: "Development services", text: "Websites, apps and software engineered for speed, security and growth." },
   { group: "Grow", title: "Growth services", text: "Automation, search and support that keep a launched product improving." },
@@ -33,6 +48,7 @@ export const serviceGroups: { group: ServiceGroup; title: string; text: string }
 ];
 
 export const services: Service[] = [
+  ...productServices,
   {
     slug: "website-ui-ux",
     title: "Website UI/UX",
@@ -157,27 +173,6 @@ export const services: Service[] = [
       { title: "Performance", text: "Optimised images, caching and code for fast load times." },
       { title: "Testing and QA", text: "Cross-browser and device testing before every release." },
       { title: "Deployment", text: "CI/CD, hosting and monitoring set up and documented." },
-    ],
-  },
-  {
-    slug: "e-commerce",
-    title: "E-commerce",
-    group: "Build",
-    icon: "wallet",
-    theme: "cyan",
-    device: "browser",
-    summary: "Online stores with smooth checkout, payments and inventory built in.",
-    intro:
-      "We build online stores that load fast, look great and make buying easy, with local and international payments, inventory and order management connected.",
-    highlights: ["Custom or Shopify storefronts", "Local and global payment gateways", "Inventory and order management", "Conversion-focused checkout"],
-    tags: ["Storefronts", "Payments", "Inventory"],
-    offers: [
-      { title: "Storefront design", text: "Product pages and collections that sell." },
-      { title: "Checkout", text: "Fewer steps, guest checkout and clear delivery costs." },
-      { title: "Payments", text: "Cards, mobile wallets and cash on delivery integrated." },
-      { title: "Inventory", text: "Stock, variants and suppliers managed in one place." },
-      { title: "Marketing tools", text: "Discounts, abandoned cart emails and product feeds." },
-      { title: "Analytics", text: "Track sales, funnels and customer behaviour." },
     ],
   },
   {
