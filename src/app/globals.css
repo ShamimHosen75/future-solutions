@@ -948,3 +948,162 @@ html:not(.js) .process-step .process-dot {
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* ── Light theme refresh ────────────────────────────────────────────────────
+ * Light theme only (dark is untouched). A "trust navy + brand orange" palette:
+ *   ink    #0A1B35 deep navy for text, dark buttons and the footer
+ *   muted  #475672 body copy (7:1 on white)
+ *   paper  #F5F8FC airy blue-white page, white cards with a navy-tinted lift
+ *   blue   #0A5FC2 links, eyebrows-on-blue, accents
+ *   orange #FF7A1A → #EE4A00 calls to action (deeper, so white text reads)
+ * Sections alternate white / blue-tint / warm-tint bands so the page has rhythm,
+ * and the footer anchors the page in navy.
+ */
+[data-theme="light"] {
+  --page-bg: #f5f8fc;
+  --page-fg: #0a1b35;
+  --veil: rgb(245 248 252 / 0.82);
+  --silver-from: #0a1b35;
+  --silver-to: #24406e;
+  --shadow-ink: rgb(10 27 53 / 0.16);
+  --ai-eyebrow: #0a5fc2;
+  --tile-cyan: #e1efff;
+  --tile-sand: #fff0e2;
+  --hub-tile-bg: linear-gradient(160deg, #ffffff, #eaf2fd);
+  --hub-card-bg: linear-gradient(160deg, rgb(255 255 255 / 0.98), rgb(243 247 253 / 0.98));
+  --pastel: linear-gradient(135deg, #dcecff, #ffe9d6);
+  --team-cyan: linear-gradient(160deg, #dcecff, #9cc7f5);
+  --team-sand: linear-gradient(160deg, #ffeadb, #f3c9a3);
+  --office-tint: linear-gradient(135deg, rgb(10 95 194 / 0.1), transparent 60%);
+  --lt-card-shadow: 0 1px 2px rgb(10 27 53 / 0.04), 0 14px 34px -18px rgb(10 27 53 / 0.22);
+  --lt-card-shadow-hover: 0 2px 4px rgb(10 27 53 / 0.05), 0 26px 50px -22px rgb(10 27 53 / 0.3);
+}
+
+/* Shared light tokens for both kinds of section */
+[data-theme="light"] [data-tone="light"],
+[data-theme="light"] [data-tone="dark"] {
+  --color-paper: #f5f8fc;
+  --color-line: #dce4ef;
+  --color-text: #0a1b35;
+  --color-muted: #475672;
+  --color-muted-dark: #475672;
+  --veil: rgb(245 248 252 / 0.82);
+  --silver-from: #0a1b35;
+  --silver-to: #24406e;
+  /* Accents deep enough for text on white */
+  --color-orange-300: #ff8a1f;
+  --color-orange-500: #f05f00;
+  --color-blue-300: #0a7fd6;
+  --color-blue-400: #0a8fe0;
+  --color-blue-500: #0a75d0;
+  --color-blue-600: #0a5fc2;
+}
+/* Light-designed sections: "ink" (dark buttons, dark bands, headings) becomes navy, not black */
+[data-theme="light"] [data-tone="light"] {
+  --color-ink: #0a1b35;
+  --color-ink-2: #12284b;
+  --color-ink-3: #1b3663;
+}
+/* Dark-designed sections: surfaces go white / blue-white, their "white" text becomes navy */
+[data-theme="light"] [data-tone="dark"] {
+  --color-ink: #f5f8fc;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #e8eff8;
+  --color-white: #0a1b35;
+  --color-line-dark: rgb(10 27 53 / 0.1);
+  /* White bands, alternating with the blue-white paper of light-designed sections */
+  --veil: rgb(255 255 255 / 0.86);
+}
+/* Artwork (pricing highlight card, ribbon band) keeps its dark look, in navy rather than black */
+[data-theme="light"] [data-tone="keep"] {
+  --color-ink: #0a1b35;
+  --color-ink-2: #12284b;
+  --color-ink-3: #1b3663;
+}
+
+/* Headline gradient: warm brand orange only (orange into blue turns muddy on white) */
+[data-theme="light"] .text-gradient-brand {
+  background-image: linear-gradient(100deg, #ff8a1f, #f25a00 55%, #e23d00 100%);
+}
+/* Primary CTA: richer orange with a warmer lift */
+[data-theme="light"] .bg-gradient-orange {
+  background-image: linear-gradient(135deg, #ff7a1a, #ee4a00);
+}
+[data-theme="light"] .bg-gradient-blue {
+  background-image: linear-gradient(135deg, #1f9bf0, #0a5fc2 60%, #083f8c);
+}
+[data-theme="light"] ::selection {
+  background: #0a5fc2;
+  color: #fff;
+}
+[data-theme="light"] :focus-visible {
+  outline-color: #0a5fc2;
+}
+
+/* Cards: white with a hairline and a soft navy-tinted lift */
+[data-theme="light"] [data-tone] .bg-white.border-line,
+[data-theme="light"] [data-tone] [data-tone="dark"].bg-ink {
+  background-color: #ffffff;
+  border-color: #dce4ef;
+  box-shadow: var(--lt-card-shadow);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+[data-theme="light"] [data-tone] a.bg-white.border-line:hover,
+[data-theme="light"] [data-tone] .group.bg-white.border-line:hover {
+  border-color: rgb(10 95 194 / 0.35);
+  box-shadow: var(--lt-card-shadow-hover);
+}
+
+/* Section rhythm: blue-tint and warm-tint bands between the white ones */
+[data-theme="light"] #services-hub,
+[data-theme="light"] #services,
+[data-theme="light"] #how-we-work {
+  background-color: #eef4fc;
+  background-image: radial-gradient(70% 50% at 50% 0%, rgb(255 255 255 / 0.9), transparent 70%);
+}
+[data-theme="light"] #latest-work,
+[data-theme="light"] #faq {
+  background-color: #ffffff;
+}
+
+/* Hero: an airy brand mesh instead of flat grey */
+[data-theme="light"] .hero-card {
+  background:
+    radial-gradient(55% 70% at 100% 0%, rgb(255 138 31 / 0.2), transparent 65%),
+    radial-gradient(50% 65% at 0% 100%, rgb(10 95 194 / 0.16), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.92), rgb(240 246 253 / 0.88));
+  border-color: #dce4ef;
+  box-shadow: 0 40px 90px -50px rgb(10 27 53 / 0.35);
+}
+
+/* Big call to action: a warm band that pulls the eye before the contact form */
+[data-theme="light"] section[aria-labelledby="big-cta-title"] {
+  background-color: #fff6ee;
+  background-image: radial-gradient(60% 70% at 50% 0%, rgb(255 138 31 / 0.16), transparent 70%), linear-gradient(180deg, #fff9f3, #fff1e4);
+}
+/* Contact: a cool band, so the form reads as its own trusted space */
+[data-theme="light"] #contact {
+  background-color: #eef4fc;
+}
+
+/* Footer: deep navy in the light theme, anchoring the page */
+[data-theme="light"] footer[data-tone="dark"] {
+  --color-ink: #0a1b35;
+  --color-ink-2: #12284b;
+  --color-ink-3: #1b3663;
+  --color-white: #ffffff;
+  --color-text: #ffffff;
+  --color-muted-dark: #a9b8d0;
+  --color-line-dark: rgb(255 255 255 / 0.12);
+  --color-orange-300: #ffb547;
+  --color-orange-500: #fe6b01;
+  --color-blue-300: #5be3ff;
+  --color-blue-400: #00d4ff;
+  --color-blue-500: #0096e6;
+  --color-blue-600: #006bc8;
+  background-color: #0a1b35;
+  color: #fff;
+}
+[data-theme="light"] footer[data-tone="dark"] .text-gradient-brand {
+  background-image: linear-gradient(100deg, #ffb547, #fd4d00 45%, #00d4ff 100%);
+}

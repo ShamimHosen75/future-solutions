@@ -20,7 +20,7 @@ export const Hero = () => {
   const [first = "", middle = "", last = ""] = hero.titleLines;
   return (
     <section data-tone="dark" className="relative px-2 pt-22 pb-2 text-white sm:px-4 sm:pt-24 sm:pb-4">
-      <div className="relative flex min-h-[calc(100svh-6.5rem)] flex-col justify-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink/35 py-16 sm:rounded-[2.25rem] sm:py-20">
+      <div className="hero-card relative flex min-h-[calc(100svh-6.5rem)] flex-col justify-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink/35 py-16 sm:rounded-[2.25rem] sm:py-20">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div data-parallax="0.3" className="absolute -right-40 -top-40 h-[520px] w-[720px] rounded-full bg-orange-600/15 blur-[120px]" />
           <div data-parallax="-0.2" className="absolute -bottom-40 -left-20 h-[420px] w-[620px] rounded-full bg-blue-600/20 blur-[120px]" />

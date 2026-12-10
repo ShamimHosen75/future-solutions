@@ -94,7 +94,7 @@ export const Header = () => {
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none fixed inset-0 -z-10 h-dvh bg-[#04070d]/40 backdrop-blur-[2px] [[data-theme=light]_&]:bg-[#0b1220]/12 transition-opacity duration-500 max-lg:hidden",
+          "pointer-events-none fixed inset-0 -z-10 h-dvh bg-[#04070d]/40 backdrop-blur-[2px] [[data-theme=light]_&]:bg-[#0a1b35]/15 transition-opacity duration-500 max-lg:hidden",
           moreOpen ? "opacity-100" : "opacity-0",
         )}
       />
