@@ -230,7 +230,7 @@ const software: Service[] = [
   {
     slug: "hrm-software",
     title: "HR management software",
-    menuLabel: "HR management (HRM)",
+    menuLabel: "HRM software",
     group: "Software",
     icon: "users",
     theme: "orange",
@@ -261,7 +261,7 @@ const software: Service[] = [
   {
     slug: "crm-software",
     title: "CRM software",
-    menuLabel: "CRM",
+    menuLabel: "CRM software",
     group: "Software",
     icon: "chat",
     theme: "cyan",
