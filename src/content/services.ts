@@ -302,6 +302,27 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "graphics-design",
+    title: "Graphics design",
+    group: "Design",
+    icon: "pen",
+    theme: "orange",
+    device: "browser",
+    summary: "Social posts, ads, brochures, packaging and print designs that look sharp and stay on-brand.",
+    intro:
+      "From a single Facebook banner to a full campaign kit, our designers create eye-catching graphics in your brand style, delivered in every size and format you need, for screen and print.",
+    highlights: ["Social media and ad creatives", "Print-ready brochures and flyers", "Packaging and labels", "Fast turnaround with revisions"],
+    tags: ["Social posts", "Print", "Packaging"],
+    offers: [
+      { title: "Social media graphics", text: "Posts, carousels, covers and story designs sized for every platform." },
+      { title: "Ad creatives", text: "Banners and visuals for Meta, Google and YouTube campaigns." },
+      { title: "Print design", text: "Brochures, flyers, posters, banners and business cards, ready for the press." },
+      { title: "Packaging and labels", text: "Boxes, labels and stickers that stand out on the shelf." },
+      { title: "Presentations", text: "Company profiles and pitch decks that look polished and professional." },
+      { title: "Brand templates", text: "Editable templates so your team can create on-brand graphics fast." },
+    ],
+  },
+  {
     slug: "seo",
     title: "SEO",
     group: "Grow",
