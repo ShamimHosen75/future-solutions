@@ -39,7 +39,7 @@ const WindowBar = ({ label }: { label: string }) => (
 
 const AppWindow = ({ service, screens, kpis }: { service: Service; screens: string[]; kpis: { label: string; value: string }[] }) => (
   <div className="relative w-[88%] translate-y-[4%] overflow-hidden rounded-xl bg-[#0f1729] text-white shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)] ring-1 ring-white/10">
-    <WindowBar label={`app.futuresolutions.online/${service.slug}`} />
+    <WindowBar label={`app.futuresolution.online/${service.slug}`} />
     <div className="grid grid-cols-[30%_1fr]">
       <div className="space-y-1 border-r border-white/10 bg-[#0b1220] p-2.5">
         <div className="mb-3 flex items-center gap-1.5">

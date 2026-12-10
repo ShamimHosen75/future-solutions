@@ -29,7 +29,7 @@ export const showreel = {
 export const launchStage = {
   /** Corner labels at the bottom of the stage. */
   cornerLeft: "Web · Apps · AI",
-  cornerRight: "futuresolutions.online",
+  cornerRight: "futuresolution.online",
   /** Label on the robot's chest button. */
   button: "Push me",
   /**
