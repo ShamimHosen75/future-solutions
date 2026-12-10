@@ -1,5 +1,5 @@
 import { caseStudyHref, caseStudies } from "./work";
-import { getService, serviceHref } from "./services";
+import { getService, serviceHref, servicesByGroup } from "./services";
 
 /**
  * Site-wide settings. Email, phone, WhatsApp and the office address are the real company details;
@@ -33,7 +33,7 @@ export type NavLink = { label: string; href: string };
 
 const service = (slug: string): NavLink => {
   const s = getService(slug);
-  return { label: s?.title ?? slug, href: serviceHref(slug) };
+  return { label: s?.menuLabel ?? s?.title ?? slug, href: serviceHref(slug) };
 };
 
 export type NavGroup = { title: string; links: NavLink[] };
@@ -46,7 +46,7 @@ export const navigation = {
     { label: "Expertise", href: "/expertise" },
   ] satisfies NavLink[],
   servicesHref: "/services",
-  /** The "More" mega menu: six groups in a 3 x 2 grid. Every link has its own page. */
+  /** The "More" mega menu: five groups plus a promo card in a 3 x 2 grid. Contact lives on the "Let's talk" button. */
   more: [
     {
       title: "Services",
@@ -58,13 +58,6 @@ export const navigation = {
         { label: "About us", href: "/about" },
         { label: "History", href: "/history" },
         { label: "Team", href: "/team" },
-      ],
-    },
-    {
-      title: "Work",
-      links: [
-        { label: "Case studies", href: "/work" },
-        { label: "Expertise", href: "/expertise" },
       ],
     },
     {
@@ -88,10 +81,27 @@ export const navigation = {
         { label: "Blog", href: "/blog" },
         { label: "Pricing", href: "/pricing" },
         { label: "FAQ", href: "/faq" },
-        { label: "Contact", href: "/contact" },
       ],
     },
   ] satisfies NavGroup[],
+  /**
+   * The "Services" mega menu: Websites, Software (wide, several columns) and other services.
+   * Websites + Software items come from services-products.ts, so a new entry there shows up here.
+   */
+  services: [
+    { title: "Websites", href: "/services#websites", links: servicesByGroup("Websites").map((s) => service(s.slug)) },
+    {
+      title: "Software",
+      href: "/services#software",
+      wide: true,
+      links: [...servicesByGroup("Software").map((s) => service(s.slug)), { ...service("mobile-apps"), label: "Mobile apps" }],
+    },
+    {
+      title: "Other services",
+      href: "/services",
+      links: ["ai-automation", "graphics-design", "ai-video-editing", "seo", "digital-marketing"].map(service),
+    },
+  ] satisfies (NavGroup & { href: string; wide?: boolean })[],
   footer: [
     {
       title: "Services",

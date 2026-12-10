@@ -220,3 +220,143 @@ export const Moon = (p: IconProps) => (
     <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
   </svg>
 );
+
+/* ── Product icons (Websites + Software service pages) ───────────────────── */
+export const Building = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19" />
+    <path d="M8 7h4M8 11h4M8 15h4" />
+  </svg>
+);
+export const Hospital = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+    <path d="M12 8v8M8 12h8" />
+  </svg>
+);
+export const Cart = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6" />
+    <circle cx="9.5" cy="19.5" r="1.3" />
+    <circle cx="17" cy="19.5" r="1.3" />
+  </svg>
+);
+export const Book = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" />
+    <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M9 7h7" />
+  </svg>
+);
+export const GradCap = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+    <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" />
+  </svg>
+);
+export const Factory = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M3 21V10l5 3V10l5 3V10l5 3V4h3v17H3Z" />
+    <path d="M7 17h2M12 17h2M17 17h1" />
+  </svg>
+);
+export const Pill = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)" />
+    <path d="m8.5 8.5 7 7" />
+  </svg>
+);
+export const Receipt = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21V3Z" />
+    <path d="M9 8h6M9 12h6M9 16h3" />
+  </svg>
+);
+export const Calculator = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="4.5" y="2.5" width="15" height="19" rx="2.5" />
+    <path d="M8 6.5h8M8 11h.01M12 11h.01M16 11h.01M8 14.5h.01M12 14.5h.01M16 14.5v3.5M8 18h4" />
+  </svg>
+);
+export const Home = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="m3 11 9-7.5 9 7.5" />
+    <path d="M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" />
+  </svg>
+);
+export const Shirt = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M8.5 3 4 5.5 2.5 10l3.5 1.5V21h12v-9.5l3.5-1.5L20 5.5 15.5 3a3.5 3.5 0 0 1-7 0Z" />
+  </svg>
+);
+export const Utensils = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M6 3v8a2 2 0 0 0 2 2v8M10 3v8a2 2 0 0 1-2 2M8 3v6" />
+    <path d="M17 21V3c-2 1-3.5 3.5-3.5 7v3H17" />
+  </svg>
+);
+export const Tv = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="2.5" y="6" width="19" height="13" rx="2.5" />
+    <path d="m8 2.5 4 3.5 4-3.5M8 22h8" />
+  </svg>
+);
+export const Briefcase = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="2.5" y="7" width="19" height="13" rx="2.5" />
+    <path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M2.5 12.5h19M11 12.5v2h2v-2" />
+  </svg>
+);
+export const Template = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="2.5" />
+    <path d="M3 9h18M9 9v12" />
+  </svg>
+);
+export const Pages = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="7" y="7" width="13" height="14" rx="2" />
+    <path d="M4 16V5a2 2 0 0 1 2-2h10M10 12h7M10 16h5" />
+  </svg>
+);
+export const Target = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="1.2" />
+  </svg>
+);
+export const Pen = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z" />
+    <path d="m14.5 5.5 3 3" />
+  </svg>
+);
+export const Chart = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M3 3v18h18" />
+    <path d="m7 15 4-4 3 3 6-6" />
+  </svg>
+);
+export const PriceTag = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z" />
+    <circle cx="7.5" cy="7.5" r="1.3" />
+  </svg>
+);
+export const Card = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="2.5" y="5" width="19" height="14" rx="3" />
+    <path d="M2.5 10h19M6.5 15h3" />
+  </svg>
+);
+export const Crown = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="m3 7 4.5 4L12 5l4.5 6L21 7l-2 11H5L3 7Z" />
+  </svg>
+);
+export const Help = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M12 21a9 9 0 1 0-8-4.9L3 21l4.9-1A9 9 0 0 0 12 21Z" />
+    <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.4M12 16.8h.01" />
+  </svg>
+);

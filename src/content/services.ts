@@ -1,5 +1,6 @@
 import type { IconName } from "@/components/ui/icon-map";
 import type { MockDevice, MockTheme } from "@/components/ui/mock-visual";
+import { productServices } from "./services-products";
 
 /**
  * Service pages. ALL copy below is PLACEHOLDER written for layout.
@@ -7,7 +8,7 @@ import type { MockDevice, MockTheme } from "@/components/ui/mock-visual";
  * To add a service: add an entry here. To remove one: delete it.
  */
 
-export type ServiceGroup = "Design" | "Build" | "Grow" | "Market";
+export type ServiceGroup = "Websites" | "Software" | "Design" | "Build" | "Grow" | "Market";
 
 export type Service = {
   slug: string;
@@ -23,9 +24,23 @@ export type Service = {
   highlights: string[];
   tags: string[];
   offers: { title: string; text: string }[];
+  /** Websites + Software pages only (see services-products.ts). */
+  headline?: string;
+  /** Shorter label for the header menu. */
+  menuLabel?: string;
+  /** Who the product is for, shown as chips. */
+  audience?: string[];
+  /** Numbers shown on the hero mock screen (sample data, not claims). */
+  kpis?: { label: string; value: string }[];
+  /** Sidebar items (software) or page sections (websites) drawn on the hero mock. */
+  screens?: string[];
+  /** Chip pre-selected on the contact brief form by "Request a Quote". */
+  need?: string;
 };
 
 export const serviceGroups: { group: ServiceGroup; title: string; text: string }[] = [
+  { group: "Websites", title: "Websites", text: "Landing pages, multi-page sites, WordPress, online stores and ready templates, built fast and built to convert." },
+  { group: "Software", title: "Software", text: "Ready-to-launch and custom business software: ERP, HR, accounts, POS and industry systems for hotels, hospitals, schools and more." },
   { group: "Design", title: "Design services", text: "Research, interfaces and brands that make products easy to use and easy to trust." },
   { group: "Build", title: "Development services", text: "Websites, apps and software engineered for speed, security and growth." },
   { group: "Grow", title: "Growth services", text: "Automation, search and support that keep a launched product improving." },
@@ -33,6 +48,7 @@ export const serviceGroups: { group: ServiceGroup; title: string; text: string }
 ];
 
 export const services: Service[] = [
+  ...productServices,
   {
     slug: "website-ui-ux",
     title: "Website UI/UX",
@@ -160,27 +176,6 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "e-commerce",
-    title: "E-commerce",
-    group: "Build",
-    icon: "wallet",
-    theme: "cyan",
-    device: "browser",
-    summary: "Online stores with smooth checkout, payments and inventory built in.",
-    intro:
-      "We build online stores that load fast, look great and make buying easy, with local and international payments, inventory and order management connected.",
-    highlights: ["Custom or Shopify storefronts", "Local and global payment gateways", "Inventory and order management", "Conversion-focused checkout"],
-    tags: ["Storefronts", "Payments", "Inventory"],
-    offers: [
-      { title: "Storefront design", text: "Product pages and collections that sell." },
-      { title: "Checkout", text: "Fewer steps, guest checkout and clear delivery costs." },
-      { title: "Payments", text: "Cards, mobile wallets and cash on delivery integrated." },
-      { title: "Inventory", text: "Stock, variants and suppliers managed in one place." },
-      { title: "Marketing tools", text: "Discounts, abandoned cart emails and product feeds." },
-      { title: "Analytics", text: "Track sales, funnels and customer behaviour." },
-    ],
-  },
-  {
     slug: "mobile-apps",
     title: "Mobile apps",
     group: "Build",
@@ -283,6 +278,48 @@ export const services: Service[] = [
       { title: "Document processing", text: "Extract data from invoices, forms and emails automatically." },
       { title: "AI features", text: "Search, recommendations and summaries inside your product." },
       { title: "Monitoring", text: "Track accuracy, cost and time saved after launch." },
+    ],
+  },
+  {
+    slug: "graphics-design",
+    title: "Graphics design",
+    group: "Design",
+    icon: "pen",
+    theme: "orange",
+    device: "browser",
+    summary: "Social posts, ads, brochures, packaging and print designs that look sharp and stay on-brand.",
+    intro:
+      "From a single Facebook banner to a full campaign kit, our designers create eye-catching graphics in your brand style, delivered in every size and format you need, for screen and print.",
+    highlights: ["Social media and ad creatives", "Print-ready brochures and flyers", "Packaging and labels", "Fast turnaround with revisions"],
+    tags: ["Social posts", "Print", "Packaging"],
+    offers: [
+      { title: "Social media graphics", text: "Posts, carousels, covers and story designs sized for every platform." },
+      { title: "Ad creatives", text: "Banners and visuals for Meta, Google and YouTube campaigns." },
+      { title: "Print design", text: "Brochures, flyers, posters, banners and business cards, ready for the press." },
+      { title: "Packaging and labels", text: "Boxes, labels and stickers that stand out on the shelf." },
+      { title: "Presentations", text: "Company profiles and pitch decks that look polished and professional." },
+      { title: "Brand templates", text: "Editable templates so your team can create on-brand graphics fast." },
+    ],
+  },
+  {
+    slug: "ai-video-editing",
+    title: "AI video editing",
+    group: "Market",
+    icon: "video",
+    theme: "night",
+    device: "phones",
+    summary: "Reels, ads, explainers and YouTube videos edited fast with AI tools and a human editor's eye.",
+    intro:
+      "We combine AI tools for cutting, captions, voice-over and visuals with experienced editors, so you get scroll-stopping videos in days, in every format your channels need.",
+    highlights: ["Reels, Shorts and TikTok edits", "Auto captions in Bangla and English", "AI voice-over and dubbing", "Every aspect ratio delivered"],
+    tags: ["Reels", "YouTube", "Ads"],
+    offers: [
+      { title: "Short-form videos", text: "Reels, Shorts and TikToks cut for hooks, pace and retention." },
+      { title: "Video ads", text: "Product and promo ads edited and versioned for testing." },
+      { title: "Captions and subtitles", text: "Accurate, styled captions in Bangla, English and more." },
+      { title: "AI voice-over", text: "Natural voice-overs and dubbing without booking a studio." },
+      { title: "Long-form to clips", text: "Podcasts, webinars and YouTube videos turned into many short clips." },
+      { title: "Motion and effects", text: "Titles, motion graphics, B-roll and colour grading that lift every frame." },
     ],
   },
   {

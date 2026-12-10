@@ -12,13 +12,15 @@ import { ArrowUpRight, ChevronDown, Close, Mail, Menu, Phone } from "@/component
 
 /**
  * Site header: logo, a compact pill nav (Services, Work, Expertise, More) and actions.
+ * "Services" opens a mega menu with Websites, Software and other services (navigation.services in site.ts).
  * "More" opens a glassy mega menu with six groups in a 3 x 2 grid (navigation.more in site.ts).
  * Below lg the pill is replaced by a full-screen menu with the same groups as accordions.
  */
 export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [menu, setMenu] = useState<MenuId | null>(null);
+  const moreOpen = menu !== null;
   const [mobileOpen, setMobileOpen] = useState(false);
   const lastY = useRef(0);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -30,7 +32,7 @@ export const Header = () => {
   // Close menus after navigating to another page.
   useEffect(() => {
     setMobileOpen(false);
-    setMoreOpen(false);
+    setMenu(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -47,8 +49,8 @@ export const Header = () => {
 
   useEffect(() => {
     document.documentElement.style.overflow = mobileOpen ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && (setMobileOpen(false), setMoreOpen(false));
-    const onHash = () => (setMobileOpen(false), setMoreOpen(false));
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && (setMobileOpen(false), setMenu(null));
+    const onHash = () => (setMobileOpen(false), setMenu(null));
     window.addEventListener("keydown", onKey);
     window.addEventListener("hashchange", onHash);
     return () => {
@@ -61,24 +63,25 @@ export const Header = () => {
   useEffect(() => {
     if (!moreOpen) return;
     const onDown = (e: PointerEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMenu(null);
     };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
   }, [moreOpen]);
 
   const hoverOpenedAt = useRef(0);
-  const openMore = () => {
+  const openMenu = (id: MenuId) => {
     clearTimeout(closeTimer.current);
-    if (!moreOpen) hoverOpenedAt.current = Date.now();
-    setMoreOpen(true);
+    if (menu !== id) hoverOpenedAt.current = Date.now();
+    setMenu(id);
   };
   // A click right after hover-open should not immediately close the menu again.
-  const toggleMore = () => setMoreOpen((v) => (v && Date.now() - hoverOpenedAt.current < 500 ? true : !v));
+  const toggleMenu = (id: MenuId) => setMenu((v) => (v === id ? (Date.now() - hoverOpenedAt.current < 500 ? id : null) : id));
   const closeMoreSoon = () => {
     clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setMoreOpen(false), 220);
+    closeTimer.current = setTimeout(() => setMenu(null), 220);
   };
+  const servicesActive = isActive("/services");
   const onHover = (e: React.PointerEvent, fn: () => void) => e.pointerType === "mouse" && fn();
 
   return (
@@ -113,29 +116,20 @@ export const Header = () => {
             aria-label="Main"
             className="flex items-center gap-0.5 rounded-full border border-white/10 bg-ink-2/85 p-1.5 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-xl"
           >
-            {navigation.primary.map((item) => (
-              <PillLink key={item.href} href={item.href} active={isActive(item.href)}>
-                {item.label}
-              </PillLink>
-            ))}
-            <button
-              type="button"
-              aria-expanded={moreOpen}
-              aria-controls="more-menu"
-              aria-haspopup="true"
-              onClick={toggleMore}
-              onPointerEnter={(e) => onHover(e, openMore)}
-              className={cn(
-                "flex items-center gap-1.5 rounded-full px-5 py-2.5 text-base font-medium transition-colors hover:text-white",
-                moreOpen || moreActive ? "bg-white/10 text-white" : "text-white/80",
-              )}
-            >
-              More
-              <ChevronDown className={cn("size-4 transition-transform duration-300", moreOpen && "rotate-180")} />
-            </button>
+            {navigation.primary.map((item) =>
+              item.href === navigation.servicesHref ? (
+                <MenuButton key={item.href} id="services" label={item.label} open={menu === "services"} active={servicesActive} onToggle={toggleMenu} onHover={(e) => onHover(e, () => openMenu("services"))} />
+              ) : (
+                <PillLink key={item.href} href={item.href} active={isActive(item.href)} onPointerEnter={(e) => onHover(e, () => setMenu(null))}>
+                  {item.label}
+                </PillLink>
+              ),
+            )}
+            <MenuButton id="more" label="More" open={menu === "more"} active={moreActive} onToggle={toggleMenu} onHover={(e) => onHover(e, () => openMenu("more"))} />
           </nav>
 
-          <MegaMenu open={moreOpen} isActive={isActive} />
+          <ServicesMenu open={menu === "services"} isActive={isActive} />
+          <MegaMenu open={menu === "more"} isActive={isActive} />
         </div>
 
         <div className="flex items-center gap-2">
@@ -161,9 +155,54 @@ export const Header = () => {
   );
 };
 
-const PillLink = ({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) => (
+type MenuId = "services" | "more";
+
+const MenuButton = ({
+  id,
+  label,
+  open,
+  active,
+  onToggle,
+  onHover,
+}: {
+  id: MenuId;
+  label: string;
+  open: boolean;
+  active: boolean;
+  onToggle: (id: MenuId) => void;
+  onHover: (e: React.PointerEvent) => void;
+}) => (
+  <button
+    type="button"
+    aria-expanded={open}
+    aria-controls={`${id}-menu`}
+    aria-haspopup="true"
+    onClick={() => onToggle(id)}
+    onPointerEnter={onHover}
+    className={cn(
+      "flex items-center gap-1.5 rounded-full px-5 py-2.5 text-base font-medium transition-colors hover:text-white",
+      open || active ? "bg-white/10 text-white" : "text-white/80",
+    )}
+  >
+    {label}
+    <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
+  </button>
+);
+
+const PillLink = ({
+  href,
+  active,
+  children,
+  onPointerEnter,
+}: {
+  href: string;
+  active: boolean;
+  children: React.ReactNode;
+  onPointerEnter?: (e: React.PointerEvent) => void;
+}) => (
   <Link
     href={href}
+    onPointerEnter={onPointerEnter}
     aria-current={active ? "page" : undefined}
     className={cn(
       "rounded-full px-5 py-2.5 text-base font-medium transition-colors hover:text-white",
@@ -174,12 +213,13 @@ const PillLink = ({ href, active, children }: { href: string; active: boolean; c
   </Link>
 );
 
-/** Glassy 3 x 2 panel under the pill. */
-const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) => boolean }) => (
+/** Glassy panel shell shared by the Services and More menus. */
+const MenuPanel = ({ id, open, width, children }: { id: string; open: boolean; width: string; children: React.ReactNode }) => (
   <div
-    id="more-menu"
+    id={id}
     className={cn(
-      "absolute left-1/2 top-full w-[min(980px,calc(100vw-48px))] -translate-x-1/2 pt-4 transition-[opacity,transform,visibility] duration-400 ease-out",
+      "absolute left-1/2 top-full -translate-x-1/2 pt-4 transition-[opacity,transform,visibility] duration-400 ease-out",
+      width,
       open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
     )}
   >
@@ -188,43 +228,115 @@ const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) 
       <div aria-hidden className="pointer-events-none absolute -right-24 -top-32 size-96 rounded-full bg-orange-600/15 blur-[90px]" />
       <div aria-hidden className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full bg-blue-600/20 blur-[90px]" />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgb(255_255_255/0.06),transparent_45%)]" />
-
-      <div className="relative grid grid-cols-3 gap-x-10 gap-y-12 px-10 py-10 xl:px-12">
-        {navigation.more.map((group, gi) => (
-          <div
-            key={group.title}
-            className={cn("transition-[opacity,transform] duration-500 ease-out", open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0")}
-            style={{ transitionDelay: open ? `${60 + gi * 40}ms` : "0ms" }}
-          >
-            <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-white">
-              <span aria-hidden className="h-4 w-1 rounded-full bg-gradient-orange" />
-              {group.title}
-            </p>
-            <ul className="mt-6 space-y-4">
-              {group.links.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "group/link inline-flex items-center gap-1.5 text-base transition-colors",
-                        active ? "text-orange-400" : "text-white/70 hover:text-white",
-                      )}
-                    >
-                      {link.label}
-                      <ArrowUpRight className="size-3.5 -translate-x-1 text-orange-400 opacity-0 transition-[opacity,transform] duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
+      {children}
     </div>
   </div>
+);
+
+const GroupTitle = ({ title, href }: { title: string; href?: string }) => {
+  const inner = (
+    <>
+      <span aria-hidden className="h-4 w-1 rounded-full bg-gradient-orange" />
+      {title}
+    </>
+  );
+  const cls = "flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] text-white";
+  return href ? (
+    <Link href={href} className={cn(cls, "w-fit transition-colors hover:text-orange-400")}>
+      {inner}
+    </Link>
+  ) : (
+    <p className={cls}>{inner}</p>
+  );
+};
+
+const MenuLink = ({ link, active, small }: { link: { label: string; href: string }; active: boolean; small?: boolean }) => (
+  <Link
+    href={link.href}
+    aria-current={active ? "page" : undefined}
+    className={cn(
+      "group/link inline-flex items-center gap-1.5 capitalize transition-colors",
+      small ? "text-[15px]" : "text-base",
+      active ? "text-orange-400" : "text-white/70 hover:text-white",
+    )}
+  >
+    {link.label}
+    <ArrowUpRight className="size-3.5 -translate-x-1 text-orange-400 opacity-0 transition-[opacity,transform] duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100" />
+  </Link>
+);
+
+const stagger = (open: boolean, i: number) => ({
+  className: cn("transition-[opacity,transform] duration-500 ease-out", open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"),
+  style: { transitionDelay: open ? `${60 + i * 40}ms` : "0ms" },
+});
+
+/** Services mega menu: Websites | Software (three columns) | Other services. */
+const ServicesMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) => boolean }) => (
+  <MenuPanel id="services-menu" open={open} width="w-[min(1180px,calc(100vw-48px))]">
+    <div className="relative grid grid-cols-[0.75fr_3fr_1fr] gap-x-8 px-10 pt-10 pb-8 xl:px-12">
+      {navigation.services.map((group, gi) => {
+        const { className, style } = stagger(open, gi);
+        const wide = "wide" in group && group.wide;
+        return (
+          <div key={group.title} className={cn(className, gi > 0 && "border-l border-white/10 pl-8")} style={style}>
+            <GroupTitle title={group.title} href={group.href} />
+            <ul className={cn("mt-6", wide ? "grid grid-cols-3 gap-x-5 gap-y-3.5" : "space-y-3.5")}>
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <MenuLink link={link} active={isActive(link.href)} small />
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+    <div className="relative flex items-center justify-between gap-6 border-t border-white/10 px-10 py-5 xl:px-12">
+      <p className="text-sm text-white/60">Every plan is quoted for your business. No hidden extras.</p>
+      <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-400 hover:text-orange-300">
+        Explore all services <ArrowUpRight className="size-4" />
+      </Link>
+    </div>
+  </MenuPanel>
+);
+
+/** "More" mega menu: five link groups and a promo card in a 3 x 2 grid. */
+const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) => boolean }) => (
+  <MenuPanel id="more-menu" open={open} width="w-[min(980px,calc(100vw-48px))]">
+    <div className="relative grid grid-cols-3 gap-x-10 gap-y-12 px-10 py-10 xl:px-12">
+      {navigation.more.map((group, gi) => {
+        const { className, style } = stagger(open, gi);
+        return (
+          <div key={group.title} className={className} style={style}>
+            <GroupTitle title={group.title} />
+            <ul className="mt-6 space-y-4">
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <MenuLink link={link} active={isActive(link.href)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+      <Link
+        href="/services#software"
+        data-tone="keep"
+        style={stagger(open, navigation.more.length).style}
+        className={cn(
+          stagger(open, navigation.more.length).className,
+          "group/promo relative flex flex-col justify-between overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#003a80_0%,#0b1220_55%,#7a1f00_100%)] p-5 text-white ring-1 ring-white/10",
+        )}
+      >
+        <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-orange-500/40 blur-[50px]" />
+        <span className="relative text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">Business software</span>
+        <span className="relative mt-3 text-lg leading-snug font-semibold">ERP, HR, POS, hotel, hospital, school and more.</span>
+        <span className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 group-hover/promo:text-white">
+          Explore software <ArrowUpRight className="size-4 transition-transform group-hover/promo:rotate-45" />
+        </span>
+      </Link>
+    </div>
+  </MenuPanel>
 );
 
 /** Full-screen menu below lg: the three main links, then each mega menu group as an accordion. */
@@ -262,7 +374,7 @@ const MobileMenu = ({ open, isActive, onNavigate }: { open: boolean; isActive: (
         className={cn("mt-6 rounded-3xl border border-white/10 bg-white/[0.03] px-5 transition-[opacity,transform] duration-500", open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")}
         style={{ transitionDelay: open ? "240ms" : "0ms" }}
       >
-        {navigation.more.map((group) => (
+        {[...navigation.services, ...navigation.more].map((group) => (
           <details key={group.title} className="group border-b border-white/10 last:border-b-0">
             <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-[13px] font-bold uppercase tracking-[0.12em] text-white [&::-webkit-details-marker]:hidden">
               <span className="flex items-center gap-2">
@@ -277,7 +389,7 @@ const MobileMenu = ({ open, isActive, onNavigate }: { open: boolean; isActive: (
                   <Link
                     href={link.href}
                     onClick={onNavigate}
-                    className={cn("text-base", isActive(link.href) ? "text-orange-400" : "text-white/70")}
+                    className={cn("text-base capitalize", isActive(link.href) ? "text-orange-400" : "text-white/70")}
                   >
                     {link.label}
                   </Link>
