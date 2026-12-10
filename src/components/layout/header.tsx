@@ -432,10 +432,10 @@ const ServicesMenu = ({ open, isActive }: { open: boolean; isActive: (href: stri
   </MenuPanel>
 );
 
-/** "More" mega menu: four link groups and a promo card spanning two cells, in a 3 x 2 grid. */
+/** "More" mega menu: three link groups in one row. */
 const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) => boolean }) => (
-  <MenuPanel id="more-menu" open={open} width="w-[min(980px,calc(100vw-48px))]">
-    <div className="relative grid grid-cols-3 gap-x-10 gap-y-12 px-10 py-10 xl:px-12">
+  <MenuPanel id="more-menu" open={open} width="w-[min(760px,calc(100vw-48px))]">
+    <div className="relative grid grid-cols-3 gap-x-10 px-10 py-10 xl:px-12">
       {navigation.more.map((group, gi) => {
         const { className, style } = stagger(open, gi);
         return (
@@ -451,22 +451,6 @@ const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) 
           </div>
         );
       })}
-      <Link
-        href="/services#software"
-        data-tone="keep"
-        style={stagger(open, navigation.more.length).style}
-        className={cn(
-          stagger(open, navigation.more.length).className,
-          "group/promo relative col-span-2 flex flex-col justify-between overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#003a80_0%,#0b1220_55%,#7a1f00_100%)] p-6 text-white ring-1 ring-white/10",
-        )}
-      >
-        <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-orange-500/40 blur-[50px]" />
-        <span className="relative text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">Business software</span>
-        <span className="relative mt-3 max-w-md text-xl leading-snug font-semibold">ERP, HR, POS, hotel, hospital, school and more.</span>
-        <span className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 group-hover/promo:text-white">
-          Explore software <ArrowUpRight className="size-4 transition-transform group-hover/promo:rotate-45" />
-        </span>
-      </Link>
     </div>
   </MenuPanel>
 );

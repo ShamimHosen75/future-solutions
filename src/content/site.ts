@@ -1,4 +1,3 @@
-import { caseStudyHref, caseStudies } from "./work";
 import { getService, serviceHref, servicesByGroup } from "./services";
 
 /**
@@ -47,7 +46,7 @@ export const navigation = {
     { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],
   servicesHref: "/services",
-  /** The "More" mega menu: four groups plus a wide promo card in a 3 x 2 grid. Services live in their own mega menu. */
+  /** The "More" mega menu: three groups in one row. Services have their own mega menu; Join us lives in the footer. */
   more: [
     {
       title: "Company",
@@ -63,13 +62,6 @@ export const navigation = {
         { label: "Clients", href: "/clients" },
         { label: "Testimonials", href: "/testimonials" },
         { label: "Partners", href: "/partners" },
-      ],
-    },
-    {
-      title: "Join us",
-      links: [
-        { label: "Careers", href: "/careers" },
-        { label: "Freelance network", href: "/freelance-network" },
       ],
     },
     {
@@ -109,17 +101,15 @@ export const navigation = {
       title: "Company",
       links: [
         { label: "About", href: "/about" },
-        { label: "Careers", href: "/careers" },
         { label: "Blog", href: "/blog" },
         { label: "Contact", href: "/contact" },
       ],
     },
     {
-      title: "Work",
+      title: "Join us",
       links: [
-        { label: "Case studies", href: "/work" },
-        ...caseStudies.slice(0, 3).map((c) => ({ label: c.title, href: caseStudyHref(c.slug) })),
-        { label: "Pricing", href: "/pricing" },
+        { label: "Careers", href: "/careers" },
+        { label: "Freelance work", href: "/freelance-network" },
       ],
     },
   ] satisfies { title: string; links: NavLink[] }[],
