@@ -46,7 +46,15 @@ export const MotionProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (prefersReducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
 
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, smoothWheel: true });
+    // Time-based glide with an expo ease-out: each wheel notch starts quickly and settles softly.
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.4,
+      anchors: false,
+    });
     lenisRef.current = lenis;
     const tick = (time: number) => lenis.raf(time * 1000);
     lenis.on("scroll", ScrollTrigger.update);
@@ -61,7 +69,7 @@ export const MotionProvider = ({ children }: { children: ReactNode }) => {
       const target = document.querySelector(hash);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target as HTMLElement, { offset: -80 });
+      lenis.scrollTo(target as HTMLElement, { offset: -90, duration: 1.5 });
     };
     document.addEventListener("click", onClick);
 

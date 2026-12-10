@@ -4,7 +4,8 @@ import { useSyncExternalStore } from "react";
 
 export type Theme = "dark" | "light";
 
-const STORAGE_KEY = "fs-theme";
+// v2 (2026-12-10): dark is the default again for everyone; older saved choices under "fs-theme" are ignored.
+const STORAGE_KEY = "fs-theme-v2";
 const THEME_COLORS: Record<Theme, string> = { dark: "#04070d", light: "#f6f7f9" };
 const EVENT = "fs-theme-change";
 

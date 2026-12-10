@@ -30,7 +30,7 @@ export const viewport: Viewport = { themeColor: "#04070d" };
  * Runs before first paint: applies the saved theme (dark is the default) so the page never flashes
  * the wrong colors. The toggle in the header writes the same localStorage key.
  */
-const themeScript = `(function(){var d=document.documentElement,t="dark";try{t=localStorage.getItem("fs-theme")==="light"?"light":"dark"}catch(e){}d.dataset.theme=t;d.classList.add("js");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#f6f7f9":"#04070d"})()`;
+const themeScript = `(function(){var d=document.documentElement,t="dark";try{t=localStorage.getItem("fs-theme-v2")==="light"?"light":"dark"}catch(e){}d.dataset.theme=t;d.classList.add("js");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#f6f7f9":"#04070d"})()`;
 
 const orgJsonLd = {
   "@context": "https://schema.org",

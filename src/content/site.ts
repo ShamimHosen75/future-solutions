@@ -44,14 +44,11 @@ export const navigation = {
     { label: "Services", href: "/services" },
     { label: "Work", href: "/work" },
     { label: "Expertise", href: "/expertise" },
+    { label: "Contact", href: "/contact" },
   ] satisfies NavLink[],
   servicesHref: "/services",
-  /** The "More" mega menu: five groups plus a promo card in a 3 x 2 grid. Contact lives on the "Let's talk" button. */
+  /** The "More" mega menu: four groups plus a wide promo card in a 3 x 2 grid. Services live in their own mega menu. */
   more: [
-    {
-      title: "Services",
-      links: ["web-development", "mobile-apps", "ai-automation"].map(service),
-    },
     {
       title: "Company",
       links: [
@@ -81,6 +78,7 @@ export const navigation = {
         { label: "Blog", href: "/blog" },
         { label: "Pricing", href: "/pricing" },
         { label: "FAQ", href: "/faq" },
+        { label: "Contact", href: "/contact" },
       ],
     },
   ] satisfies NavGroup[],

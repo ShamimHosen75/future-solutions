@@ -131,7 +131,7 @@ export const Header = () => {
       <div
         ref={shellRef}
         className={cn(
-          "header-shell relative mx-auto transition-[max-width,height,border-radius,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "header-shell relative mx-auto motion-safe:animate-[header-in_0.9s_cubic-bezier(0.22,1,0.36,1)_both] transition-[max-width,height,border-radius,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           condensed
             ? "h-16 max-w-[calc(var(--container-site)-24px)] rounded-[22px] border border-white/10 bg-ink-2/80 shadow-[0_18px_50px_-20px_rgb(0_0_0/0.65)] backdrop-blur-2xl backdrop-saturate-150"
             : mobileOpen
@@ -173,7 +173,7 @@ export const Header = () => {
                 aria-label="Main"
                 onPointerLeave={() => setHoverKey(null)}
                 className={cn(
-                  "relative flex items-center gap-0.5 rounded-full p-1.5 transition-colors duration-500",
+                  "relative flex items-center gap-0 rounded-full p-1 transition-colors xl:gap-0.5 xl:p-1.5 duration-500",
                   condensed ? "bg-transparent" : "bg-ink-2/90 backdrop-blur-xl",
                 )}
               >
@@ -309,7 +309,7 @@ const MenuButton = ({
     onClick={() => onToggle(id)}
     onPointerEnter={onHover}
     className={cn(
-      "relative z-10 flex items-center gap-1.5 rounded-full px-5 py-2.5 text-base font-medium transition-colors duration-300 hover:text-white",
+      "relative z-10 flex items-center gap-1.5 rounded-full px-3 py-2.5 text-[15px] font-medium xl:px-[18px] xl:text-base transition-colors duration-300 hover:text-white",
       open || active ? "text-white" : "text-white/75",
     )}
   >
@@ -337,7 +337,7 @@ const PillLink = ({
     onPointerEnter={onPointerEnter}
     aria-current={active ? "page" : undefined}
     className={cn(
-      "relative z-10 rounded-full px-5 py-2.5 text-base font-medium transition-colors duration-300 hover:text-white",
+      "relative z-10 rounded-full px-3 py-2.5 text-[15px] font-medium xl:px-[18px] xl:text-base transition-colors duration-300 hover:text-white",
       active ? "text-white" : "text-white/75",
     )}
   >
@@ -432,7 +432,7 @@ const ServicesMenu = ({ open, isActive }: { open: boolean; isActive: (href: stri
   </MenuPanel>
 );
 
-/** "More" mega menu: five link groups and a promo card in a 3 x 2 grid. */
+/** "More" mega menu: four link groups and a promo card spanning two cells, in a 3 x 2 grid. */
 const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) => boolean }) => (
   <MenuPanel id="more-menu" open={open} width="w-[min(980px,calc(100vw-48px))]">
     <div className="relative grid grid-cols-3 gap-x-10 gap-y-12 px-10 py-10 xl:px-12">
@@ -457,12 +457,12 @@ const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) 
         style={stagger(open, navigation.more.length).style}
         className={cn(
           stagger(open, navigation.more.length).className,
-          "group/promo relative flex flex-col justify-between overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#003a80_0%,#0b1220_55%,#7a1f00_100%)] p-5 text-white ring-1 ring-white/10",
+          "group/promo relative col-span-2 flex flex-col justify-between overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#003a80_0%,#0b1220_55%,#7a1f00_100%)] p-6 text-white ring-1 ring-white/10",
         )}
       >
         <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-orange-500/40 blur-[50px]" />
         <span className="relative text-[11px] font-bold uppercase tracking-[0.16em] text-orange-300">Business software</span>
-        <span className="relative mt-3 text-lg leading-snug font-semibold">ERP, HR, POS, hotel, hospital, school and more.</span>
+        <span className="relative mt-3 max-w-md text-xl leading-snug font-semibold">ERP, HR, POS, hotel, hospital, school and more.</span>
         <span className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 group-hover/promo:text-white">
           Explore software <ArrowUpRight className="size-4 transition-transform group-hover/promo:rotate-45" />
         </span>
@@ -475,6 +475,7 @@ const MegaMenu = ({ open, isActive }: { open: boolean; isActive: (href: string) 
 const MobileMenu = ({ open, isActive, onNavigate }: { open: boolean; isActive: (href: string) => boolean; onNavigate: () => void }) => (
   <div
     id="mobile-menu"
+    data-lenis-prevent
     className={cn(
       "fixed inset-x-0 top-18 h-[calc(100dvh-4.5rem)] overflow-y-auto bg-ink px-5 pb-10 pt-4 transition-[opacity,visibility] duration-300 sm:px-8 lg:hidden",
       open ? "visible opacity-100" : "invisible opacity-0",
