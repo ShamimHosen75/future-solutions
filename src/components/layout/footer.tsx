@@ -136,9 +136,9 @@ export const Footer = () => (
     {/* Oversized faint wordmark, cropped by the page edge */}
     <p
       aria-hidden
-      className="footer-wordmark mt-6 -mb-[0.22em] select-none text-center text-[clamp(3rem,12.5vw,12.5rem)] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap"
+      className="footer-wordmark mt-6 -mb-[0.22em] select-none text-center text-[clamp(2.5rem,11.8vw,11.5rem)] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap"
     >
-      Future Solutions
+      Future Solutions IT
     </p>
   </footer>
 );
