@@ -99,7 +99,7 @@ export const navigation = {
     {
       title: "Other services",
       href: "/services",
-      links: ["ai-automation", "seo", "digital-marketing", "maintenance-support"].map(service),
+      links: ["ai-automation", "ai-agent-development", "seo", "digital-marketing", "maintenance-support"].map(service),
     },
   ] satisfies (NavGroup & { href: string; wide?: boolean })[],
   footer: [
