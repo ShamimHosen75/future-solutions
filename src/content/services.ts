@@ -281,27 +281,6 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "ai-agent-development",
-    title: "AI agent development",
-    group: "Grow",
-    icon: "spark",
-    theme: "blue",
-    device: "dashboard",
-    summary: "Custom AI agents that answer customers, handle routine work and plug into your own tools and data.",
-    intro:
-      "We design and build AI agents around your business: they understand your products and policies, talk to customers on web, WhatsApp and Messenger, and take real actions in your CRM, ERP or helpdesk, with people in the loop where it matters.",
-    highlights: ["Trained on your own data", "Web, WhatsApp and Messenger", "Connected to your tools and APIs", "Human hand-off and monitoring"],
-    tags: ["AI agents", "Chatbots", "Automation"],
-    offers: [
-      { title: "Use-case discovery", text: "Find the conversations and tasks where an agent saves the most time." },
-      { title: "Knowledge base", text: "Your documents, products and FAQs turned into answers the agent can trust." },
-      { title: "Customer agents", text: "Sales and support agents for your website, WhatsApp and Facebook Messenger." },
-      { title: "Internal agents", text: "Assistants that draft replies, summarise reports and update records for your team." },
-      { title: "Tool integrations", text: "Agents that look up orders, book appointments and create tickets in your systems." },
-      { title: "Safety and monitoring", text: "Guardrails, human hand-off, conversation logs and regular quality reviews." },
-    ],
-  },
-  {
     slug: "graphics-design",
     title: "Graphics design",
     group: "Design",
