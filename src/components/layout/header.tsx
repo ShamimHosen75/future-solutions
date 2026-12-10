@@ -255,7 +255,7 @@ const MenuLink = ({ link, active, small }: { link: { label: string; href: string
     href={link.href}
     aria-current={active ? "page" : undefined}
     className={cn(
-      "group/link inline-flex items-center gap-1.5 transition-colors",
+      "group/link inline-flex items-center gap-1.5 capitalize transition-colors",
       small ? "text-[15px]" : "text-base",
       active ? "text-orange-400" : "text-white/70 hover:text-white",
     )}
@@ -389,7 +389,7 @@ const MobileMenu = ({ open, isActive, onNavigate }: { open: boolean; isActive: (
                   <Link
                     href={link.href}
                     onClick={onNavigate}
-                    className={cn("text-base", isActive(link.href) ? "text-orange-400" : "text-white/70")}
+                    className={cn("text-base capitalize", isActive(link.href) ? "text-orange-400" : "text-white/70")}
                   >
                     {link.label}
                   </Link>
