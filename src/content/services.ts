@@ -323,6 +323,27 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "ai-video-editing",
+    title: "AI video editing",
+    group: "Market",
+    icon: "video",
+    theme: "night",
+    device: "phones",
+    summary: "Reels, ads, explainers and YouTube videos edited fast with AI tools and a human editor's eye.",
+    intro:
+      "We combine AI tools for cutting, captions, voice-over and visuals with experienced editors, so you get scroll-stopping videos in days, in every format your channels need.",
+    highlights: ["Reels, Shorts and TikTok edits", "Auto captions in Bangla and English", "AI voice-over and dubbing", "Every aspect ratio delivered"],
+    tags: ["Reels", "YouTube", "Ads"],
+    offers: [
+      { title: "Short-form videos", text: "Reels, Shorts and TikToks cut for hooks, pace and retention." },
+      { title: "Video ads", text: "Product and promo ads edited and versioned for testing." },
+      { title: "Captions and subtitles", text: "Accurate, styled captions in Bangla, English and more." },
+      { title: "AI voice-over", text: "Natural voice-overs and dubbing without booking a studio." },
+      { title: "Long-form to clips", text: "Podcasts, webinars and YouTube videos turned into many short clips." },
+      { title: "Motion and effects", text: "Titles, motion graphics, B-roll and colour grading that lift every frame." },
+    ],
+  },
+  {
     slug: "seo",
     title: "SEO",
     group: "Grow",
