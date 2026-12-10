@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navigation, phoneHref, site } from "@/content/site";
@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/primitives";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { ArrowUpRight, ChevronDown, Close, Mail, Menu, Phone } from "@/components/ui/icons";
+import { ArrowUpRight, ChevronDown, Mail, Phone } from "@/components/ui/icons";
 
 /**
  * Site header: logo, a compact pill nav (Services, Work, Expertise, More) and actions.
@@ -25,6 +25,7 @@ export const Header = () => {
   const lastY = useRef(0);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const moreRef = useRef<HTMLDivElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const moreActive = navigation.more.some((g) => g.links.some((l) => isActive(l.href))) && !navigation.primary.some((l) => isActive(l.href));
@@ -38,9 +39,12 @@ export const Header = () => {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 40);
-      setHidden(y > 400 && y > lastY.current);
+      setScrolled(y > 24);
+      setHidden(y > 480 && y > lastY.current + 2);
       lastY.current = y;
+      // Reading progress for the hairline under the bar, without re-rendering.
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      shellRef.current?.style.setProperty("--progress", String(max > 0 ? Math.min(1, y / max) : 0));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -84,13 +88,34 @@ export const Header = () => {
   const servicesActive = isActive("/services");
   const onHover = (e: React.PointerEvent, fn: () => void) => e.pointerType === "mouse" && fn();
 
+  // Sliding highlight in the pill: follows the hovered item, else the open menu, else the current page.
+  const [hoverKey, setHoverKey] = useState<string | null>(null);
+  const itemRefs = useRef<Record<string, HTMLElement | null>>({});
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+  const activeKey = navigation.primary.find((l) => isActive(l.href))?.href ?? (moreActive ? "more" : null);
+  const targetKey = hoverKey ?? (menu === "services" ? navigation.servicesHref : menu) ?? activeKey;
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = targetKey ? itemRefs.current[targetKey] : null;
+      setIndicator(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
+    };
+    measure();
+    // Fonts can change item widths after first paint.
+    document.fonts?.ready.then(measure);
+  }, [targetKey]);
+  const setItemRef = (key: string) => (el: HTMLElement | null) => {
+    itemRefs.current[key] = el;
+  };
+  const condensed = scrolled && !mobileOpen;
+
   return (
     <header
       data-tone="dark"
+      data-condensed={condensed ? "" : undefined}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500",
-        hidden && !mobileOpen && !moreOpen ? "-translate-y-full" : "translate-y-0",
-        mobileOpen ? "border-b border-white/10 bg-ink" : scrolled ? "border-b border-white/10 bg-ink/70 backdrop-blur-xl" : "border-b border-transparent",
+        "site-header group/header fixed inset-x-0 top-0 z-50 transition-[transform,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        hidden && !mobileOpen && !moreOpen ? "-translate-y-[120%]" : "translate-y-0",
+        condensed ? "px-3 pt-3 sm:px-5" : "px-0 pt-0",
       )}
     >
       {/* Dim the page behind the open mega menu */}
@@ -102,51 +127,152 @@ export const Header = () => {
         )}
       />
 
-      <div className="relative mx-auto flex h-18 max-w-site items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-        <Logo id="header-logo" />
-
-        {/* Desktop pill nav + mega menu */}
-        <div
-          ref={moreRef}
-          className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block"
-          onPointerLeave={(e) => onHover(e, closeMoreSoon)}
-          onPointerEnter={(e) => onHover(e, () => clearTimeout(closeTimer.current))}
-        >
-          <nav
-            aria-label="Main"
-            className="flex items-center gap-0.5 rounded-full border border-white/10 bg-ink-2/85 p-1.5 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur-xl"
-          >
-            {navigation.primary.map((item) =>
-              item.href === navigation.servicesHref ? (
-                <MenuButton key={item.href} id="services" label={item.label} open={menu === "services"} active={servicesActive} onToggle={toggleMenu} onHover={(e) => onHover(e, () => openMenu("services"))} />
-              ) : (
-                <PillLink key={item.href} href={item.href} active={isActive(item.href)} onPointerEnter={(e) => onHover(e, () => setMenu(null))}>
-                  {item.label}
-                </PillLink>
-              ),
-            )}
-            <MenuButton id="more" label="More" open={menu === "more"} active={moreActive} onToggle={toggleMenu} onHover={(e) => onHover(e, () => openMenu("more"))} />
-          </nav>
-
-          <ServicesMenu open={menu === "services"} isActive={isActive} />
-          <MegaMenu open={menu === "more"} isActive={isActive} />
+      {/* The bar: full width at the top of the page, a floating glass capsule once you scroll */}
+      <div
+        ref={shellRef}
+        className={cn(
+          "header-shell relative mx-auto transition-[max-width,height,border-radius,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          condensed
+            ? "h-16 max-w-[calc(var(--container-site)-24px)] rounded-[22px] border border-white/10 bg-ink-2/80 shadow-[0_18px_50px_-20px_rgb(0_0_0/0.65)] backdrop-blur-2xl backdrop-saturate-150"
+            : mobileOpen
+              ? "h-18 max-w-none border-b border-white/10 bg-ink"
+              : "h-18 max-w-none border border-transparent sm:h-20",
+        )}
+      >
+        {/* Glass sheen + brand glow, only on the capsule */}
+        <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] transition-opacity duration-500", condensed ? "opacity-100" : "opacity-0")}>
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(255_255_255/0.07),transparent_60%)] [[data-theme=light]_&]:bg-[linear-gradient(180deg,rgb(255_255_255/0.9),rgb(255_255_255/0.4))]" />
+          <div className="absolute -left-10 top-1/2 h-24 w-56 -translate-y-1/2 rounded-full bg-orange-500/15 blur-3xl" />
+          <div className="absolute -right-10 top-1/2 h-24 w-56 -translate-y-1/2 rounded-full bg-blue-600/20 blur-3xl" />
+          {/* Reading progress */}
+          <div className="absolute inset-x-6 bottom-0 h-px bg-white/5">
+            <div className="h-full origin-left scale-x-[var(--progress,0)] bg-[linear-gradient(90deg,#ffb547,#fe6b01_45%,#00d4ff)]" />
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <div className="hidden sm:block">
-            <Button href="/contact">Let&apos;s talk</Button>
-          </div>
-          <button
-            type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-white lg:hidden"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMobileOpen((v) => !v)}
+        <div className={cn("relative mx-auto flex h-full max-w-site items-center justify-between gap-4 transition-[padding] duration-500", condensed ? "px-3 sm:px-4 lg:px-5" : "px-5 sm:px-8 lg:px-10")}>
+          <Logo id="header-logo" compact={condensed} />
+
+          {/* Desktop pill nav + mega menu */}
+          <div
+            ref={moreRef}
+            className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block"
+            onPointerLeave={(e) => onHover(e, closeMoreSoon)}
+            onPointerEnter={(e) => onHover(e, () => clearTimeout(closeTimer.current))}
           >
-            {mobileOpen ? <Close className="size-5" /> : <Menu className="size-5" />}
-          </button>
+            {/* Gradient hairline around the pill; it melts into the capsule once condensed */}
+            <div
+              className={cn(
+                "rounded-full p-px transition-[background-color,box-shadow,opacity] duration-500",
+                condensed
+                  ? "bg-transparent"
+                  : "bg-[linear-gradient(110deg,rgb(254_107_1/0.55),rgb(255_255_255/0.1)_30%,rgb(255_255_255/0.1)_70%,rgb(0_150_230/0.6))] shadow-[0_14px_44px_-16px_rgb(0_0_0/0.7)] [[data-theme=light]_&]:shadow-[0_14px_40px_-18px_rgb(10_27_53/0.35)]",
+              )}
+            >
+              <nav
+                aria-label="Main"
+                onPointerLeave={() => setHoverKey(null)}
+                className={cn(
+                  "relative flex items-center gap-0.5 rounded-full p-1.5 transition-colors duration-500",
+                  condensed ? "bg-transparent" : "bg-ink-2/90 backdrop-blur-xl",
+                )}
+              >
+                {/* Sliding highlight */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "nav-indicator pointer-events-none absolute inset-y-1.5 rounded-full transition-[left,width,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    indicator ? "opacity-100" : "opacity-0",
+                  )}
+                  style={indicator ? { left: indicator.left, width: indicator.width } : undefined}
+                >
+                  <span className="absolute bottom-[5px] left-1/2 h-[3px] w-4 -translate-x-1/2 rounded-full bg-gradient-orange" />
+                </span>
+
+                {navigation.primary.map((item) =>
+                  item.href === navigation.servicesHref ? (
+                    <MenuButton
+                      key={item.href}
+                      ref={setItemRef(item.href)}
+                      id="services"
+                      label={item.label}
+                      open={menu === "services"}
+                      active={servicesActive}
+                      onToggle={toggleMenu}
+                      onHover={(e) => {
+                        setHoverKey(item.href);
+                        onHover(e, () => openMenu("services"));
+                      }}
+                    />
+                  ) : (
+                    <PillLink
+                      key={item.href}
+                      ref={setItemRef(item.href)}
+                      href={item.href}
+                      active={isActive(item.href)}
+                      onPointerEnter={(e) => {
+                        setHoverKey(item.href);
+                        onHover(e, () => setMenu(null));
+                      }}
+                    >
+                      {item.label}
+                    </PillLink>
+                  ),
+                )}
+                <MenuButton
+                  ref={setItemRef("more")}
+                  id="more"
+                  label="More"
+                  open={menu === "more"}
+                  active={moreActive}
+                  onToggle={toggleMenu}
+                  onHover={(e) => {
+                    setHoverKey("more");
+                    onHover(e, () => openMenu("more"));
+                  }}
+                />
+              </nav>
+            </div>
+
+            <ServicesMenu open={menu === "services"} isActive={isActive} />
+            <MegaMenu open={menu === "more"} isActive={isActive} />
+          </div>
+
+          <div className="flex items-center gap-1.5 sm:gap-3">
+            <a
+              href={phoneHref}
+              className="hidden size-10 items-center justify-center rounded-full border border-white/12 text-white/80 transition-colors hover:border-orange-500/50 hover:text-orange-400 xl:inline-flex"
+              aria-label={`Call ${site.phone}`}
+              title={`Call ${site.phone}`}
+            >
+              <Phone className="size-4" />
+            </a>
+            <ThemeToggle />
+            <Link
+              href="/contact"
+              data-magnetic="0.2"
+              className="cta-shine group relative hidden h-11 items-center gap-2 overflow-hidden rounded-full bg-gradient-orange pl-5 pr-1.5 text-sm font-semibold text-snow shadow-[0_10px_30px_-10px_rgb(253_77_0/0.85)] transition-shadow duration-300 hover:shadow-[0_14px_40px_-8px_rgb(253_77_0/0.95)] sm:inline-flex"
+            >
+              <span className="relative">Let&apos;s talk</span>
+              <span className="relative inline-flex size-8 items-center justify-center rounded-full bg-snow/20 ring-1 ring-snow/30 transition-transform duration-500 group-hover:rotate-45">
+                <ArrowUpRight className="size-4" />
+              </span>
+            </Link>
+            <button
+              type="button"
+              className="relative inline-flex size-10 items-center justify-center rounded-full border border-white/12 sm:size-11 bg-white/[0.04] text-white transition-colors hover:border-orange-500/50 lg:hidden"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMobileOpen((v) => !v)}
+            >
+              <span aria-hidden className="relative block h-3.5 w-5">
+                <span className={cn("absolute left-0 h-0.5 rounded-full bg-current transition-all duration-400", mobileOpen ? "top-1.5 w-5 rotate-45" : "top-0 w-5")} />
+                <span className={cn("absolute left-0 top-1.5 h-0.5 rounded-full bg-current transition-all duration-300", mobileOpen ? "w-0 opacity-0" : "w-3.5 opacity-100")} />
+                <span className={cn("absolute left-0 h-0.5 rounded-full bg-current transition-all duration-400", mobileOpen ? "top-1.5 w-5 -rotate-45" : "top-3 w-5")} />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -158,6 +284,7 @@ export const Header = () => {
 type MenuId = "services" | "more";
 
 const MenuButton = ({
+  ref,
   id,
   label,
   open,
@@ -165,6 +292,7 @@ const MenuButton = ({
   onToggle,
   onHover,
 }: {
+  ref?: React.Ref<HTMLButtonElement>;
   id: MenuId;
   label: string;
   open: boolean;
@@ -173,6 +301,7 @@ const MenuButton = ({
   onHover: (e: React.PointerEvent) => void;
 }) => (
   <button
+    ref={ref}
     type="button"
     aria-expanded={open}
     aria-controls={`${id}-menu`}
@@ -180,33 +309,36 @@ const MenuButton = ({
     onClick={() => onToggle(id)}
     onPointerEnter={onHover}
     className={cn(
-      "flex items-center gap-1.5 rounded-full px-5 py-2.5 text-base font-medium transition-colors hover:text-white",
-      open || active ? "bg-white/10 text-white" : "text-white/80",
+      "relative z-10 flex items-center gap-1.5 rounded-full px-5 py-2.5 text-base font-medium transition-colors duration-300 hover:text-white",
+      open || active ? "text-white" : "text-white/75",
     )}
   >
     {label}
-    <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
+    <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180 text-orange-400")} />
   </button>
 );
 
 const PillLink = ({
+  ref,
   href,
   active,
   children,
   onPointerEnter,
 }: {
+  ref?: React.Ref<HTMLAnchorElement>;
   href: string;
   active: boolean;
   children: React.ReactNode;
   onPointerEnter?: (e: React.PointerEvent) => void;
 }) => (
   <Link
+    ref={ref}
     href={href}
     onPointerEnter={onPointerEnter}
     aria-current={active ? "page" : undefined}
     className={cn(
-      "rounded-full px-5 py-2.5 text-base font-medium transition-colors hover:text-white",
-      active ? "bg-white/10 text-white" : "text-white/80",
+      "relative z-10 rounded-full px-5 py-2.5 text-base font-medium transition-colors duration-300 hover:text-white",
+      active ? "text-white" : "text-white/75",
     )}
   >
     {children}
