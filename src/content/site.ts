@@ -11,7 +11,7 @@ export const site = {
   tagline: "Digital Web Solutions",
   description:
     "Future Solutions IT designs and builds websites, apps and software products for ambitious businesses worldwide.",
-  url: "https://futuresolutions.online",
+  url: "https://futuresolution.online",
   email: "hello.futuresolutions@gmail.com",
   /** Shown on the page. */
   phone: "+880 1714-530063",
